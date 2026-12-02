@@ -147,6 +147,17 @@ function pctLine(c: any, sampled: boolean) {
   return sampled && c.moe ? `${r} <span class="moe">±${c.moe}</span>` : r;
 }
 
+/** Explains why pasted items couldn't be identified (Spotify quota lock-out, or nothing matched). */
+function lookupNotice(s: any): string {
+  const until = s.spotify_unavailable_until
+    ? new Date(s.spotify_unavailable_until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : null;
+  if (until && s.coverage.matched < s.analysed)
+    return `<p class="small warn">Spotify's daily lookup limit for this site has been reached, so pasted links can't be identified until about ${until}. Typed names (<i>Artist – Song</i>) still work.</p>`;
+  if (!s.enrich_error && s.analysed && !s.coverage.matched)
+    return `<p class="small warn">We couldn't identify any of these songs. Try typing them as <i>Artist – Song</i> instead.</p>`;
+  return "";
+}
+
 const VERDICT: Record<string, string> = {
   confirmed: "Confirmed", likely: "Likely", possible: "Possible", none: "No evidence found",
 };
@@ -179,7 +190,7 @@ function renderVerdicts(s: any): string {
       ${it.fans != null ? `<p class="muted small">${num(it.fans)} fans on Deezer</p>` : ""}
     </div>`).join("");
   return [
-    card("neutral", `<p class="kicker">Ghostwrapped · quick check</p><h1 class="h-check">${heading}</h1>${blocks}`),
+    card("neutral", `<p class="kicker">Ghostwrapped · quick check</p><h1 class="h-check">${heading}</h1>${lookupNotice(s)}${blocks}`),
     methodology(s, "Checks use sourced lists of ghost and AI artists, plus each release's label."),
   ].join("\n");
 }
@@ -223,9 +234,7 @@ export function renderPlaylist(s: any): string {
   if (!s.ai.tracks_flagged && !s.pfc.tracks_flagged) {
     out.push(card("neutral", `<p class="kicker">Result</p><h2>No ghosts or machines found</h2><p>Nothing on our lists turned up in ${esc(k.label)}.</p>`));
   }
-  const unmatched = !s.enrich_error && s.analysed && !s.coverage.matched
-    ? `<p class="small warn">We couldn't identify any of these songs. Pasted links only carry Spotify track ids, and song lookups by id aren't switched on for this site yet.</p>`
-    : "";
+  const unmatched = lookupNotice(s);
   if (unmatched) out.unshift(card("neutral", `<p class="kicker">Heads up</p><h2>Couldn't look these up</h2>${unmatched}`));
   out.push(methodology(s, `We found catalog data for ${s.coverage.matched_pct}% of the songs checked; unmatched songs can't be flagged.`));
   return out.join("\n");

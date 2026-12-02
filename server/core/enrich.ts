@@ -67,11 +67,15 @@ function emptyInfo(key: string, title: string | null, artist: string | null): Tr
 }
 
 /** Sliding-window limiter + retry. One instance per upstream per invocation. */
+const MAX_RETRY_AFTER_S = 5;
+
 /** Late-bound global fetch: Workers throws "Illegal invocation" if `fetch` is stored and called as a method. */
 const globalFetch: typeof fetch = (input, init) => fetch(input, init);
 
 export class Upstream {
   private stamps: number[] = [];
+  /** Set when the upstream answers 429 with a long Retry-After (a quota window): skip calls until then. */
+  blockedUntil = 0;
   constructor(private n: number, private perMs: number, private fetchFn: typeof fetch = globalFetch,
               private sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))) {}
 
@@ -84,7 +88,10 @@ export class Upstream {
     }
   }
 
+  get blocked(): boolean { return Date.now() < this.blockedUntil; }
+
   async json(url: string, headers?: Record<string, string>, tries = 4): Promise<any | null> {
+    if (this.blocked) return null;
     for (let a = 0; a < tries; a++) {
       await this.slot();
       let r: Response;
@@ -93,8 +100,16 @@ export class Upstream {
         await this.sleep(500 * 2 ** a);
         continue;
       }
-      if (r.status === 429) { await this.sleep((Number(r.headers.get("Retry-After")) || 2 ** a) * 1000 + 250); continue; }
+      if (r.status === 429) {
+        const wait = Number(r.headers.get("Retry-After")) || 2 ** a;
+        console.warn(`upstream ${new URL(url).host}: 429, retry-after ${wait}s`);
+        // A long Retry-After means a quota window, not a blip: give up rather than hang the request.
+        if (wait > MAX_RETRY_AFTER_S) { this.blockedUntil = Date.now() + wait * 1000; return null; }
+        await this.sleep(wait * 1000 + 250);
+        continue;
+      }
       if (r.status >= 500) { await this.sleep(500 * 2 ** a); continue; }
+      if (r.status !== 404 && !r.ok) console.warn(`upstream ${new URL(url).host}: HTTP ${r.status}`);
       if (r.status === 404 || !r.ok) return null;
       let d: any;
       try { d = await r.json(); } catch { await this.sleep(500 * 2 ** a); continue; } // Deezer: empty 200 bodies
@@ -116,6 +131,9 @@ export class Enricher {
   private spotifyToken: { token: string; exp: number } | null = null;
   /** Outbound calls made so far by this Enricher. */
   calls = 0;
+
+  /** Spotify is in a quota lock-out; id-only items can't be resolved until this time (ms). */
+  get spotifyBlockedUntil(): number { return this.spotify?.up.blocked ? this.spotify.up.blockedUntil : 0; }
 
   constructor(
     private cache: Cache,
@@ -208,13 +226,7 @@ export class Enricher {
         info.isrc = t.external_ids?.isrc ?? null;
         info.duration_s = Math.floor((t.duration_ms ?? 0) / 1000) || null;
         info.release_date = t.album?.release_date ?? null;
-        if (t.album?.id) {
-          const a = await this.sp("sp_album", t.album.id, `/albums/${t.album.id}`);
-          if (a) {
-            info.p_lines = (a.copyrights ?? []).map((c: any) => c.text).filter(Boolean);
-            if (a.label) info.label = a.label; // absent for dev-mode apps since Feb 2026
-          }
-        }
+        // No album call: dev-mode apps get a few hundred calls a day, and Deezer supplies the label.
       }
     }
     if (it.artist_id && this.spotify) {

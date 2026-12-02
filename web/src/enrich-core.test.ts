@@ -62,7 +62,7 @@ describe("enrich core", () => {
     expect(info.deezer_artist_fans).toBe(15);
   });
 
-  test("spotify id -> artist ids, isrc, P-line, then Deezer by ISRC", async () => {
+  test("spotify id -> artist ids and isrc (one Spotify call), then Deezer by ISRC", async () => {
     const { f, calls } = mockFetch({
       "accounts.spotify.com": { access_token: "tok", expires_in: 3600 },
       "/v1/tracks/": { artists: [{ id: "A1", name: "Synth" }], external_ids: { isrc: "QZ0000000001" }, duration_ms: 99000, album: { id: "AL", release_date: "2025-01-01" } },
@@ -74,7 +74,8 @@ describe("enrich core", () => {
     const e = new Enricher(memCache(), up(f), { up: up(f), id: "i", secret: "s" }, f);
     const info = await e.enrichOne({ key: "spotify:x", artist: "Synth", title: "T", track_id: "4uLU6hMCjMI75M1A2tKUQC" });
     expect(info.spotify_artist_ids).toEqual(["A1"]);
-    expect(info.p_lines).toEqual(["℗ 2025 Ameritz Music"]);
+    expect(info.title).toBe("T");
+    expect(calls.filter((u) => u.includes("api.spotify.com")).length).toBe(1); // no album call: quota is tiny
     expect(info.sources).toEqual(["spotify", "deezer"]);
     expect(calls.some((u) => u.includes("/search"))).toBe(false); // ISRC path, no fuzzy search
   });
@@ -102,6 +103,27 @@ describe("enrich core", () => {
     const res = await e.enrichMany([{ key: "k", artist: "Maya Åström", title: "Delight", track_id: null }], 1);
     expect(res.deferred).toEqual(["k"]);
     expect(res.tracks).toEqual({});
+  });
+
+  test("long Retry-After locks Spotify out instead of hanging", async () => {
+    let spotifyCalls = 0;
+    const f = (async (url: string) => {
+      if (url.includes("accounts.spotify.com")) return Response.json({ access_token: "t", expires_in: 3600 });
+      if (url.includes("api.spotify.com")) {
+        spotifyCalls++;
+        return new Response("{}", { status: 429, headers: { "Retry-After": "84768" } });
+      }
+      return Response.json({ data: [] });
+    }) as unknown as typeof fetch;
+    const sp = { up: up(f), id: "i", secret: "s" };
+    const e = new Enricher(memCache(), up(f), sp, f);
+    const res = await e.enrichMany([
+      { key: "a", artist: null, title: null, track_id: "4uLU6hMCjMI75M1A2tKUQC" },
+      { key: "b", artist: null, title: null, track_id: "7ouMYWpwJ422jRcDASZB7P" },
+    ], 1);
+    expect(spotifyCalls).toBe(1); // second item skipped Spotify entirely
+    expect(e.spotifyBlockedUntil).toBeGreaterThan(Date.now() + 80_000_000);
+    expect(Object.keys(res.tracks)).toEqual(["a", "b"]);
   });
 
   test("validate refuses listening-history fields", () => {

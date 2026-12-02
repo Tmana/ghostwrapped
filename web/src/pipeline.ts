@@ -26,8 +26,9 @@ export const MAX_TRIES = 4;
 export async function enrichRemote(
   url: string, items: EnrichItem[], onProgress: (done: number) => void,
   fetchFn: typeof fetch = fetch,
-): Promise<{ infos: Map<string, TrackInfo>; error: string | null }> {
+): Promise<{ infos: Map<string, TrackInfo>; error: string | null; spotifyUnavailableUntil: number }> {
   const infos = new Map<string, TrackInfo>();
+  let spotifyUnavailableUntil = 0;
   const byKey = new Map(items.map((it) => [it.key, it]));
   const tries = new Map<string, number>();
   const queue = [...items];
@@ -48,6 +49,7 @@ export async function enrichRemote(
         if (!r.ok) throw new Error(`enrichment service returned ${r.status}`);
         const j = await r.json();
         for (const [k, v] of Object.entries(j.tracks ?? {})) infos.set(k, normalizeInfo(v as TrackInfo));
+        spotifyUnavailableUntil = Math.max(spotifyUnavailableUntil, j.spotify_unavailable_until ?? 0);
         for (const k of (j.deferred ?? []) as string[]) {
           const n = (tries.get(k) ?? 0) + 1;
           tries.set(k, n);
@@ -62,7 +64,7 @@ export async function enrichRemote(
     }
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
-  return { infos, error };
+  return { infos, error, spotifyUnavailableUntil };
 }
 
 export class Analysis {
@@ -157,9 +159,10 @@ export async function analyzePaste(
   }));
   let infos = new Map<string, TrackInfo>();
   let error: string | null = "offline";
+  let spotifyUnavailableUntil = 0;
   if (url) {
     onProgress({ stage: "matching", done: 0, total: items.length });
-    ({ infos, error } = await enrichRemote(url, items, (done) => onProgress({ stage: "matching", done, total: items.length })));
+    ({ infos, error, spotifyUnavailableUntil } = await enrichRemote(url, items, (done) => onProgress({ stage: "matching", done, total: items.length })));
   }
   for (const it of items) if (!infos.has(it.key)) infos.set(it.key, emptyInfo(it.key, it.title, it.artist));
   onProgress({ stage: "scoring" });
@@ -171,5 +174,6 @@ export async function analyzePaste(
     infos, scoreAll(infos, dd), dd,
   );
   result.enrich_error = error;
+  result.spotify_unavailable_until = spotifyUnavailableUntil || null;
   return result;
 }

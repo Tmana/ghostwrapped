@@ -72,6 +72,7 @@ export default {
 
     // 2) look up the rest within this request's call budget
     let deferred: string[] = [];
+    let spotifyUnavailableUntil = spotifyUp?.blocked ? spotifyUp.blockedUntil : 0;
     if (misses.length) {
       const sp = env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET
         ? { up: (spotifyUp ??= new Upstream(8, 1000)), id: env.SPOTIFY_CLIENT_ID, secret: env.SPOTIFY_CLIENT_SECRET }
@@ -79,6 +80,7 @@ export default {
       const enr = new Enricher(noCache, deezer, sp, undefined, Number(env.CALL_BUDGET));
       const res = await enr.enrichMany(misses, 4);
       deferred = res.deferred;
+      spotifyUnavailableUntil = enr.spotifyBlockedUntil;
       const now = Date.now();
       const writes = Object.entries(res.tracks)
         // cache only real finds: "not found" may be a transient upstream failure
@@ -92,6 +94,6 @@ export default {
       if (writes.length) ctx.waitUntil(env.DB.batch(writes));
       Object.assign(tracks, res.tracks);
     }
-    return json({ tracks, deferred }, 200, h);
+    return json({ tracks, deferred, ...(spotifyUnavailableUntil ? { spotify_unavailable_until: spotifyUnavailableUntil } : {}) }, 200, h);
   },
 };
