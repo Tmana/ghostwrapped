@@ -10,5 +10,5 @@ CACHE_TTL_DAYS = "30"
 [[d1_databases]]
 binding = "DB"
 database_name = "ghostwrapped-cache"
-database_id = "REPLACE_AFTER_wrangler_d1_create"
+database_id = "9f7060da-3e30-4ea0-8ec4-1781046a5f0f"
 migrations_dir = "migrations"
