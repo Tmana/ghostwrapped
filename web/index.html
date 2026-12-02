@@ -22,7 +22,7 @@
         <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
       </div>
       <p class="muted small">🔒 Your listening history stays in this browser. Only track identifiers are looked up, to find each release's label.</p>
-      <p class="small">No export yet? <a href="#paste-section">Check a playlist instead ↓</a></p>
+      <p class="small">No export yet? <a href="#paste-section">Check a playlist instead ↓</a> · <a href="#story-section">Why this exists ↓</a></p>
       <p id="err" class="warn" hidden></p>
     </div></section>
 
@@ -66,13 +66,14 @@
         <button class="link" data-remind="30">in 30 days</button></p>
     </div></section>
 
-    <section class="neutral"><div class="card">
-      <p class="kicker">What counts</p>
-      <h2>Ghosts and machines</h2>
-      <p><b class="pfc-c">Ghost artists</b>: "Perfect Fit Content", cheap mood music from production companies placed in playlists like Deep Focus and Sleep, as reported by Liz Pelly in <i>Mood Machine</i>. One composer alone is reported to be behind more than 650 artist names.</p>
-      <p><b class="ai-c">AI-generated</b>: artists on community-maintained AI lists, or releases from AI-music sources.</p>
-      <p class="muted small">Every flag shows its evidence and source. Results are estimates, shown as a range.</p>
+    <section class="neutral story" id="story-section"><div class="card">
+      <p class="kicker">The story so far</p>
+      <h2>How the ghosts got in</h2>
+      <div id="story-intro"></div>
+      <div class="chips" role="group" aria-label="Filter the timeline"></div>
+      <ol class="timeline"></ol>
     </div></section>
+
     <footer>Not affiliated with Spotify. <a href="https://github.com/" id="repo">Open source</a>.</footer>
   </main>
 

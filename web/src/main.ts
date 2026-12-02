@@ -1,4 +1,6 @@
 import { renderPlaylist, renderStory } from "./cards";
+import { mountTimeline } from "./story";
+import { INTRO } from "./timeline";
 import { parsePaste, type ParsedPaste } from "./paste";
 import { PASTE_SAMPLE } from "./pipeline";
 import { reminderIcs } from "./ics";
@@ -124,3 +126,6 @@ $("year").addEventListener("change", (e) => {
 });
 $("save").addEventListener("click", async () => stats && download(await summaryPng(stats), `ghostwrapped-${stats.mode === "paste" ? stats.kind : stats.year}.png`));
 $("restart").addEventListener("click", () => { worker?.terminate(); worker = null; input.value = ""; show("landing"); });
+
+$("story-intro").innerHTML = INTRO;
+mountTimeline($("story-section"));

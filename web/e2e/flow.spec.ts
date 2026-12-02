@@ -114,3 +114,20 @@ test("pasting a playlist link explains what to do instead", async ({ page }) => 
   await expect(page.locator("#paste-info")).toContainText("can't open without a Spotify login");
   await expect(page.locator("#paste-go")).toBeDisabled();
 });
+
+test("story timeline renders and filters by thread", async ({ page }) => {
+  await page.goto("/");
+  const items = page.locator("#story-section .timeline li");
+  expect(await items.count()).toBe(8);
+  await page.click("#story-section .more");
+  const all = await items.count();
+  expect(all).toBeGreaterThan(20);
+  await page.click('#story-section .chip[data-thread="api"]');
+  const api = await items.count();
+  expect(api).toBeGreaterThan(2);
+  expect(api).toBeLessThan(all);
+  for (const t of await items.locator(".thread").allInnerTexts()) expect(t.toLowerCase()).toBe("spotify's api");
+  // every entry cites at least one https source
+  await page.click('#story-section .chip[data-thread="all"]');
+  for (const li of await items.all()) expect(await li.locator(".src a[href^='https://']").count()).toBeGreaterThan(0);
+});

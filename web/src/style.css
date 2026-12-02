@@ -70,3 +70,22 @@ textarea:focus { outline: none; border-color: var(--pfc); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 kbd { font: 12px ui-monospace, monospace; border: 1px solid #4a4170; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
 @media (max-width: 420px) { .split { grid-template-columns: 1fr; } }
+
+/* story timeline */
+.story { align-items: flex-start; }
+#story-intro p { margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+.chip { font-size: 13px; padding: 6px 12px; background: transparent; }
+.chip[aria-pressed="true"] { background: #2d2650; border-color: var(--fg); }
+.c-ghosts { color: var(--pfc); } .c-ai { color: var(--ai); } .c-api { color: var(--warn); }
+.timeline { list-style: none; margin: 16px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 26px; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 5px; width: 12px; height: 12px;
+                       border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px var(--bg); }
+.t-ghosts { --dot: var(--pfc); } .t-ai { --dot: var(--ai); } .t-api { --dot: var(--warn); }
+.timeline time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline .thread { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--dot); margin-left: 8px; }
+.timeline h3 { font-size: 18px; margin: 4px 0 6px; line-height: 1.25; }
+.timeline p { margin: 0 0 6px; }
+.timeline .src { font-size: 12px; color: var(--muted); } .timeline .src a { color: inherit; }
+.more { margin: 4px 0 0 22px; }
