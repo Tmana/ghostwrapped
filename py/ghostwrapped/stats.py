@@ -78,7 +78,7 @@ def compute(
 def _coverage(music: list[Play], infos: dict[str, TrackInfo], total_ms: int) -> dict:
     found = sum(p.ms_played for p in music if infos.get(p.key) and infos[p.key].sources)
     labelled = sum(
-        p.ms_played for p in music if infos.get(p.key) and (infos[p.key].label or infos[p.key].p_lines)
+        p.ms_played for p in music if infos.get(p.key) and (infos[p.key].label or infos[p.key].p_lines or infos[p.key].artist_labels)
     )
     return {"matched_pct": _pct(found, total_ms), "label_pct": _pct(labelled, total_ms)}
 

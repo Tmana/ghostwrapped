@@ -49,6 +49,10 @@ def _match_label(texts: list[str], entries: list[LabelEntry]) -> tuple[LabelEntr
     return None
 
 
+def _verb(info: TrackInfo, text: str) -> str:
+    return "Released via" if text in (info.label, *info.p_lines) else "Artist also releases via"
+
+
 def _finish(reasons: list[Reason], tiers: dict) -> Verdict:
     miss = 1.0
     for r in reasons:
@@ -98,7 +102,7 @@ def score_track(info: TrackInfo, dd: DetectionData) -> TrackScore:
     if m:
         e, text = m
         sig = "label_high" if e.confidence == "high" else "label_medium"
-        add(pfc, "pfc", sig, f"Released via {e.name} (“{text}”)", e.sources)
+        add(pfc, "pfc", sig, f"{_verb(info, text)} {e.name} (“{text}”)", e.sources)
     elif info.isrc:
         isrc = info.isrc.upper().replace("-", "")
         for e in dd.pfc_labels:
@@ -126,7 +130,7 @@ def score_track(info: TrackInfo, dd: DetectionData) -> TrackScore:
     m = _match_label(label_texts, dd.ai_labels)
     if m:
         e, text = m
-        add(ai, "ai", "label", f"Released via {e.name} (“{text}”)", e.sources)
+        add(ai, "ai", "label", f"{_verb(info, text)} {e.name} (“{text}”)", e.sources)
 
     year = int(info.release_date[:4]) if info.release_date and info.release_date[:4].isdigit() else None
     if (
