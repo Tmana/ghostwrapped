@@ -6,6 +6,14 @@ production companies such as Epidemic Sound / Overtone Studios and Firefly Enter
 
 Results are estimates shown as a range (Confirmed / Likely / Possible), and every flag cites its source.
 
+## Two ways in
+
+* **Full year**: drop the Spotify privacy export (zip). Minutes, timestamps, hour/month charts.
+* **Instant check**: paste a track list copied from the Spotify desktop app (Ctrl+A, Ctrl+C in any playlist,
+  Liked Songs, Discover Weekly…). Shares are by number of songs; lists over 1,000 songs are estimated from a
+  seeded random sample with a 95% margin of error. Pasted links carry only track ids, so this mode needs
+  the Worker's Spotify credentials (`SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` secrets).
+
 ## How it works
 
 1. **Ingest** a Spotify privacy export (Extended streaming history, or basic Account data). Parsed locally.

@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { Analysis } from "./pipeline";
+import { Analysis, analyzePaste } from "./pipeline";
 
 let analysis: Analysis | null = null;
 
@@ -15,6 +15,10 @@ self.onmessage = async (ev: MessageEvent) => {
       await analysis.enrich(msg.enrichUrl, post);
       post({ stage: "scoring" });
       self.postMessage({ type: "result", stats: analysis.stats(null) });
+    } else if (msg.type === "paste") {
+      const post = (p: object) => self.postMessage({ type: "progress", ...p });
+      const bundle = (await import("./generated/detection.json")).default as any;
+      self.postMessage({ type: "result", stats: await analyzePaste(msg.parsed, msg.kind, bundle, msg.enrichUrl, post) });
     } else if (msg.type === "year" && analysis) {
       self.postMessage({ type: "result", stats: analysis.stats(msg.year) });
     }

@@ -24,7 +24,7 @@ function topTracks(rows: any[]) {
   return `<ol class="list">${rows.map((r) => `
     <li><span><span class="t">${esc(r.track)}</span><span class="pill ${esc(r.tier)}">${esc(r.tier)}</span><br>
       <span class="a">${esc(r.artist)}</span></span>
-      <span class="mins">${r.minutes} min</span>
+      <span class="mins">${r.minutes == null ? "" : `${r.minutes} min`}</span>
       <span class="why">${r.reasons.map((w: any) =>
         esc(w.detail) + (w.sources[0] ? ` · <a href="${safeUrl(w.sources[0])}" target="_blank" rel="noopener">source</a>` : "")).join("; ")}</span></li>`).join("")}</ol>`;
 }
@@ -117,19 +117,78 @@ export function renderStory(s: any): string {
     out.push(card("neutral", inner));
   }
 
+  out.push(methodology(s, `We matched ${s.coverage.matched_pct}% of your minutes to catalog data, and found label information for ${s.coverage.label_pct}%. Unmatched music can't be flagged, so the real numbers may be higher.`));
+  return out.join("\n");
+}
+
+function methodology(s: any, coverageText: string): string {
   const offline = s.enrich_error === "offline"
     ? `<p class="small warn">Catalog lookups aren't switched on for this site yet, so this only matched artist names against the lists. Label-based detection was skipped, so the real numbers are likely higher.</p>`
     : s.enrich_error
-      ? `<p class="small warn">We couldn't reach the catalog lookup service (${esc(s.enrich_error)}), so this only matched artist names against the lists. Label-based detection was skipped, so the real numbers are likely higher.</p>`
+      ? `<p class="small warn">We couldn't reach the catalog lookup service (${esc(s.enrich_error)}), so some songs weren't looked up. The real numbers may be higher.</p>`
       : "";
-  out.push(card("neutral", `
+  return card("neutral", `
     <p class="kicker">How this works</p>
     <h2>Estimates, with receipts</h2>
     <p><b class="confirmed">Confirmed</b>: the artist is on a sourced list, or the release carries the label of a company reported to supply ghost tracks.</p>
     <p><b class="likely">Likely</b>: strong but indirect evidence, such as a name-only list match.</p>
     <p><b class="possible">Possible</b>: heuristics only (an obscure artist in a background-music genre, an implausibly prolific new artist).</p>
-    <p class="muted small">We matched ${s.coverage.matched_pct}% of your minutes to catalog data, and found label information for ${s.coverage.label_pct}%. Unmatched music can't be flagged, so the real numbers may be higher. Being flagged is not an accusation: lists can be wrong and producers are entitled to use pseudonyms. Each flag cites its source.</p>
+    <p class="muted small">${coverageText} Being flagged is not an accusation: lists can be wrong and producers are entitled to use pseudonyms. Each flag cites its source.</p>
     ${offline}
-    <p class="muted small">AI-artist lists: ${(s.attribution ?? []).map((a: any) => `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(", ")}.</p>`));
+    <p class="muted small">AI-artist lists: ${(s.attribution ?? []).map((a: any) => `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(", ")}.</p>`);
+}
+
+// ---- pasted track lists ------------------------------------------------------------------
+
+import { KINDS } from "./paste-stats";
+
+function pctLine(c: any, sampled: boolean) {
+  const r = range(c.pct);
+  return sampled && c.moe ? `${r} <span class="moe">±${c.moe}</span>` : r;
+}
+
+export function renderPlaylist(s: any): string {
+  const k = KINDS[s.kind] ?? KINDS.other;
+  const out: string[] = [];
+  const sampleNote = s.sampled
+    ? `<p class="muted small">Estimated from a random sample of ${num(s.analysed)} of your ${num(s.total)} songs (± is the 95% margin of error).</p>`
+    : `<p class="muted small">${num(s.total)} songs checked${s.duplicates ? ` (${s.duplicates} duplicates ignored)` : ""}.</p>`;
+  out.push(card("neutral", `
+    <p class="kicker">Ghostwrapped · ${esc(k.label)}</p>
+    <h1>Who's really on ${esc(k.label)}?</h1>
+    <div class="split">
+      <div><p class="kicker">AI-generated</p><div class="big ai-c">${pctLine(s.ai, s.sampled)}</div>
+        <p class="muted small">${s.ai.tracks_flagged} songs by ${s.ai.artists_flagged} artists</p></div>
+      <div><p class="kicker">Ghost artists</p><div class="big pfc-c">${pctLine(s.pfc, s.sampled)}</div>
+        <p class="muted small">${s.pfc.tracks_flagged} songs by ${s.pfc.artists_flagged} artists</p></div>
+    </div>
+    ${sampleNote}
+    <p class="muted small">Shares are by number of songs. Ranges run from confirmed only up to everything possible.</p>`));
+
+  for (const [cat, label, title] of [["pfc", "Ghost artists", "The ghosts in here"], ["ai", "AI-generated", "The machines in here"]]) {
+    const c = s[cat];
+    if (!c.tracks_flagged) continue;
+    out.push(card(cat, `<p class="kicker">${label}</p><h2>${title}</h2>${topTracks(c.top_tracks.map((r: any) => ({ ...r, track: r.title ?? "Unknown track", minutes: null })))}
+      ${c.tracks_flagged > c.top_tracks.length ? `<p class="muted small">…and ${c.tracks_flagged - c.top_tracks.length} more.</p>` : ""}`));
+  }
+
+  const comp = s.pfc.composers ?? [];
+  if (comp.length) {
+    const top = comp[0];
+    out.push(card("pfc", `
+      <p class="kicker">Ghost artists · behind the names</p>
+      <h2>${top.aliases.length} ${top.aliases.length > 1 ? "artists" : "artist"} here ${top.aliases.length > 1 ? "are" : "is"} reportedly <span class="accent">${esc(top.producer)}</span></h2>
+      <p>${top.aliases.map(esc).join(", ")} &mdash; ${top.tracks} songs.</p>
+      ${comp.slice(1, 5).map((g: any) => `<p class="muted small">${esc(g.producer)}: ${g.aliases.map(esc).join(", ")} (${g.tracks} songs)</p>`).join("")}
+      ${top.sources?.[0] ? `<p class="small muted"><a href="${safeUrl(top.sources[0])}" target="_blank" rel="noopener">Source</a></p>` : ""}`));
+  }
+  if (!s.ai.tracks_flagged && !s.pfc.tracks_flagged) {
+    out.push(card("neutral", `<p class="kicker">Result</p><h2>No ghosts or machines found</h2><p>Nothing on our lists turned up in ${esc(k.label)}.</p>`));
+  }
+  const unmatched = !s.enrich_error && s.analysed && !s.coverage.matched
+    ? `<p class="small warn">We couldn't identify any of these songs. Pasted links only carry Spotify track ids, and song lookups by id aren't switched on for this site yet.</p>`
+    : "";
+  if (unmatched) out.unshift(card("neutral", `<p class="kicker">Heads up</p><h2>Couldn't look these up</h2>${unmatched}`));
+  out.push(methodology(s, `We found catalog data for ${s.coverage.matched_pct}% of the songs checked; unmatched songs can't be flagged.`));
   return out.join("\n");
 }

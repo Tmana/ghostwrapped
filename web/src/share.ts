@@ -1,5 +1,6 @@
 /** Draw a 1080x1920 summary card to PNG for sharing (no external libs, no network). */
 import { range } from "./cards";
+import { KINDS } from "./paste-stats";
 
 export async function summaryPng(s: any): Promise<Blob> {
   const W = 1080, H = 1920;
@@ -19,9 +20,10 @@ export async function summaryPng(s: any): Promise<Blob> {
     return t;
   };
   const X = 96;
-  text(`GHOSTWRAPPED · ${s.year ?? "ALL TIME"}`, X, 180, 34, "#a59fc0", 600);
-  text("Who was really", X, 320, 96, "#f4f1ff", 800);
-  text("playing?", X, 430, 96, "#f4f1ff", 800);
+  const paste = s.mode === "paste";
+  text(`GHOSTWRAPPED · ${paste ? (KINDS[s.kind] ?? KINDS.other).label.toUpperCase() : (s.year ?? "ALL TIME")}`, X, 180, 34, "#a59fc0", 600);
+  text(paste ? "Who's really" : "Who was really", X, 320, 96, "#f4f1ff", 800);
+  text(paste ? "on here?" : "playing?", X, 430, 96, "#f4f1ff", 800);
 
   text("AI-GENERATED", X, 620, 34, "#a59fc0");
   text(range(s.ai.pct), X, 790, 170, "#7cf2c8", 800);
@@ -41,8 +43,9 @@ export async function summaryPng(s: any): Promise<Blob> {
   }
   const comp = s.pfc.composers?.[0];
   if (comp && comp.aliases.length > 1) {
-    text(fit(`${comp.aliases.length} of my artists are reportedly ${comp.producer}`, W - 2 * X, 40), X, y, 40, "#c9a7ff");
+    text(fit(`${comp.aliases.length} ${paste ? "artists here" : "of my artists"} are reportedly ${comp.producer}`, W - 2 * X, 40), X, y, 40, "#c9a7ff");
   }
-  text(`${s.totals.minutes.toLocaleString("en-US")} minutes analysed · estimates with sources`, X, H - 120, 30, "#a59fc0", 500);
+  const foot = paste ? `${s.total.toLocaleString("en-US")} songs checked` : `${s.totals.minutes.toLocaleString("en-US")} minutes analysed`;
+  text(`${foot} · estimates with sources`, X, H - 120, 30, "#a59fc0", 500);
   return new Promise((res) => c.toBlob((b) => res(b!), "image/png"));
 }

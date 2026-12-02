@@ -288,6 +288,7 @@ class Enricher:
         info.sources.append("spotify")
         info.spotify_artist_ids = [a["id"] for a in t.get("artists", []) if a.get("id")]
         info.artists = [a["name"] for a in t.get("artists", [])] or info.artists
+        info.title = info.title or t.get("name")  # pasted links carry only the id
         info.isrc = (t.get("external_ids") or {}).get("isrc")
         info.duration_s = (t.get("duration_ms") or 0) // 1000 or None
         album = t.get("album") or {}
@@ -306,6 +307,7 @@ class Enricher:
         info.release_date = info.release_date or t.get("release_date")
         if not info.artists and t.get("artist"):
             info.artists = [t["artist"]["name"]]
+        info.title = info.title or t.get("title")
         alb = (t.get("album") or {}).get("id")
         if alb:
             a = self.deezer.album(alb)

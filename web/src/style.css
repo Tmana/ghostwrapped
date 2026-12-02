@@ -60,3 +60,13 @@ footer { padding: 32px 16px 64px; text-align: center; color: var(--muted); font-
   .toolbar { top: auto; bottom: 12px; left: 12px; justify-content: center; }
   #cards section:last-child { padding-bottom: 96px; }
 }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 12px; }
+.split .big { font-size: clamp(44px, 12vw, 84px); }
+.moe { font-size: .32em; font-weight: 600; letter-spacing: 0; vertical-align: .9em; color: var(--muted); }
+.field { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; color: var(--muted); font-size: 14px; }
+textarea { width: 100%; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fg);
+           background: #14111f; border: 1px solid #4a4170; border-radius: 12px; padding: 12px; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--pfc); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+kbd { font: 12px ui-monospace, monospace; border: 1px solid #4a4170; border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
+@media (max-width: 420px) { .split { grid-template-columns: 1fr; } }

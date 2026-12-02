@@ -1,4 +1,6 @@
-import { renderStory } from "./cards";
+import { renderPlaylist, renderStory } from "./cards";
+import { parsePaste, type ParsedPaste } from "./paste";
+import { PASTE_SAMPLE } from "./pipeline";
 import { reminderIcs } from "./ics";
 import { summaryPng } from "./share";
 import Worker from "./worker?worker";
@@ -36,18 +38,22 @@ function fail(msg: string) {
 
 function render(s: any) {
   stats = s;
-  $("cards").innerHTML = renderStory(s);
   const sel = $<HTMLSelectElement>("year");
-  sel.innerHTML = (s.years as number[]).map((y) => `<option value="${y}" ${y === s.year ? "selected" : ""}>${y}</option>`).join("");
+  if (s.mode === "paste") {
+    $("cards").innerHTML = renderPlaylist(s);
+    sel.hidden = true;
+  } else {
+    $("cards").innerHTML = renderStory(s);
+    sel.hidden = false;
+    sel.innerHTML = (s.years as number[]).map((y) => `<option value="${y}" ${y === s.year ? "selected" : ""}>${y}</option>`).join("");
+  }
   show("story");
 }
 
-async function analyze(fileList: FileList | File[]) {
-  const files = await Promise.all([...fileList].map(async (f) => ({ name: f.name, data: await f.arrayBuffer() })));
-  if (!files.length) return;
+function startWorker(firstText: string): Worker {
   $("err").hidden = true;
   show("busy");
-  $("busy-text").textContent = "Reading your export…";
+  $("busy-text").textContent = firstText;
   $("busy-bar").style.width = "5%";
   worker?.terminate();
   worker = new Worker();
@@ -64,7 +70,13 @@ async function analyze(fileList: FileList | File[]) {
     } else if (m.type === "result") render(m.stats);
     else if (m.type === "error") fail(m.message);
   };
-  worker.postMessage(
+  return worker;
+}
+
+async function analyze(fileList: FileList | File[]) {
+  const files = await Promise.all([...fileList].map(async (f) => ({ name: f.name, data: await f.arrayBuffer() })));
+  if (!files.length) return;
+  startWorker("Reading your export…").postMessage(
     { type: "analyze", files, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, enrichUrl: ENRICH_URL },
     files.map((f) => f.data),
   );
@@ -81,8 +93,34 @@ drop.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer?.f
 document.querySelectorAll<HTMLButtonElement>("[data-remind]").forEach((b) =>
   b.addEventListener("click", () => download(reminderIcs(+b.dataset.remind!, location.href), "spotify-data-reminder.ics")));
 
+// ---- paste a playlist ----
+const pasteBox = $<HTMLTextAreaElement>("paste"), pasteInfo = $("paste-info"), pasteGo = $<HTMLButtonElement>("paste-go");
+let pastedHtml = "";
+let parsed: ParsedPaste | null = null;
+
+function updatePaste() {
+  parsed = parsePaste(pasteBox.value, pastedHtml);
+  const n = parsed.tracks.length;
+  const notes: string[] = [];
+  if (n) notes.push(`${n.toLocaleString()} song${n === 1 ? "" : "s"} found${parsed.duplicates ? ` (${parsed.duplicates} duplicates)` : ""}.`);
+  if (n > PASTE_SAMPLE) notes.push(`We'll check a random ${PASTE_SAMPLE.toLocaleString()} of them and estimate the rest.`);
+  if (parsed.containers.length && !n)
+    notes.push("That's a link to a whole playlist or album, which we can't open without a Spotify login. Open it in the desktop app, select all the songs and copy those instead.");
+  else if (!n && pasteBox.value.trim()) notes.push("No Spotify song links found in that text.");
+  pasteInfo.textContent = notes.join(" ");
+  pasteGo.disabled = !n;
+}
+pasteBox.addEventListener("paste", (e) => { pastedHtml = e.clipboardData?.getData("text/html") ?? ""; });
+pasteBox.addEventListener("input", () => { if (!pasteBox.value.trim()) pastedHtml = ""; updatePaste(); });
+pasteGo.addEventListener("click", () => {
+  if (!parsed?.tracks.length) return;
+  startWorker("Checking your songs…").postMessage({
+    type: "paste", parsed, kind: $<HTMLSelectElement>("kind").value, enrichUrl: ENRICH_URL,
+  });
+});
+
 $("year").addEventListener("change", (e) => {
   worker?.postMessage({ type: "year", year: +(e.target as HTMLSelectElement).value });
 });
-$("save").addEventListener("click", async () => stats && download(await summaryPng(stats), `ghostwrapped-${stats.year}.png`));
+$("save").addEventListener("click", async () => stats && download(await summaryPng(stats), `ghostwrapped-${stats.mode === "paste" ? stats.kind : stats.year}.png`));
 $("restart").addEventListener("click", () => { worker?.terminate(); worker = null; input.value = ""; show("landing"); });

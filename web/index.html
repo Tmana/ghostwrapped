@@ -22,7 +22,33 @@
         <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
       </div>
       <p class="muted small">🔒 Your listening history stays in this browser. Only track identifiers are looked up, to find each release's label.</p>
+      <p class="small">No export yet? <a href="#paste-section">Check a playlist instead ↓</a></p>
       <p id="err" class="warn" hidden></p>
+    </div></section>
+
+    <section class="neutral" id="paste-section"><div class="card">
+      <p class="kicker">Instant check</p>
+      <h2>Check a playlist</h2>
+      <p class="muted">Any playlist works, including your Liked Songs, Discover Weekly, Release Radar, daylist or Top Songs.</p>
+      <ol class="steps">
+        <li>Open it in the Spotify <b>desktop app</b>.</li>
+        <li>Click any song, then press <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd><kbd>A</kbd>, <kbd>⌘</kbd><kbd>C</kbd> on a Mac).</li>
+        <li>Paste below.</li>
+      </ol>
+      <label class="field">What is it?
+        <select id="kind">
+          <option value="playlist">A playlist</option>
+          <option value="liked">My Liked Songs</option>
+          <option value="discover">My Discover Weekly</option>
+          <option value="release">My Release Radar</option>
+          <option value="daylist">My daylist</option>
+          <option value="top">My Top Songs (Wrapped)</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <textarea id="paste" rows="5" spellcheck="false" placeholder="Paste the copied songs here (Ctrl+V / ⌘V)"></textarea>
+      <p id="paste-info" class="muted small" aria-live="polite"></p>
+      <button id="paste-go" disabled>Check these songs</button>
     </div></section>
 
     <section class="neutral"><div class="card">

@@ -134,3 +134,33 @@ export class Analysis {
     return result;
   }
 }
+
+// ---- pasted track lists ------------------------------------------------------------------
+
+import { sample, type ParsedPaste } from "./paste";
+import { pasteStats } from "./paste-stats";
+
+/** Lists longer than this are estimated from a seeded random sample. */
+export const PASTE_SAMPLE = 1000;
+
+export async function analyzePaste(
+  parsed: ParsedPaste, kind: string, bundle: Bundle, url: string | null, onProgress: (p: Progress) => void,
+) {
+  const dd = fromBundle(bundle);
+  const chosen = sample(parsed.tracks, PASTE_SAMPLE);
+  const items: EnrichItem[] = chosen.map((t) => ({ key: `spotify:${t.id}`, artist: t.artist, title: t.title, track_id: t.id }));
+  let infos = new Map<string, TrackInfo>();
+  let error: string | null = "offline";
+  if (url) {
+    onProgress({ stage: "matching", done: 0, total: items.length });
+    ({ infos, error } = await enrichRemote(url, items, (done) => onProgress({ stage: "matching", done, total: items.length })));
+  }
+  for (const it of items) if (!infos.has(it.key)) infos.set(it.key, emptyInfo(it.key, it.title, it.artist));
+  onProgress({ stage: "scoring" });
+  const result: any = pasteStats(
+    { kind, total: parsed.tracks.length, duplicates: parsed.duplicates, keys: items.map((i) => i.key) },
+    infos, scoreAll(infos, dd), dd,
+  );
+  result.enrich_error = error;
+  return result;
+}

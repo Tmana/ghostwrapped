@@ -198,6 +198,7 @@ export class Enricher {
         info.sources.push("spotify");
         info.spotify_artist_ids = (t.artists ?? []).map((a: any) => a.id).filter(Boolean);
         if (t.artists?.length) info.artists = t.artists.map((a: any) => a.name);
+        info.title ??= t.name ?? null; // pasted links carry only the id
         info.isrc = t.external_ids?.isrc ?? null;
         info.duration_s = Math.floor((t.duration_ms ?? 0) / 1000) || null;
         info.release_date = t.album?.release_date ?? null;
@@ -225,6 +226,7 @@ export class Enricher {
     info.duration_s ??= t.duration ?? null;
     info.release_date ??= t.release_date ?? null;
     if (!info.artists.length && t.artist) info.artists = [t.artist.name];
+    info.title ??= t.title ?? null;
     if (t.album?.id) {
       const a = await this.dz("dz_album", String(t.album.id), `/album/${t.album.id}`);
       if (a) {

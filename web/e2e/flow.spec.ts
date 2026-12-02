@@ -66,3 +66,51 @@ test("non-Spotify upload shows a clear error", async ({ page }) => {
   await page.locator("#file").setInputFiles({ name: "notes.json", mimeType: "application/json", buffer: Buffer.from("[]") });
   await expect(page.locator("#err")).toContainText("No Spotify streaming history found");
 });
+
+test("paste a playlist -> playlist cards; only track ids are sent", async ({ page }) => {
+  const ids = ["4uLU6hMCjMI75M1A2tKUQC", "7ouMYWpwJ422jRcDASZB7P", "0VjIjW4GlUZAMYd2vXMi3b", "3n3Ppam7vgaVa1iaRUc9Lp"];
+  const bodies: any[] = [];
+  await page.route("**/enrich", async (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}");
+    bodies.push(body);
+    const named: Record<string, [string, string, string]> = {
+      [ids[0]]: ["Maya Åström", "Om än bara för en stund", "Maya Åström"],
+      [ids[1]]: ["Charles Bolt", "Rest Here", "Firefly Entertainment AB"],
+      [ids[2]]: ["Radiohead", "Creep", "XL Recordings"],
+      [ids[3]]: ["Someone", "Synthetic", "Ameritz Music"],
+    };
+    const tracks: Record<string, object> = {};
+    for (const it of body.items) {
+      const [artist, title, label] = named[it.track_id];
+      tracks[it.key] = { key: it.key, title, artists: [artist], label, sources: ["spotify", "deezer"] };
+    }
+    await route.fulfill({ json: { tracks, deferred: [] } });
+  });
+
+  await page.goto("/");
+  await page.selectOption("#kind", "discover");
+  await page.locator("#paste").fill(ids.map((i) => `https://open.spotify.com/track/${i}`).join("\n") + "\nhttps://open.spotify.com/track/" + ids[0]);
+  await expect(page.locator("#paste-info")).toContainText("4 songs found (1 duplicates)");
+  await page.click("#paste-go");
+
+  await expect(page.locator("#story")).toBeVisible();
+  const cards = page.locator("#cards");
+  await expect(cards).toContainText("Who's really on your Discover Weekly?");
+  await expect(cards).toContainText("Om än bara för en stund");
+  await expect(cards).toContainText("reportedly Johan Röhr");
+  await expect(cards).toContainText("Released via Firefly Entertainment");
+  await expect(cards).toContainText("Released via Ameritz Music");
+  await expect(cards).not.toContainText("Creep");
+  await expect(page.locator("#year")).toBeHidden();
+  for (const b of bodies) for (const it of b.items) expect(it.track_id).toMatch(/^[A-Za-z0-9]{22}$/);
+
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#save")]);
+  expect(dl.suggestedFilename()).toBe("ghostwrapped-discover.png");
+});
+
+test("pasting a playlist link explains what to do instead", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#paste").fill("https://open.spotify.com/playlist/37i9dQZEVXcJZyENOWUFo7");
+  await expect(page.locator("#paste-info")).toContainText("can't open without a Spotify login");
+  await expect(page.locator("#paste-go")).toBeDisabled();
+});
