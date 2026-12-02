@@ -3,13 +3,18 @@ import { fromBundle, type Bundle, type DetectionData } from "./detect";
 import { collectJson, filterYear, latestYear, loadExport, makeLocal } from "./ingest";
 import { scoreAll } from "./score";
 import { compute } from "./stats";
+import { norm } from "./norm";
 import { emptyInfo, normalizeInfo, type Export, type Play, type TrackInfo } from "./types";
 
 export type Progress = { stage: "reading" | "matching" | "scoring"; done?: number; total?: number; note?: string };
 
 export interface EnrichItem {
   key: string; artist: string | null; title: string | null; track_id: string | null; artist_id?: string | null;
+  fans?: boolean; // ask the server for the artist's fan count even if no heuristic needs it
 }
+
+/** Called with interim results while lookups are still running. */
+export type OnPartial = (result: any) => void;
 
 const BATCH = 50; // server MAX_ITEMS
 const PARALLEL = 3;
@@ -26,8 +31,9 @@ export const MAX_TRIES = 4;
 export async function enrichRemote(
   url: string, items: EnrichItem[], onProgress: (done: number) => void,
   fetchFn: typeof fetch = fetch,
+  infos: Map<string, TrackInfo> = new Map(), // filled in place, so callers can render interim results
 ): Promise<{ infos: Map<string, TrackInfo>; error: string | null; spotifyUnavailableUntil: number }> {
-  const infos = new Map<string, TrackInfo>();
+  let done = 0;
   let spotifyUnavailableUntil = 0;
   const byKey = new Map(items.map((it) => [it.key, it]));
   const tries = new Map<string, number>();
@@ -48,7 +54,7 @@ export async function enrichRemote(
         });
         if (!r.ok) throw new Error(`enrichment service returned ${r.status}`);
         const j = await r.json();
-        for (const [k, v] of Object.entries(j.tracks ?? {})) infos.set(k, normalizeInfo(v as TrackInfo));
+        for (const [k, v] of Object.entries(j.tracks ?? {})) { infos.set(k, normalizeInfo(v as TrackInfo)); done++; }
         spotifyUnavailableUntil = Math.max(spotifyUnavailableUntil, j.spotify_unavailable_until ?? 0);
         for (const k of (j.deferred ?? []) as string[]) {
           const n = (tries.get(k) ?? 0) + 1;
@@ -60,7 +66,7 @@ export async function enrichRemote(
       } finally {
         inFlight--;
       }
-      onProgress(Math.min(infos.size, items.length));
+      onProgress(Math.min(done, items.length));
     }
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
@@ -104,27 +110,33 @@ export class Analysis {
     for (const [k, v] of ranked) {
       if (out.length >= maxTracks || covered >= coverage * total) break;
       const p = first.get(k)!;
-      out.push({ key: k, artist: p.artist, title: p.track, track_id: p.trackId });
+      // names shared with real acts only count for obscure artists, so those need the fan count
+      const ambiguous = !!p.artist && !!this.dd.pfcArtists.get(norm(p.artist))?.ambiguous;
+      out.push({ key: k, artist: p.artist, title: p.track, track_id: p.trackId, ...(ambiguous ? { fans: true } : {}) });
       covered += v;
     }
     return out;
   }
 
-  async enrich(url: string | null, onProgress: (p: Progress) => void) {
-    const items = this.items();
-    if (url) {
-      onProgress({ stage: "matching", done: 0, total: items.length });
-      const { infos, error } = await enrichRemote(url, items, (done) =>
-        onProgress({ stage: "matching", done, total: items.length }));
-      this.infos = infos;
-      this.enrichError = error;
-    } else {
-      this.enrichError = "offline";
-    }
+  /** Name-list results right away; lookups then refine them in place (onPartial gets interim stats). */
+  async enrich(url: string | null, onProgress: (p: Progress) => void, onPartial?: OnPartial, year: () => number | null = () => null) {
     for (const p of this.exp.plays) {
       if (p.kind === "music" && p.key && !this.infos.has(p.key)) this.infos.set(p.key, emptyInfo(p.key, p.track, p.artist));
     }
+    const items = this.items();
+    if (!url) { this.enrichError = "offline"; return; }
+    this.refining = { done: 0, total: items.length };
+    onPartial?.(this.stats(year()));
+    const { error } = await enrichRemote(url, items, (done) => {
+      this.refining = { done, total: items.length };
+      onProgress({ stage: "matching", done, total: items.length });
+      onPartial?.(this.stats(year()));
+    }, fetch, this.infos);
+    this.enrichError = error;
+    this.refining = null;
   }
+
+  refining: { done: number; total: number } | null = null;
 
   stats(year: number | null) {
     const y = year ?? latestYear(this.exp.plays, this.local);
@@ -135,45 +147,101 @@ export class Analysis {
     result.years = this.years;
     result.enrich_error = this.enrichError;
     result.attribution = this.dd.attribution;
+    result.refining = this.refining;
     return result;
   }
 }
 
 // ---- pasted track lists ------------------------------------------------------------------
 
-import { itemKey, sample, type ParsedPaste } from "./paste";
-import { pasteStats } from "./paste-stats";
+import { itemKey, sample, type ParsedPaste, type PastedTrack } from "./paste";
+import { pasteStats, VERDICT_MAX } from "./paste-stats";
 
 /** Lists longer than this are estimated from a seeded random sample. */
 export const PASTE_SAMPLE = 1000;
 
+export interface ExpandedList { kind: string; id: string; name: string | null; count: number; truncated: boolean; error?: string }
+
+/** Playlist/album links -> their tracks, via the lookup service (public lists only, first 100 tracks). */
+async function expandContainers(url: string, parsed: ParsedPaste): Promise<{ tracks: PastedTrack[]; lists: ExpandedList[] }> {
+  const links = parsed.containers.filter((c) => (c.kind === "playlist" || c.kind === "album") && c.id).slice(0, 5);
+  if (!links.length) return { tracks: [], lists: [] };
+  const expandUrl = url.replace(/\/enrich$/, "/expand");
+  const tracks: PastedTrack[] = [];
+  const lists: ExpandedList[] = [];
+  // one link per request: big playlist pages are expensive to parse on the free plan
+  const results = await Promise.all(links.map(async (link) => {
+    try {
+      const r = await fetch(expandUrl, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ links: [link] }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      return ((await r.json()).lists ?? [])[0] ?? null;
+    } catch {
+      return { kind: link.kind, id: link.id, name: null, tracks: [], truncated: false, error: "unavailable" };
+    }
+  }));
+  for (const l of results) {
+    if (!l) continue;
+    for (const t of l.tracks ?? []) tracks.push({ kind: "track", id: t.id, title: t.title || null, artist: t.artist || null });
+    lists.push({ kind: l.kind, id: l.id, name: l.name, count: (l.tracks ?? []).length, truncated: !!l.truncated, error: l.error });
+  }
+  return { tracks, lists };
+}
+
 export async function analyzePaste(
   parsed: ParsedPaste, kind: string, bundle: Bundle, url: string | null, onProgress: (p: Progress) => void,
+  onPartial?: OnPartial,
 ) {
   const dd = fromBundle(bundle);
-  const chosen = sample(parsed.tracks, PASTE_SAMPLE);
+  let lists: ExpandedList[] = [];
+  let all = parsed.tracks;
+  if (url && parsed.containers.length) {
+    onProgress({ stage: "reading", note: "Opening playlist…" });
+    const ex = await expandContainers(url, parsed);
+    lists = ex.lists;
+    const seen = new Set(all.map(itemKey));
+    all = [...all, ...ex.tracks.filter((t) => !seen.has(itemKey(t)) && seen.add(itemKey(t)))];
+  }
+  const chosen = sample(all, PASTE_SAMPLE);
+  const verdicts = chosen.length <= VERDICT_MAX;
   const items: EnrichItem[] = chosen.map((t) => ({
     key: itemKey(t), artist: t.artist, title: t.title,
     track_id: t.kind === "track" ? t.id : null,
     ...(t.kind === "artist" && t.id ? { artist_id: t.id } : {}),
+    ...(verdicts ? { fans: true } : {}),
   }));
-  let infos = new Map<string, TrackInfo>();
+  const infos = new Map<string, TrackInfo>(items.map((it) => [it.key, emptyInfo(it.key, it.title, it.artist)]));
+  const placeholder = new Map(infos); // replaced by the server's answer once a key comes back
+  const pending = new Set(url ? items.map((i) => i.key) : []);
   let error: string | null = "offline";
   let spotifyUnavailableUntil = 0;
+
+  const build = () => {
+    const result: any = pasteStats(
+      {
+        kind, total: all.length, duplicates: parsed.duplicates, keys: items.map((i) => i.key),
+        artistKeys: items.filter((i) => i.artist_id || (!i.track_id && !i.title)).map((i) => i.key),
+        pendingKeys: [...pending],
+      },
+      infos, scoreAll(infos, dd), dd,
+    );
+    result.lists = lists;
+    result.enrich_error = pending.size ? null : error;
+    result.spotify_unavailable_until = spotifyUnavailableUntil || null;
+    result.refining = pending.size ? { done: items.length - pending.size, total: items.length } : null;
+    return result;
+  };
+
   if (url) {
     onProgress({ stage: "matching", done: 0, total: items.length });
-    ({ infos, error, spotifyUnavailableUntil } = await enrichRemote(url, items, (done) => onProgress({ stage: "matching", done, total: items.length })));
+    ({ error, spotifyUnavailableUntil } = await enrichRemote(url, items, (done) => {
+      for (const k of [...pending]) if (infos.get(k) !== placeholder.get(k)) pending.delete(k);
+      onProgress({ stage: "matching", done, total: items.length });
+      if (done) onPartial?.(build());
+    }, fetch, infos));
+    pending.clear();
   }
-  for (const it of items) if (!infos.has(it.key)) infos.set(it.key, emptyInfo(it.key, it.title, it.artist));
   onProgress({ stage: "scoring" });
-  const result: any = pasteStats(
-    {
-      kind, total: parsed.tracks.length, duplicates: parsed.duplicates, keys: items.map((i) => i.key),
-      artistKeys: items.filter((i) => i.artist_id || (!i.track_id && !i.title)).map((i) => i.key),
-    },
-    infos, scoreAll(infos, dd), dd,
-  );
-  result.enrich_error = error;
-  result.spotify_unavailable_until = spotifyUnavailableUntil || null;
-  return result;
+  return build();
 }

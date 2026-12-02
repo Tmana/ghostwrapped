@@ -50,7 +50,14 @@ function render(s: any) {
     sel.hidden = false;
     sel.innerHTML = (s.years as number[]).map((y) => `<option value="${y}" ${y === s.year ? "selected" : ""}>${y}</option>`).join("");
   }
-  show("story");
+  const r = s.refining;
+  $("refining").hidden = !r;
+  if (r) {
+    $("refining-text").textContent =
+      `Checking labels and catalog data: ${r.done.toLocaleString()} of ${r.total.toLocaleString()} songs. The numbers will update as we go.`;
+    $("refining-bar").style.width = `${r.total ? (100 * r.done) / r.total : 0}%`;
+  }
+  if (story.hidden) show("story"); // interim updates keep the reader's scroll position
 }
 
 function startWorker(firstText: string): Worker {
@@ -63,6 +70,7 @@ function startWorker(firstText: string): Worker {
   worker.onmessage = (ev) => {
     const m = ev.data;
     if (m.type === "progress") {
+      if (m.note) $("busy-text").textContent = m.note;
       if (m.stage === "matching" && m.total) {
         $("busy-text").textContent = `Looking up ${m.total.toLocaleString()} tracks…`;
         $("busy-bar").style.width = `${10 + (85 * (m.done ?? 0)) / m.total}%`;
@@ -116,19 +124,21 @@ function updatePaste() {
     notes.push(`${parts.join(" and ")} to check${parsed.duplicates ? ` (${parsed.duplicates} duplicates skipped)` : ""}.`);
   }
   if (n > PASTE_SAMPLE) notes.push(`We'll check a random ${PASTE_SAMPLE.toLocaleString()} of them and estimate the rest.`);
-  if (parsed.containers.length && !n)
-    notes.push("That's a link to a whole playlist or album, which we can't open without a Spotify login. Open it in the desktop app, select all the songs and copy those instead.");
+  const lists = parsed.containers.filter((c) => c.kind === "playlist" || c.kind === "album").length;
+  if (lists) notes.push(`${lists} ${lists === 1 ? "playlist/album link" : "playlist/album links"}: we'll read the first 100 songs of each (public lists only).`);
+  if (parsed.containers.some((c) => c.kind === "collection"))
+    notes.push("Liked Songs can't be opened from a link. Open Liked Songs in the desktop app, select all the songs and copy those instead.");
   else if (!n && pasteBox.value.trim()) notes.push("Nothing to check in that text yet.");
   pasteInfo.textContent = notes.join(" ");
-  pasteGo.disabled = !n;
-  $("kind-field").hidden = n <= VERDICT_MAX;
+  pasteGo.disabled = !n && !lists;
+  $("kind-field").hidden = n + lists * 100 <= VERDICT_MAX;
 }
 pasteBox.addEventListener("paste", (e) => { pastedHtml = e.clipboardData?.getData("text/html") ?? ""; });
 pasteBox.addEventListener("input", () => { if (!pasteBox.value.trim()) pastedHtml = ""; updatePaste(); });
 pasteGo.addEventListener("click", () => {
-  if (!parsed?.tracks.length) return;
+  if (!parsed?.tracks.length && !parsed?.containers.length) return;
   startWorker("Checking your songs…").postMessage({
-    type: "paste", parsed, kind: parsed.tracks.length > VERDICT_MAX ? $<HTMLSelectElement>("kind").value : "other", enrichUrl: ENRICH_URL,
+    type: "paste", parsed, kind: $("kind-field").hidden ? "other" : $<HTMLSelectElement>("kind").value, enrichUrl: ENRICH_URL,
   });
 });
 

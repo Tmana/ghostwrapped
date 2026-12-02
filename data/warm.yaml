@@ -1,0 +1,19 @@
+# Lists whose tracks we pre-load into the shared lookup cache (weekly, from CI), so the songs
+# people are most likely to paste come back instantly. Spotify mood/background playlists are
+# where ghost-artist tracks concentrate. Ids verified via /expand on 2026-12-02.
+playlists:
+  - { id: 37i9dQZF1DWZeKCadgRdKQ, name: Deep Focus }
+  - { id: 37i9dQZF1DX4sWSpwq3LiO, name: Peaceful Piano }
+  - { id: 37i9dQZF1DX3Ogo9pFvBkY, name: Ambient Relaxation }
+  - { id: 37i9dQZF1DWZd79rJ6a7lp, name: Sleep }
+  - { id: 37i9dQZF1DWV7EzJMK2FUI, name: Jazz in the Background }
+  - { id: 37i9dQZF1DWWQRwui0ExPn, name: lofi beats }
+  - { id: 37i9dQZF1DX8Uebhn9wzrS, name: chill lofi study beats }
+  - { id: 37i9dQZF1DWXLeA8Omikj7, name: Brain Food }
+  - { id: 37i9dQZF1DX0jgyAiPl8Af, name: Peaceful Guitar }
+  - { id: 37i9dQZF1DX4PP3DA4J0N8, name: Nature Sounds }
+  - { id: 37i9dQZF1DWZqd5JICZI0u, name: Peaceful Meditation }
+  - { id: 37i9dQZF1DX9sIqqvKsjG8, name: Instrumental Study }
+  - { id: 37i9dQZF1DXcCnTAt8CfNe, name: Musical Therapy }
+  - { id: 37i9dQZF1DWYoYGBbGKurt, name: lofi chill }
+  - { id: 37i9dQZF1DX5trt9i14X7j, name: Coding Mode }

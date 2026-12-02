@@ -64,3 +64,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  warm:
+    # After each deploy (and weekly), pre-load the shared lookup cache with mood playlists and
+    # known ghost artists so the most likely pastes come back instantly. Best effort.
+    needs: deploy
+    if: ${{ vars.ENRICH_URL != '' }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Warm cache
+        working-directory: py
+        env:
+          ENRICH_URL: ${{ vars.ENRICH_URL }}
+        run: uv sync && uv run ghostwrapped warm

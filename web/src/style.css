@@ -117,3 +117,7 @@ a.button { display: inline-block; text-decoration: none; color: var(--fg); backg
 .remind-email p { flex-basis: 100%; margin: 0; }
 .got-it { margin: 8px 0 0; font-size: 20px; }
 @media (max-width: 520px) { .how { grid-template-columns: 1fr; } }
+.refining { position: sticky; top: 0; z-index: 6; padding: 10px 16px 8px; font-size: 13px; color: var(--muted);
+             background: rgba(12, 10, 20, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.refining .meter { margin-top: 6px; height: 3px; }
+@media (min-width: 601px) { .refining { padding-right: 330px; } }

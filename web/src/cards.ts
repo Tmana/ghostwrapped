@@ -183,8 +183,8 @@ function renderVerdicts(s: any): string {
     : `Your ${items.length} checks`;
   const blocks = items.map((it) => `
     <div class="check">
-      <h3>${itemName(it)}</h3>
-      ${it.matched ? "" : `<p class="small warn">We couldn't find this in the catalog. Check the spelling, or paste a Spotify link instead.</p>`}
+      <h3>${it.pending && !it.artist ? `<span class="muted">Looking up…</span>` : itemName(it)}</h3>
+      ${it.matched || it.pending ? "" : `<p class="small warn">We couldn't find this in the catalog. Check the spelling, or paste a Spotify link instead.</p>`}
       ${verdictLine("Ghost artist", "pfc", it.pfc)}
       ${verdictLine("AI-generated", "ai", it.ai)}
       ${it.fans != null ? `<p class="muted small">${num(it.fans)} fans on Deezer</p>` : ""}
@@ -198,20 +198,24 @@ function renderVerdicts(s: any): string {
 export function renderPlaylist(s: any): string {
   if (s.items) return renderVerdicts(s);
   const k = KINDS[s.kind] ?? KINDS.other;
+  const named = (s.lists ?? []).filter((l: any) => l.name);
+  const listName: string | null = named.length === 1 && s.kind === "playlist" ? named[0].name : null;
+  const truncNote = (s.lists ?? []).some((l: any) => l.truncated)
+    ? `<p class="muted small">Pasted playlist links show their first 100 songs. For the whole list, copy the songs in the desktop app instead.</p>` : "";
   const out: string[] = [];
   const sampleNote = s.sampled
     ? `<p class="muted small">Estimated from a random sample of ${num(s.analysed)} of your ${num(s.total)} songs (± is the 95% margin of error).</p>`
     : `<p class="muted small">${num(s.total)} songs checked${s.duplicates ? ` (${s.duplicates} duplicates ignored)` : ""}.</p>`;
   out.push(card("neutral", `
-    <p class="kicker">Ghostwrapped · ${esc(k.label)}</p>
-    <h1>Who's really on ${esc(k.label)}?</h1>
+    <p class="kicker">Ghostwrapped · ${esc(listName ?? k.label)}</p>
+    <h1>Who's really on ${esc(listName ?? k.label)}?</h1>
     <div class="split">
       <div><p class="kicker">AI-generated</p><div class="big ai-c">${pctLine(s.ai, s.sampled)}</div>
         <p class="muted small">${s.ai.tracks_flagged} songs by ${s.ai.artists_flagged} artists</p></div>
       <div><p class="kicker">Ghost artists</p><div class="big pfc-c">${pctLine(s.pfc, s.sampled)}</div>
         <p class="muted small">${s.pfc.tracks_flagged} songs by ${s.pfc.artists_flagged} artists</p></div>
     </div>
-    ${sampleNote}
+    ${sampleNote}${truncNote}
     <p class="muted small">Shares are by number of songs. Ranges run from confirmed only up to everything possible.</p>`));
 
   for (const [cat, label, title] of [["pfc", "Ghost artists", "The ghosts in here"], ["ai", "AI-generated", "The machines in here"]]) {

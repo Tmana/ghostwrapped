@@ -10,9 +10,11 @@ Results are estimates shown as a range (Confirmed / Likely / Possible), and ever
 
 * **Full year**: drop the Spotify privacy export (zip). Minutes, timestamps, hour/month charts.
 * **Instant check**: paste a track list copied from the Spotify desktop app (Ctrl+A, Ctrl+C in any playlist,
-  Liked Songs, Discover Weekly…). Shares are by number of songs; lists over 1,000 songs are estimated from a
-  seeded random sample with a 95% margin of error. Pasted links carry only track ids, so this mode needs
-  the Worker's Spotify credentials (`SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` secrets).
+  Liked Songs, Discover Weekly…), a public playlist/album link (first 100 songs), song or artist links, or typed
+  `Artist – Song` / artist names. Up to 10 items get one verdict each; longer lists get shares by number of
+  songs, estimated from a seeded random sample of 1,000 with a 95% margin of error above that.
+
+Results appear immediately from the name lists and refine live as catalog lookups come back.
 
 ## How it works
 
@@ -80,6 +82,13 @@ gh workflow run pages.yml                           # rebuild the site with look
 ```
 
 Local: `npx wrangler d1 migrations apply ghostwrapped-cache --local && npx wrangler dev --port 8788`.
+
+Bare Spotify ids (pasted links) are named via Spotify's public embed pages (`open.spotify.com/embed/...`),
+because dev-mode Web API apps get only a few hundred calls a day before a ~24 h lock-out; the API is a
+fallback, behind a circuit breaker. `POST /expand` reads public playlist/album track lists the same way.
+Artist/album lookups are cached in D1 too (trimmed to the fields we use), and the artist fan count is only
+fetched when a heuristic needs it. `ghostwrapped warm` pre-loads the cache with the mood playlists in
+`data/warm.yaml` and every curated alias; CI runs it after each deploy.
 Optional secrets: `npx wrangler secret put SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`.
 
 ## Curating detection data

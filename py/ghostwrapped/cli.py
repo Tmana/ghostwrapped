@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 from collections import Counter
@@ -112,6 +113,17 @@ def cmd_build_data(a) -> int:
     return 0
 
 
+def cmd_warm(a) -> int:
+    from .curate.warm import warm
+
+    url = a.url or os.environ.get("ENRICH_URL")
+    if not url:
+        print("Set --url or ENRICH_URL (e.g. https://ghostwrapped-enrich.<account>.workers.dev/enrich)", file=sys.stderr)
+        return 2
+    print(warm(url, detect_data.data_dir(), parallel=a.parallel))
+    return 0
+
+
 def cmd_serve(a) -> int:
     from .server import serve
 
@@ -145,6 +157,11 @@ def main(argv=None) -> int:
     bd.add_argument("--src", help="detection data dir (default: repo data/)")
     bd.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "web/src/generated/detection.json"))
     bd.set_defaults(fn=cmd_build_data)
+
+    wm = sub.add_parser("warm", help="pre-load the shared lookup cache with mood playlists + known ghost artists")
+    wm.add_argument("--url", help="enrichment endpoint (default: $ENRICH_URL)")
+    wm.add_argument("--parallel", type=int, default=2)
+    wm.set_defaults(fn=cmd_warm)
 
     sv = sub.add_parser("serve", help="run the enrichment API used by the web app")
     sv.add_argument("--host", default="127.0.0.1")

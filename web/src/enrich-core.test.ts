@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { type Cache, Enricher, noCache, Upstream, validate } from "../../server/core/enrich";
+import { type Cache, Enricher, noCache, parseEmbed, Upstream, validate } from "../../server/core/enrich";
 
 const memCache = (): Cache & { m: Map<string, unknown> } => {
   const m = new Map<string, unknown>();
@@ -17,7 +17,7 @@ function mockFetch(routes: Record<string, unknown | (() => unknown)>) {
     const hit = Object.entries(routes).find(([pat]) => url.includes(pat));
     if (!hit) return new Response("{}", { status: 404 });
     const body = typeof hit[1] === "function" ? (hit[1] as () => unknown)() : hit[1];
-    return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+    return new Response(typeof body === "string" ? body : JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
   }) as unknown as typeof fetch;
   return { f, calls };
 }
@@ -124,6 +124,47 @@ describe("enrich core", () => {
     expect(spotifyCalls).toBe(1); // second item skipped Spotify entirely
     expect(e.spotifyBlockedUntil).toBeGreaterThan(Date.now() + 80_000_000);
     expect(Object.keys(res.tracks)).toEqual(["a", "b"]);
+  });
+
+  test("parseEmbed reads track, playlist and junk pages", () => {
+    const page = (entity: object) =>
+      `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { state: { data: { entity } } } } })}</script></html>`;
+    expect(parseEmbed(page({
+      type: "track", name: "Rest Here", releaseDate: { isoString: "2023-05-01T00:00:00Z" },
+      artists: [{ name: "Charles Bolt", uri: "spotify:artist:AAAAAAAAAAAAAAAAAAAAAA" }],
+    }))).toEqual({ type: "track", name: "Rest Here", release_date: "2023-05-01",
+      artists: [{ name: "Charles Bolt", id: "AAAAAAAAAAAAAAAAAAAAAA" }], tracks: [] });
+    const pl = parseEmbed(page({ type: "playlist", name: "Deep Focus", trackList: [
+      { uri: "spotify:track:BBBBBBBBBBBBBBBBBBBBBB", title: "Calm", subtitle: "Fjordlight Ensemble" },
+      { uri: "spotify:episode:CCCCCCCCCCCCCCCCCCCCCC", title: "Podcast", subtitle: "x" },
+    ] }));
+    expect(pl?.tracks).toEqual([{ id: "BBBBBBBBBBBBBBBBBBBBBB", title: "Calm", artist: "Fjordlight Ensemble" }]);
+    expect(parseEmbed("<html>no data</html>")).toBeNull();
+  });
+
+  test("bare track id: embed page first, no Spotify API call, artist fans skipped when not needed", async () => {
+    const page = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { state: { data: { entity: {
+      type: "track", name: "Creep", releaseDate: { isoString: "1993-02-22T00:00:00Z" },
+      artists: [{ name: "Radiohead", uri: "spotify:artist:4Z8W4fKeB5YxbusRsdQVPb" }] } } } } } })}</script>`;
+    const { f, calls } = mockFetch({
+      "open.spotify.com/embed/track/": () => page,
+      "/search?q=Radiohead+Creep": { data: [{ id: 1, title: "Creep", isrc: "GBAYE9200070", artist: { id: 399, name: "Radiohead" }, album: { id: 5 } }] },
+      "/album/5": { label: "XL Recordings", genres: { data: [{ name: "Alternative" }] }, upc: "123", tracks: { data: [] } },
+      "/artist/399": { nb_fan: 4000000, nb_album: 45 },
+    });
+    const cache = memCache();
+    const sp = { up: up(f), id: "i", secret: "s" };
+    const e = new Enricher(cache, up(f), sp, f, Infinity, up(f));
+    const info = await e.enrichOne({ key: "k", artist: null, title: null, track_id: "4uLU6hMCjMI75M1A2tKUQC" });
+    expect(info).toMatchObject({ title: "Creep", artists: ["Radiohead"], spotify_artist_ids: ["4Z8W4fKeB5YxbusRsdQVPb"],
+      label: "XL Recordings", sources: ["spotify-embed", "deezer"], deezer_artist_fans: null });
+    expect(calls.some((u) => u.includes("api.spotify.com") || u.includes("accounts.spotify.com"))).toBe(false);
+    expect(calls.some((u) => u.includes("/artist/399"))).toBe(false); // old, non-mood release: fans not needed
+    expect(cache.m.get("dz_album|5")).toEqual({ label: "XL Recordings", release_date: null, genres: { data: [{ name: "Alternative" }] } });
+
+    const forced = await new Enricher(memCache(), up(f), null, f, Infinity, up(f))
+      .enrichOne({ key: "k2", artist: null, title: null, track_id: "4uLU6hMCjMI75M1A2tKUQC", fans: true });
+    expect(forced.deezer_artist_fans).toBe(4000000);
   });
 
   test("validate refuses listening-history fields", () => {

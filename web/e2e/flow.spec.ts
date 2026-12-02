@@ -104,7 +104,8 @@ test("a few songs and artists -> one verdict each; only ids/names are sent", asy
   await expect(cards).toContainText("Released via Firefly Entertainment");
   await expect(cards.locator(".check", { hasText: "Creep" }).locator(".pill").first()).toHaveText("No evidence found");
   for (const b of bodies) for (const it of b.items) {
-    expect(Object.keys(it).every((k) => ["key", "artist", "title", "track_id", "artist_id"].includes(k))).toBe(true);
+    expect(Object.keys(it).every((k) => ["key", "artist", "title", "track_id", "artist_id", "fans"].includes(k))).toBe(true);
+    expect(it.fans).toBe(true); // verdict views ask for the artist's fan count
   }
 });
 
@@ -135,11 +136,48 @@ test("reminder links point at the right day", async ({ page }) => {
   expect(dl.suggestedFilename()).toBe("spotify-data-reminder.ics");
 });
 
-test("pasting a playlist link explains what to do instead", async ({ page }) => {
+test("pasting a playlist link reads its songs; Liked Songs links explain the workaround", async ({ page }) => {
+  await mockEnrich(page);
+  const ids = Object.keys(NAMED);
+  await page.route("**/expand", async (route) => {
+    const tracks = [...ids.map((id) => ({ id, title: NAMED[id][1], artist: NAMED[id][0] })),
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `Fi11er${String(i).padStart(2, "0")}aaaaaaaaaaaaaa`, title: `Song ${i}`, artist: `Filler Artist ${i}` }))];
+    await route.fulfill({ json: { lists: [{ kind: "playlist", id: "37i9dQZF1DWZeKCadgRdKQ", name: "Deep Focus", tracks, truncated: false }] } });
+  });
   await page.goto("/");
-  await page.locator("#paste").fill("https://open.spotify.com/playlist/37i9dQZEVXcJZyENOWUFo7");
-  await expect(page.locator("#paste-info")).toContainText("can't open without a Spotify login");
+  await page.locator("#paste").fill("https://open.spotify.com/collection/tracks");
+  await expect(page.locator("#paste-info")).toContainText("Liked Songs can't be opened from a link");
   await expect(page.locator("#paste-go")).toBeDisabled();
+
+  await page.locator("#paste").fill("https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ?si=x");
+  await expect(page.locator("#paste-info")).toContainText("first 100 songs");
+  await expect(page.locator("#paste-go")).toBeEnabled();
+  await page.click("#paste-go");
+  const cards = page.locator("#cards");
+  await expect(cards).toContainText("Who's really on Deep Focus?");
+  await expect(cards).toContainText("Om än bara för en stund");
+  await expect(page.locator("#refining")).toBeHidden(); // final result
+});
+
+test("export results show at once and refine while lookups run", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((r) => { release = r; });
+  await page.route("**/enrich", async (route) => {
+    await gate; // hold lookups so the interim (name-list) result is visible
+    const body = JSON.parse(route.request().postData() ?? "{}");
+    const tracks: Record<string, object> = {};
+    for (const it of body.items) tracks[it.key] = { key: it.key, title: it.title, artists: [it.artist], label: it.key === "spotify:t03" ? "Overtone Studios" : "Some Label", sources: ["deezer"] };
+    await route.fulfill({ json: { tracks, deferred: [] } });
+  });
+  await page.goto("/");
+  await page.locator("#file").setInputFiles({ name: "my_spotify_data.zip", mimeType: "application/zip", buffer: await fixtureZip() });
+  await expect(page.locator("#story")).toBeVisible();
+  await expect(page.locator("#refining")).toBeVisible();
+  await expect(page.locator("#refining-text")).toContainText("of");
+  await expect(page.locator("#cards")).not.toContainText("Released via Overtone Studios");
+  release();
+  await expect(page.locator("#refining")).toBeHidden();
+  await expect(page.locator("#cards")).toContainText("Released via Overtone Studios");
 });
 
 test("story timeline renders and filters by thread", async ({ page }) => {

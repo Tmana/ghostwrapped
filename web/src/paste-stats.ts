@@ -20,6 +20,7 @@ const pct = (part: number, whole: number) => (whole ? Math.floor((20000 * part +
 export interface PasteMeta {
   kind: string; total: number; duplicates: number; keys: string[];
   artistKeys?: string[]; // keys that are artist checks rather than songs
+  pendingKeys?: string[]; // still being looked up
 }
 
 /** Up to this many items get a per-item verdict view instead of percentages. */
@@ -28,6 +29,7 @@ export const VERDICT_MAX = 10;
 export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, scores: Map<string, TrackScore>, dd: DetectionData) {
   const n = meta.keys.length;
   const isArtist = new Set(meta.artistKeys ?? []);
+  const pending = new Set(meta.pendingKeys ?? []);
   const matched = meta.keys.filter((k) => infos.get(k)?.sources.some((s) => !s.startsWith("error:"))).length;
   const cat = (c: "ai" | "pfc") => {
     const counts = { confirmed: 0, likely: 0, possible: 0 };
@@ -87,6 +89,7 @@ export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, score
             title: isArtist.has(k) ? null : info.title,
             artist: info.artists.join(", ") || null,
             matched: info.sources.some((x) => !x.startsWith("error:")),
+            pending: pending.has(k),
             fans: info.deezer_artist_fans,
             ai: { tier: sc.ai.tier, reasons: sc.ai.reasons },
             pfc: { tier: sc.pfc.tier, reasons: sc.pfc.reasons },
