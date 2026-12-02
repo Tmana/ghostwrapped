@@ -10,32 +10,22 @@
 </head>
 <body>
   <main id="landing">
-    <section class="hero neutral"><div class="card">
-      <p class="kicker">Ghostwrapped</p>
-      <h1>Who was really playing?</h1>
-      <p class="lede">Your year in music, minus the people. Find out how much of what you streamed was
-        <b class="ai-c">AI-generated</b>, or came from <b class="pfc-c">ghost artists</b>: stock tracks released under invented names.</p>
-
-      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your Spotify data export">
-        <p><b>Drop your Spotify data here</b></p>
-        <p class="muted small">my_spotify_data.zip, or the Streaming_History JSON files</p>
-        <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
-      </div>
-      <p class="muted small">🔒 Your listening history stays in this browser. Only track identifiers are looked up, to find each release's label.</p>
-      <p class="small">No export yet? <a href="#paste-section">Check a playlist instead ↓</a> · <a href="#story-section">Why this exists ↓</a></p>
+    <section class="hero neutral" id="paste-section"><div class="card">
       <p id="err" class="warn" hidden></p>
-    </div></section>
-
-    <section class="neutral" id="paste-section"><div class="card">
-      <p class="kicker">Instant check</p>
-      <h2>Check a playlist</h2>
-      <p class="muted">Any playlist works, including your Liked Songs, Discover Weekly, Release Radar, daylist or Top Songs.</p>
-      <ol class="steps">
-        <li>Open it in the Spotify <b>desktop app</b>.</li>
-        <li>Click any song, then press <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd><kbd>A</kbd>, <kbd>⌘</kbd><kbd>C</kbd> on a Mac).</li>
-        <li>Paste below.</li>
-      </ol>
-      <label class="field">What is it?
+      <p class="kicker">Ghostwrapped</p>
+      <h1>Who's really on your playlists?</h1>
+      <p class="lede">Check a playlist, your top songs, or any song or artist for <b class="ai-c">AI-generated music</b>
+        and <b class="pfc-c">ghost artists</b>: stock tracks released under invented names.</p>
+      <div class="how">
+        <div><b>A playlist, Liked Songs or Top Songs</b>
+          <p class="muted small">Open it in the Spotify desktop app, click any song, then <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd><kbd>A</kbd>, <kbd>⌘</kbd><kbd>C</kbd> on a Mac).</p></div>
+        <div><b>A song or an artist</b>
+          <p class="muted small">Share → Copy link in Spotify, or just type <i>Artist – Song</i> or an artist's name, one per line.</p></div>
+      </div>
+      <textarea id="paste" rows="4" spellcheck="false" aria-label="Songs, artists or Spotify links to check"
+        placeholder="Paste here (Ctrl+V / ⌘V), or type e.g.&#10;Maya Åström&#10;The Velvet Sundown – Dust on the Wind"></textarea>
+      <p id="paste-info" class="muted small" aria-live="polite"></p>
+      <label class="field" id="kind-field" hidden>What is it?
         <select id="kind">
           <option value="playlist">A playlist</option>
           <option value="liked">My Liked Songs</option>
@@ -46,24 +36,45 @@
           <option value="other">Something else</option>
         </select>
       </label>
-      <textarea id="paste" rows="5" spellcheck="false" placeholder="Paste the copied songs here (Ctrl+V / ⌘V)"></textarea>
-      <p id="paste-info" class="muted small" aria-live="polite"></p>
-      <button id="paste-go" disabled>Check these songs</button>
+      <button id="paste-go" class="primary" disabled>Check</button>
+      <p class="next small">Want your whole year? <a href="#year-section">Request your Spotify data →</a>
+        <span class="muted">·</span> <a href="#story-section">Why this exists</a></p>
     </div></section>
 
-    <section class="neutral"><div class="card">
-      <p class="kicker">Don't have it yet?</p>
-      <h2>Get your data from Spotify</h2>
-      <p class="muted">Spotify doesn't let other apps fetch this for you, so you ask for it once and it arrives by email.</p>
+    <section class="neutral" id="year-section"><div class="card">
+      <p class="kicker">Your whole year</p>
+      <h2>Get your full listening history</h2>
+      <p class="muted">Spotify keeps every play you've made, but only sends it to you by email, and it takes a while.
+        Request it once now; when it arrives, drop it here for your year in ghosts and machines: minutes, months and the hours they creep in.</p>
       <ol class="steps">
-        <li>Open your <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">Spotify privacy settings</a> and log in.</li>
-        <li>Tick <b>Extended streaming history</b> (best: every play, takes up to 30 days). For a faster look, also tick <b>Account data</b> (last year only, about 5 days).</li>
+        <li>Open your <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener"><b>Spotify privacy settings</b></a> and log in.</li>
+        <li>Tick <b>Extended streaming history</b> (every play, takes up to 30 days) and <b>Account data</b> (last year, about 5 days).</li>
         <li>Press <b>Request data</b>, then confirm the email Spotify sends you.</li>
-        <li>When the "your data is ready" email arrives, download the zip and drop it above. The link expires after 14 days.</li>
       </ol>
-      <p class="small">Add a reminder:
-        <button class="link" data-remind="6">in 6 days</button> ·
-        <button class="link" data-remind="30">in 30 days</button></p>
+      <div class="remind">
+        <p class="remind-title">⏰ Remind me when it's ready</p>
+        <div class="remind-when" role="radiogroup" aria-label="When">
+          <label><input type="radio" name="remind-days" value="6" checked> In 6 days <span class="muted small">(Account data)</span></label>
+          <label><input type="radio" name="remind-days" value="30"> In 30 days <span class="muted small">(Extended history)</span></label>
+        </div>
+        <div class="remind-actions">
+          <a id="remind-google" class="button primary" target="_blank" rel="noopener" href="#">Add to Google Calendar</a>
+          <button id="remind-ics" type="button">Apple / Outlook (.ics)</button>
+        </div>
+        <div id="remind-email" class="remind-email" hidden>
+          <input id="remind-email-addr" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email for reminder">
+          <button id="remind-email-go" type="button">Email me</button>
+          <p id="remind-email-info" class="muted small"></p>
+        </div>
+      </div>
+
+      <h3 class="got-it">Already got it?</h3>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your Spotify data export">
+        <p><b>Drop your Spotify data here</b></p>
+        <p class="muted small">my_spotify_data.zip, or the Streaming_History JSON files. The download link in Spotify's email expires after 14 days.</p>
+        <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
+      </div>
+      <p class="muted small">🔒 Your listening history stays in this browser. Only song identifiers are looked up.</p>
     </div></section>
 
     <section class="neutral story" id="story-section"><div class="card">

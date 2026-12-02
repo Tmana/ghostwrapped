@@ -9,7 +9,10 @@ export interface TrackInfo {
   release_date: string | null; duration_s: number | null; genres: string[];
   deezer_artist_fans: number | null; deezer_artist_albums: number | null; sources: string[];
 }
-export interface Item { key: string; artist: string | null; title: string | null; track_id: string | null }
+export interface Item {
+  key: string; artist: string | null; title: string | null; track_id: string | null;
+  artist_id?: string | null; // Spotify artist id: "is this artist a ghost?" checks
+}
 export interface Cache {
   getMany(ns: string, keys: string[]): Promise<Map<string, unknown>>;
   put(ns: string, k: string, v: unknown): Promise<void>;
@@ -18,7 +21,7 @@ export interface Cache {
 const DEEZER = "https://api.deezer.com";
 const SPOTIFY = "https://api.spotify.com/v1";
 export const MAX_ITEMS = 50;
-const ALLOWED = new Set(["key", "artist", "title", "track_id"]);
+const ALLOWED = new Set(["key", "artist", "title", "track_id", "artist_id"]);
 const TRACK_ID_RE = /^[A-Za-z0-9]{22}$/;
 
 /** Thrown when a request has spent its outbound-call budget (Workers free plan: ~50 per request). */
@@ -40,16 +43,19 @@ export function validate(body: any): Item[] {
       throw new Error(`each item may only contain ${[...ALLOWED].sort().join(", ")}`);
     const tid = it.track_id ?? null;
     if (tid !== null && !(typeof tid === "string" && TRACK_ID_RE.test(tid))) throw new Error("bad track_id");
+    const aid = it.artist_id ?? null;
+    if (aid !== null && !(typeof aid === "string" && TRACK_ID_RE.test(aid))) throw new Error("bad artist_id");
     const artist = typeof it.artist === "string" ? it.artist.slice(0, 300) || null : null;
     const title = typeof it.title === "string" ? it.title.slice(0, 300) || null : null;
-    if (!tid && !(artist && title)) throw new Error("need track_id or artist+title");
-    return { key: it.key.slice(0, 600), artist, title, track_id: tid };
+    if (!tid && !aid && !artist) throw new Error("need track_id, artist_id or artist");
+    return { key: it.key.slice(0, 600), artist, title, track_id: tid, artist_id: aid };
   });
 }
 
-/** Server-side cache key derived from validated fields (never trust the client's `key`). */
 export function itemCacheKey(it: Item): string {
-  return it.track_id ? `sp:${it.track_id}` : `nm:${norm(it.artist ?? "")}\x1f${norm(it.title ?? "")}`;
+  if (it.track_id) return `sp:${it.track_id}`;
+  if (it.artist_id) return `spa:${it.artist_id}`;
+  return it.title ? `nm:${norm(it.artist ?? "")}\x1f${norm(it.title)}` : `nma:${norm(it.artist ?? "")}`;
 }
 
 function emptyInfo(key: string, title: string | null, artist: string | null): TrackInfo {
@@ -211,9 +217,24 @@ export class Enricher {
         }
       }
     }
+    if (it.artist_id && this.spotify) {
+      const a = await this.sp("sp_artist", it.artist_id, `/artists/${it.artist_id}`);
+      if (a) {
+        info.sources.push("spotify");
+        info.artists = [a.name];
+        info.spotify_artist_ids = [it.artist_id];
+        info.genres = a.genres ?? [];
+      }
+    }
+    // Artist-only checks (artist link or typed name): artist-level facts only.
+    const artist = it.artist ?? info.artists[0] ?? null;
+    const title = it.title ?? info.title;
+    if (!it.track_id && !title) {
+      if (artist) await this.fromDeezerArtist(info, artist);
+      return info;
+    }
     let dz: any = null;
     if (info.isrc) dz = await this.dz("dz_isrc", info.isrc, `/track/isrc:${encodeURIComponent(info.isrc)}`);
-    const artist = it.artist, title = it.title;
     if (!dz && artist && title) dz = await this.search(artist, title);
     if (dz) await this.fromDeezer(info, dz);
     else if (artist) await this.fromDeezerArtist(info, artist);

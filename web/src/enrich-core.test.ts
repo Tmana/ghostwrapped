@@ -107,6 +107,6 @@ describe("enrich core", () => {
   test("validate refuses listening-history fields", () => {
     expect(() => validate({ items: [{ key: "k", artist: "a", title: "b", ts: "2025-01-01" }] })).toThrow();
     expect(() => validate({ items: [{ key: "k", track_id: "nope" }] })).toThrow();
-    expect(validate({ items: [{ key: "k", artist: "a", title: "b" }] })[0]).toEqual({ key: "k", artist: "a", title: "b", track_id: null });
+    expect(validate({ items: [{ key: "k", artist: "a", title: "b" }] })[0]).toEqual({ key: "k", artist: "a", title: "b", track_id: null, artist_id: null });
   });
 });

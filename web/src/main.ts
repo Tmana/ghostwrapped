@@ -3,7 +3,8 @@ import { mountTimeline } from "./story";
 import { INTRO } from "./timeline";
 import { parsePaste, type ParsedPaste } from "./paste";
 import { PASTE_SAMPLE } from "./pipeline";
-import { reminderIcs } from "./ics";
+import { googleCalendarUrl, reminderIcs } from "./ics";
+import { VERDICT_MAX } from "./paste-stats";
 import { summaryPng } from "./share";
 import Worker from "./worker?worker";
 
@@ -92,8 +93,13 @@ for (const t of ["dragenter", "dragover"]) drop.addEventListener(t, (e) => { e.p
 for (const t of ["dragleave", "drop"]) drop.addEventListener(t, () => drop.classList.remove("over"));
 drop.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer?.files) analyze(e.dataTransfer.files); });
 
-document.querySelectorAll<HTMLButtonElement>("[data-remind]").forEach((b) =>
-  b.addEventListener("click", () => download(reminderIcs(+b.dataset.remind!, location.href), "spotify-data-reminder.ics")));
+// ---- reminders ----
+const appUrl = location.origin + location.pathname;
+const remindDays = () => +(document.querySelector<HTMLInputElement>('input[name="remind-days"]:checked')?.value ?? 6);
+const syncReminder = () => { $<HTMLAnchorElement>("remind-google").href = googleCalendarUrl(remindDays(), appUrl); };
+document.querySelectorAll('input[name="remind-days"]').forEach((r) => r.addEventListener("change", syncReminder));
+syncReminder();
+$("remind-ics").addEventListener("click", () => download(reminderIcs(remindDays(), appUrl), "spotify-data-reminder.ics"));
 
 // ---- paste a playlist ----
 const pasteBox = $<HTMLTextAreaElement>("paste"), pasteInfo = $("paste-info"), pasteGo = $<HTMLButtonElement>("paste-go");
@@ -104,20 +110,25 @@ function updatePaste() {
   parsed = parsePaste(pasteBox.value, pastedHtml);
   const n = parsed.tracks.length;
   const notes: string[] = [];
-  if (n) notes.push(`${n.toLocaleString()} song${n === 1 ? "" : "s"} found${parsed.duplicates ? ` (${parsed.duplicates} duplicates)` : ""}.`);
+  if (n) {
+    const artists = parsed.tracks.filter((t) => t.kind === "artist").length, songs = n - artists;
+    const parts = [songs && `${songs.toLocaleString()} song${songs === 1 ? "" : "s"}`, artists && `${artists} artist${artists === 1 ? "" : "s"}`].filter(Boolean);
+    notes.push(`${parts.join(" and ")} to check${parsed.duplicates ? ` (${parsed.duplicates} duplicates skipped)` : ""}.`);
+  }
   if (n > PASTE_SAMPLE) notes.push(`We'll check a random ${PASTE_SAMPLE.toLocaleString()} of them and estimate the rest.`);
   if (parsed.containers.length && !n)
     notes.push("That's a link to a whole playlist or album, which we can't open without a Spotify login. Open it in the desktop app, select all the songs and copy those instead.");
-  else if (!n && pasteBox.value.trim()) notes.push("No Spotify song links found in that text.");
+  else if (!n && pasteBox.value.trim()) notes.push("Nothing to check in that text yet.");
   pasteInfo.textContent = notes.join(" ");
   pasteGo.disabled = !n;
+  $("kind-field").hidden = n <= VERDICT_MAX;
 }
 pasteBox.addEventListener("paste", (e) => { pastedHtml = e.clipboardData?.getData("text/html") ?? ""; });
 pasteBox.addEventListener("input", () => { if (!pasteBox.value.trim()) pastedHtml = ""; updatePaste(); });
 pasteGo.addEventListener("click", () => {
   if (!parsed?.tracks.length) return;
   startWorker("Checking your songs…").postMessage({
-    type: "paste", parsed, kind: $<HTMLSelectElement>("kind").value, enrichUrl: ENRICH_URL,
+    type: "paste", parsed, kind: parsed.tracks.length > VERDICT_MAX ? $<HTMLSelectElement>("kind").value : "other", enrichUrl: ENRICH_URL,
   });
 });
 

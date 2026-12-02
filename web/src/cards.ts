@@ -147,7 +147,45 @@ function pctLine(c: any, sampled: boolean) {
   return sampled && c.moe ? `${r} <span class="moe">±${c.moe}</span>` : r;
 }
 
+const VERDICT: Record<string, string> = {
+  confirmed: "Confirmed", likely: "Likely", possible: "Possible", none: "No evidence found",
+};
+
+function itemName(it: any): string {
+  if (it.is_artist || !it.title) return esc(it.artist ?? "Unknown artist");
+  return `\u201c${esc(it.title)}\u201d <span class="muted">by ${esc(it.artist ?? "unknown")}</span>`;
+}
+
+function verdictLine(label: string, cat: string, v: any): string {
+  const why = v.reasons.map((w: any) =>
+    esc(w.detail) + (w.sources[0] ? ` · <a href="${safeUrl(w.sources[0])}" target="_blank" rel="noopener">source</a>` : "")).join("; ");
+  return `<div class="verdict v-${v.tier}"><span class="vlabel ${cat}-c">${label}</span><span class="pill ${esc(v.tier)}">${VERDICT[v.tier]}</span>
+    ${why ? `<p class="why">${why}</p>` : ""}</div>`;
+}
+
+/** A handful of songs/artists: one verdict each instead of percentages. */
+function renderVerdicts(s: any): string {
+  const items = s.items as any[];
+  const one = items.length === 1 ? items[0] : null;
+  const heading = one
+    ? one.is_artist || !one.title ? `Is ${esc(one.artist ?? "this artist")} real?` : `Who's really behind \u201c${esc(one.title)}\u201d?`
+    : `Your ${items.length} checks`;
+  const blocks = items.map((it) => `
+    <div class="check">
+      <h3>${itemName(it)}</h3>
+      ${it.matched ? "" : `<p class="small warn">We couldn't find this in the catalog. Check the spelling, or paste a Spotify link instead.</p>`}
+      ${verdictLine("Ghost artist", "pfc", it.pfc)}
+      ${verdictLine("AI-generated", "ai", it.ai)}
+      ${it.fans != null ? `<p class="muted small">${num(it.fans)} fans on Deezer</p>` : ""}
+    </div>`).join("");
+  return [
+    card("neutral", `<p class="kicker">Ghostwrapped · quick check</p><h1 class="h-check">${heading}</h1>${blocks}`),
+    methodology(s, "Checks use sourced lists of ghost and AI artists, plus each release's label."),
+  ].join("\n");
+}
+
 export function renderPlaylist(s: any): string {
+  if (s.items) return renderVerdicts(s);
   const k = KINDS[s.kind] ?? KINDS.other;
   const out: string[] = [];
   const sampleNote = s.sampled

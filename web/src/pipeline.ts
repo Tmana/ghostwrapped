@@ -7,7 +7,9 @@ import { emptyInfo, normalizeInfo, type Export, type Play, type TrackInfo } from
 
 export type Progress = { stage: "reading" | "matching" | "scoring"; done?: number; total?: number; note?: string };
 
-export interface EnrichItem { key: string; artist: string | null; title: string | null; track_id: string | null }
+export interface EnrichItem {
+  key: string; artist: string | null; title: string | null; track_id: string | null; artist_id?: string | null;
+}
 
 const BATCH = 50; // server MAX_ITEMS
 const PARALLEL = 3;
@@ -137,7 +139,7 @@ export class Analysis {
 
 // ---- pasted track lists ------------------------------------------------------------------
 
-import { sample, type ParsedPaste } from "./paste";
+import { itemKey, sample, type ParsedPaste } from "./paste";
 import { pasteStats } from "./paste-stats";
 
 /** Lists longer than this are estimated from a seeded random sample. */
@@ -148,7 +150,11 @@ export async function analyzePaste(
 ) {
   const dd = fromBundle(bundle);
   const chosen = sample(parsed.tracks, PASTE_SAMPLE);
-  const items: EnrichItem[] = chosen.map((t) => ({ key: `spotify:${t.id}`, artist: t.artist, title: t.title, track_id: t.id }));
+  const items: EnrichItem[] = chosen.map((t) => ({
+    key: itemKey(t), artist: t.artist, title: t.title,
+    track_id: t.kind === "track" ? t.id : null,
+    ...(t.kind === "artist" && t.id ? { artist_id: t.id } : {}),
+  }));
   let infos = new Map<string, TrackInfo>();
   let error: string | null = "offline";
   if (url) {
@@ -158,7 +164,10 @@ export async function analyzePaste(
   for (const it of items) if (!infos.has(it.key)) infos.set(it.key, emptyInfo(it.key, it.title, it.artist));
   onProgress({ stage: "scoring" });
   const result: any = pasteStats(
-    { kind, total: parsed.tracks.length, duplicates: parsed.duplicates, keys: items.map((i) => i.key) },
+    {
+      kind, total: parsed.tracks.length, duplicates: parsed.duplicates, keys: items.map((i) => i.key),
+      artistKeys: items.filter((i) => i.artist_id || (!i.track_id && !i.title)).map((i) => i.key),
+    },
     infos, scoreAll(infos, dd), dd,
   );
   result.enrich_error = error;

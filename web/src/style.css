@@ -89,3 +89,31 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid #4a4170; border-bott
 .timeline p { margin: 0 0 6px; }
 .timeline .src { font-size: 12px; color: var(--muted); } .timeline .src a { color: inherit; }
 .more { margin: 4px 0 0 22px; }
+.h-check { font-size: clamp(32px, 9vw, 56px); }
+.check { border-top: 1px solid var(--line); padding: 16px 0 8px; }
+.check h3 { margin: 0 0 10px; font-size: 20px; overflow-wrap: anywhere; }
+.verdict { margin: 0 0 10px; }
+.vlabel { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-right: 4px; }
+.verdict .why { margin: 4px 0 0; font-size: 13px; color: var(--muted); } .verdict .why a { color: inherit; }
+.v-none .pill { color: var(--muted); }
+
+/* landing v2 */
+.how { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 12px; }
+.how > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.how p { margin: 6px 0 0; }
+button.primary, a.button.primary { background: var(--pfc); color: #1a1030; border-color: var(--pfc); font-weight: 700; }
+a.button { display: inline-block; text-decoration: none; color: var(--fg); background: #2d2650; border: 1px solid #4a4170;
+           border-radius: 99px; padding: 8px 16px; }
+#paste-go { padding: 10px 28px; margin-top: 4px; }
+.next { margin-top: 20px; }
+.remind { border: 1px solid #4a4170; background: rgba(255, 207, 107, .06); border-radius: 16px; padding: 16px; margin: 20px 0 28px; }
+.remind-title { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
+.remind-when { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+.remind-when input { accent-color: var(--pfc); }
+.remind-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.remind-email { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.remind-email input { flex: 1 1 180px; font: inherit; color: var(--fg); background: #14111f; border: 1px solid #4a4170;
+                      border-radius: 99px; padding: 8px 14px; }
+.remind-email p { flex-basis: 100%; margin: 0; }
+.got-it { margin: 8px 0 0; font-size: 20px; }
+@media (max-width: 520px) { .how { grid-template-columns: 1fr; } }

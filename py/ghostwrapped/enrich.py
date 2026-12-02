@@ -251,10 +251,24 @@ class Enricher:
         self.deezer = Deezer(self.cache)
         self.spotify = Spotify.from_env(self.cache) if use_spotify else None
 
-    def enrich_one(self, key: str, artist: str | None, title: str | None, track_id: str | None) -> TrackInfo:
+    def enrich_one(
+        self, key: str, artist: str | None, title: str | None, track_id: str | None, artist_id: str | None = None
+    ) -> TrackInfo:
         info = TrackInfo(key=key, title=title, artists=[artist] if artist else [])
         if track_id and self.spotify:
             self._from_spotify(info, track_id)
+        if artist_id and self.spotify:
+            a = self.spotify.artist(artist_id)
+            if a:
+                info.sources.append("spotify")
+                info.artists, info.spotify_artist_ids, info.genres = [a["name"]], [artist_id], a.get("genres") or []
+        # artist-only checks (artist link or typed name): artist-level facts only
+        artist = artist or (info.artists[0] if info.artists else None)
+        title = title or info.title
+        if not track_id and not title:
+            if artist:
+                self._from_deezer_artist(info, artist)
+            return info
         dz = None
         if info.isrc:
             dz = self.deezer.track_by_isrc(info.isrc)
@@ -324,11 +338,11 @@ class Enricher:
 
     def enrich_many(
         self,
-        items: list[tuple[str, str | None, str | None, str | None]],
+        items: list[tuple],
         workers: int = 6,
         progress: Callable[[int, int], None] | None = None,
     ) -> dict[str, TrackInfo]:
-        """items: (key, artist, title, spotify_track_id)."""
+        """items: (key, artist, title, spotify_track_id[, spotify_artist_id])."""
         from concurrent.futures import ThreadPoolExecutor, as_completed
 
         out: dict[str, TrackInfo] = {}

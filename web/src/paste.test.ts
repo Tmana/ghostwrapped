@@ -35,8 +35,26 @@ describe("parsePaste", () => {
   test("names from the clipboard's HTML flavour are used when present", () => {
     const html = `<a href="https://open.spotify.com/track/${A}">Calm Waters – Fjordlight Ensemble</a><a href="https://open.spotify.com/track/${B}">Solo Title</a>`;
     const p = parsePaste(`https://open.spotify.com/track/${A}\nhttps://open.spotify.com/track/${B}`, html);
-    expect(p.tracks[0]).toEqual({ id: A, title: "Calm Waters", artist: "Fjordlight Ensemble" });
-    expect(p.tracks[1]).toEqual({ id: B, title: "Solo Title", artist: null });
+    expect(p.tracks[0]).toEqual({ kind: "track", id: A, title: "Calm Waters", artist: "Fjordlight Ensemble" });
+    expect(p.tracks[1]).toEqual({ kind: "track", id: B, title: "Solo Title", artist: null });
+  });
+
+  test("artist links and typed lines", () => {
+    const p = parsePaste([
+      `https://open.spotify.com/artist/${C}?si=1`,
+      "Maya Åström",
+      "The Velvet Sundown – Dust on the Wind",
+      "Creep by Radiohead",
+      "maya astrom",
+      "",
+    ].join("\n"));
+    expect(p.tracks).toEqual([
+      { kind: "artist", id: C, artist: null, title: null },
+      { kind: "artist", id: null, artist: "Maya Åström", title: null },
+      { kind: "track", id: null, artist: "The Velvet Sundown", title: "Dust on the Wind" },
+      { kind: "track", id: null, artist: "Radiohead", title: "Creep" },
+    ]);
+    expect(p.duplicates).toBe(1); // "maya astrom" normalises to the same artist
   });
 });
 

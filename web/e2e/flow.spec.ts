@@ -30,7 +30,7 @@ test("drop export -> story cards, and history never leaves the browser", async (
   page.on("request", (r) => { if (!r.url().startsWith("http://127.0.0.1:5199")) outbound.push(r.url()); });
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Who was really playing?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Who's really on your playlists?" })).toBeVisible();
   await page.locator("#file").setInputFiles({ name: "my_spotify_data.zip", mimeType: "application/zip", buffer: await fixtureZip() });
 
   await expect(page.locator("#story")).toBeVisible();
@@ -67,45 +67,72 @@ test("non-Spotify upload shows a clear error", async ({ page }) => {
   await expect(page.locator("#err")).toContainText("No Spotify streaming history found");
 });
 
-test("paste a playlist -> playlist cards; only track ids are sent", async ({ page }) => {
-  const ids = ["4uLU6hMCjMI75M1A2tKUQC", "7ouMYWpwJ422jRcDASZB7P", "0VjIjW4GlUZAMYd2vXMi3b", "3n3Ppam7vgaVa1iaRUc9Lp"];
-  const bodies: any[] = [];
+const NAMED: Record<string, [string, string, string | null]> = {
+  "4uLU6hMCjMI75M1A2tKUQC": ["Maya Åström", "Om än bara för en stund", "Maya Åström"],
+  "7ouMYWpwJ422jRcDASZB7P": ["Charles Bolt", "Rest Here", "Firefly Entertainment AB"],
+  "0VjIjW4GlUZAMYd2vXMi3b": ["Radiohead", "Creep", "XL Recordings"],
+  "3n3Ppam7vgaVa1iaRUc9Lp": ["Someone", "Synthetic", "Ameritz Music"],
+};
+
+async function mockEnrich(page: import("@playwright/test").Page, bodies: any[] = []) {
   await page.route("**/enrich", async (route) => {
     const body = JSON.parse(route.request().postData() ?? "{}");
     bodies.push(body);
-    const named: Record<string, [string, string, string]> = {
-      [ids[0]]: ["Maya Åström", "Om än bara för en stund", "Maya Åström"],
-      [ids[1]]: ["Charles Bolt", "Rest Here", "Firefly Entertainment AB"],
-      [ids[2]]: ["Radiohead", "Creep", "XL Recordings"],
-      [ids[3]]: ["Someone", "Synthetic", "Ameritz Music"],
-    };
     const tracks: Record<string, object> = {};
     for (const it of body.items) {
-      const [artist, title, label] = named[it.track_id];
-      tracks[it.key] = { key: it.key, title, artists: [artist], label, sources: ["spotify", "deezer"] };
+      const [artist, title, label] = NAMED[it.track_id] ?? [it.artist ?? "Filler Artist", it.title ?? "Filler", "Some Label"];
+      tracks[it.key] = { key: it.key, title: it.artist_id || (!it.track_id && !it.title) ? null : title, artists: [artist], label, sources: ["spotify", "deezer"] };
     }
     await route.fulfill({ json: { tracks, deferred: [] } });
   });
+  return bodies;
+}
 
+test("a few songs and artists -> one verdict each; only ids/names are sent", async ({ page }) => {
+  const bodies = await mockEnrich(page);
+  const ids = Object.keys(NAMED);
   await page.goto("/");
-  await page.selectOption("#kind", "discover");
-  await page.locator("#paste").fill(ids.map((i) => `https://open.spotify.com/track/${i}`).join("\n") + "\nhttps://open.spotify.com/track/" + ids[0]);
-  await expect(page.locator("#paste-info")).toContainText("4 songs found (1 duplicates)");
+  await expect(page.locator("#kind-field")).toBeHidden();
+  await page.locator("#paste").fill(ids.map((i) => `https://open.spotify.com/track/${i}`).join("\n") + "\nhttps://open.spotify.com/track/" + ids[0] + "\nMaya Åström");
+  await expect(page.locator("#paste-info")).toContainText("4 songs and 1 artist to check (1 duplicates skipped)");
   await page.click("#paste-go");
 
-  await expect(page.locator("#story")).toBeVisible();
+  const cards = page.locator("#cards");
+  await expect(cards).toContainText("Your 5 checks");
+  await expect(cards.locator(".check")).toHaveCount(5);
+  await expect(cards).toContainText("pseudonym of Johan Röhr");
+  await expect(cards).toContainText("Released via Firefly Entertainment");
+  await expect(cards.locator(".check", { hasText: "Creep" }).locator(".pill").first()).toHaveText("No evidence found");
+  for (const b of bodies) for (const it of b.items) {
+    expect(Object.keys(it).every((k) => ["key", "artist", "title", "track_id", "artist_id"].includes(k))).toBe(true);
+  }
+});
+
+test("paste a big playlist -> playlist cards with percentages", async ({ page }) => {
+  await mockEnrich(page);
+  const filler = Array.from({ length: 12 }, (_, i) => `Filler Artist ${i} – Song ${i}`);
+  await page.goto("/");
+  await page.locator("#paste").fill([...Object.keys(NAMED).map((i) => `https://open.spotify.com/track/${i}`), ...filler].join("\n"));
+  await expect(page.locator("#kind-field")).toBeVisible();
+  await page.selectOption("#kind", "discover");
+  await page.click("#paste-go");
   const cards = page.locator("#cards");
   await expect(cards).toContainText("Who's really on your Discover Weekly?");
   await expect(cards).toContainText("Om än bara för en stund");
-  await expect(cards).toContainText("reportedly Johan Röhr");
-  await expect(cards).toContainText("Released via Firefly Entertainment");
-  await expect(cards).toContainText("Released via Ameritz Music");
-  await expect(cards).not.toContainText("Creep");
   await expect(page.locator("#year")).toBeHidden();
-  for (const b of bodies) for (const it of b.items) expect(it.track_id).toMatch(/^[A-Za-z0-9]{22}$/);
-
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#save")]);
   expect(dl.suggestedFilename()).toBe("ghostwrapped-discover.png");
+});
+
+test("reminder links point at the right day", async ({ page }) => {
+  await page.goto("/");
+  const href = () => page.locator("#remind-google").getAttribute("href");
+  const day = (d: number) => new Date(Date.now() + d * 86400_000).toISOString().slice(0, 10).replaceAll("-", "");
+  expect(await href()).toContain(`dates=${day(6)}`);
+  await page.check('input[name="remind-days"][value="30"]');
+  expect(await href()).toContain(`dates=${day(30)}`);
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#remind-ics")]);
+  expect(dl.suggestedFilename()).toBe("spotify-data-reminder.ics");
 });
 
 test("pasting a playlist link explains what to do instead", async ({ page }) => {

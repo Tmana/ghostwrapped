@@ -15,11 +15,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .enrich import Enricher, to_jsonable
 
 MAX_ITEMS = 500
-ALLOWED = {"key", "artist", "title", "track_id"}
+ALLOWED = {"key", "artist", "title", "track_id", "artist_id"}
 TRACK_ID_RE = re.compile(r"^[A-Za-z0-9]{22}$")
 
 
-def validate(body: dict) -> list[tuple[str, str | None, str | None, str | None]]:
+def validate(body: dict) -> list[tuple[str, str | None, str | None, str | None, str | None]]:
     items = body.get("items")
     if not isinstance(items, list) or not items or len(items) > MAX_ITEMS:
         raise ValueError(f"items must be a list of 1..{MAX_ITEMS}")
@@ -27,13 +27,14 @@ def validate(body: dict) -> list[tuple[str, str | None, str | None, str | None]]
     for it in items:
         if not isinstance(it, dict) or set(it) - ALLOWED or not isinstance(it.get("key"), str):
             raise ValueError(f"each item may only contain {sorted(ALLOWED)}")
-        tid = it.get("track_id")
-        if tid is not None and not (isinstance(tid, str) and TRACK_ID_RE.match(tid)):
-            raise ValueError("bad track_id")
+        tid, aid = it.get("track_id"), it.get("artist_id")
+        for v, name in ((tid, "track_id"), (aid, "artist_id")):
+            if v is not None and not (isinstance(v, str) and TRACK_ID_RE.match(v)):
+                raise ValueError(f"bad {name}")
         artist, title = it.get("artist"), it.get("title")
-        if not tid and not (isinstance(artist, str) and isinstance(title, str)):
-            raise ValueError("need track_id or artist+title")
-        out.append((it["key"][:600], (artist or "")[:300] or None, (title or "")[:300] or None, tid))
+        if not tid and not aid and not isinstance(artist, str):
+            raise ValueError("need track_id, artist_id or artist")
+        out.append((it["key"][:600], (artist or "")[:300] or None, (title or "")[:300] or None, tid, aid))
     return out
 
 

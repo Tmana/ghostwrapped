@@ -17,10 +17,17 @@ export const KINDS: Record<string, { label: string; owner: string }> = {
 const RANK: Record<Tier, number> = { confirmed: 3, likely: 2, possible: 1, none: 0 };
 const pct = (part: number, whole: number) => (whole ? Math.floor((20000 * part + whole) / (2 * whole)) / 100 : 0);
 
-export interface PasteMeta { kind: string; total: number; duplicates: number; keys: string[] }
+export interface PasteMeta {
+  kind: string; total: number; duplicates: number; keys: string[];
+  artistKeys?: string[]; // keys that are artist checks rather than songs
+}
+
+/** Up to this many items get a per-item verdict view instead of percentages. */
+export const VERDICT_MAX = 10;
 
 export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, scores: Map<string, TrackScore>, dd: DetectionData) {
   const n = meta.keys.length;
+  const isArtist = new Set(meta.artistKeys ?? []);
   const matched = meta.keys.filter((k) => infos.get(k)?.sources.some((s) => !s.startsWith("error:"))).length;
   const cat = (c: "ai" | "pfc") => {
     const counts = { confirmed: 0, likely: 0, possible: 0 };
@@ -33,7 +40,7 @@ export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, score
       const info = infos.get(k)!;
       const artist = info.artists.join(", ");
       artists.add(norm(artist));
-      rows.push({ title: info.title, artist, tier: v.tier, reasons: v.reasons, order });
+      rows.push({ title: isArtist.has(k) ? null : info.title, artist, tier: v.tier, reasons: v.reasons, order });
     });
     rows.sort((a, b) => RANK[b.tier] - RANK[a.tier] || a.order - b.order);
     const low = pct(counts.confirmed, n), mid = pct(counts.confirmed + counts.likely, n);
@@ -71,6 +78,21 @@ export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, score
       composers: [...composers.values()].sort((a, b) => b.tracks - a.tracks)
         .map((g) => ({ producer: g.producer, aliases: [...g.aliases].sort(), tracks: g.tracks, sources: g.sources })),
     },
+    items: n <= VERDICT_MAX
+      ? meta.keys.map((k) => {
+          const info = infos.get(k)!;
+          const sc = scores.get(k)!;
+          return {
+            is_artist: isArtist.has(k),
+            title: isArtist.has(k) ? null : info.title,
+            artist: info.artists.join(", ") || null,
+            matched: info.sources.some((x) => !x.startsWith("error:")),
+            fans: info.deezer_artist_fans,
+            ai: { tier: sc.ai.tier, reasons: sc.ai.reasons },
+            pfc: { tier: sc.pfc.tier, reasons: sc.pfc.reasons },
+          };
+        })
+      : null,
     attribution: dd.attribution,
   };
 }
