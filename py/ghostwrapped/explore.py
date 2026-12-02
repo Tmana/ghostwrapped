@@ -239,7 +239,7 @@ def _append_history(out_dir: Path, snap: dict) -> None:
             with path.open(newline="", encoding="utf-8") as f:
                 old = [r for r in csv.DictReader(f) if r["date"] != snap["date"]]
         with path.open("w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+            w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
             w.writeheader()
             w.writerows(old)
             w.writerows({**r, "date": snap["date"]} for r in rows)
