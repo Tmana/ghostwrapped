@@ -189,3 +189,30 @@ a.viz-hbar-label:hover { text-decoration: underline; }
 .viz-table th, .viz-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .viz-table td:last-child, .viz-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .viz-tiles { grid-template-columns: 1fr; } }
+
+/* flagged-artist results */
+.flags { margin-top: 18px; }
+.flag { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 12px; background: rgba(255, 255, 255, .02); }
+.flag-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.flag-head h3 { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
+.flag-head h3 a { color: var(--fg); text-decoration: none; }
+.flag-head h3 a:hover { text-decoration: underline; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px;
+       border-radius: 99px; border: 1px solid #4a4170; color: var(--fg); background: #1d1830; }
+.tag-dot { width: 8px; height: 8px; border-radius: 50%; }
+.tag-pfc .tag-dot { background: #9a7ce6; } .tag-ai .tag-dot { background: #27a87d; }
+.why-item { border-left: 3px solid #4a4170; padding: 2px 0 2px 12px; margin: 10px 0; }
+.why-item.strong { border-left-color: var(--pfc); }
+.tag-ai ~ .why-item.strong { border-left-color: var(--ai); }
+.why-item b { display: block; font-size: 16px; line-height: 1.3; }
+.why-item p { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
+.why-item a { color: var(--muted); white-space: nowrap; }
+.flag-songs { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.more-flags summary { cursor: pointer; color: var(--muted); margin: 4px 0 12px; }
+.clear-title { font-size: 16px; margin: 20px 0 6px; color: var(--muted); }
+.clear { list-style: none; padding: 0; margin: 0; }
+.clear li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.clear li::before { content: "\2713  "; color: var(--muted); }
+.also { margin: 18px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
+.also b { color: var(--fg); }

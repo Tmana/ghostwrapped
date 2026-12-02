@@ -40,6 +40,48 @@
   sources:
     - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
 
+# --- More Johan Röhr pseudonyms from Wikidata (property P742, CC0). Referenced claims are high;
+#     claims without a cited reference are medium. Checked 2026-12-02. ---
+- name: 'Elsa Enestam'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.volkskrant.nl/buitenland/deze-artiest-heeft-meer-streams-dan-michael-jackson-metallica-en-mariah-carey-maar-niemand-kent-hem~ba3c691f/
+    - https://www.wikidata.org/wiki/Q6086614
+- name: 'Jason Larochelle'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.volkskrant.nl/buitenland/deze-artiest-heeft-meer-streams-dan-michael-jackson-metallica-en-mariah-carey-maar-niemand-kent-hem~ba3c691f/
+    - https://www.wikidata.org/wiki/Q6086614
+- name: 'Archie Brier'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.volkskrant.nl/buitenland/deze-artiest-heeft-meer-streams-dan-michael-jackson-metallica-en-mariah-carey-maar-niemand-kent-hem~ba3c691f/
+    - https://www.wikidata.org/wiki/Q6086614
+- name: 'Trude Egeland'
+  confidence: medium
+  producer: 'Johan Röhr'
+  note: 'Listed on Wikidata as a pseudonym of Johan Röhr, without a cited source.'
+  sources:
+    - https://www.wikidata.org/wiki/Q6086614
+- name: 'Yue Yan Yen'
+  confidence: medium
+  producer: 'Johan Röhr'
+  note: 'Listed on Wikidata as a pseudonym of Johan Röhr, without a cited source.'
+  sources:
+    - https://www.wikidata.org/wiki/Q6086614
+- name: 'Ferdinando Zetticci'
+  confidence: medium
+  producer: 'Johan Röhr'
+  note: 'Listed on Wikidata as a pseudonym of Johan Röhr, without a cited source.'
+  sources:
+    - https://www.wikidata.org/wiki/Q6086614
+
 # --- Quiz & Larossi (Andreas Romdhane, Josef Svedlund), via BMI credits (MBW 2017) ---
 - name: 'Deep Watch'
   confidence: high

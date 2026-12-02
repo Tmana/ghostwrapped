@@ -5,6 +5,8 @@ const REASONS: Record<string, string> = {
   playbtn: "you pressed play", fwdbtn: "you skipped to it", backbtn: "you went back to it",
   appload: "the app opened", remote: "another device", trackerror: "a playback error",
 };
+import { explainAll, type Explanation } from "./explain";
+
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export const esc = (v: unknown) =>
@@ -25,8 +27,8 @@ function topTracks(rows: any[]) {
     <li><span><span class="t">${esc(r.track)}</span><span class="pill ${esc(r.tier)}">${esc(r.tier)}</span><br>
       <span class="a">${esc(r.artist)}</span></span>
       <span class="mins">${r.minutes == null ? "" : `${r.minutes} min`}</span>
-      <span class="why">${r.reasons.map((w: any) =>
-        esc(w.detail) + (w.sources[0] ? ` · <a href="${safeUrl(w.sources[0])}" target="_blank" rel="noopener">source</a>` : "")).join("; ")}</span></li>`).join("")}</ol>`;
+      <span class="why">${explainAll(r.reasons).map((e) =>
+        `<b>${esc(e.headline)}</b>${e.source ? ` · <a href="${safeUrl(e.source.url)}" target="_blank" rel="noopener">${esc(e.source.name)}</a>` : ""}`).join("<br>")}</span></li>`).join("")}</ol>`;
 }
 
 function heat(cat: string, c: any) {
@@ -135,17 +137,15 @@ function methodology(s: any, coverageText: string): string {
     <p><b class="possible">Possible</b>: heuristics only (an obscure artist in a background-music genre, an implausibly prolific new artist).</p>
     <p class="muted small">${coverageText} Being flagged is not an accusation: lists can be wrong and producers are entitled to use pseudonyms. Each flag cites its source.</p>
     ${offline}
+    <p class="muted small">Other free tools (AI only): <a href="https://www.deezer.com/explore/en-us/ai-music-detector/" target="_blank" rel="noopener">Deezer AI Music Detector</a> (your whole library, one percentage),
+      <a href="https://sloptracker.org" target="_blank" rel="noopener">SlopTracker</a> (single tracks),
+      <a href="https://soullessmusic.com" target="_blank" rel="noopener">SoullessMusic</a> (AI artist database). We know of no other tool or public list for ghost artists.</p>
     <p class="muted small">AI-artist lists: ${(s.attribution ?? []).map((a: any) => `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(", ")}.</p>`);
 }
 
 // ---- pasted track lists ------------------------------------------------------------------
 
 import { KINDS } from "./paste-stats";
-
-function pctLine(c: any, sampled: boolean) {
-  const r = range(c.pct);
-  return sampled && c.moe ? `${r} <span class="moe">±${c.moe}</span>` : r;
-}
 
 /** Explains why pasted items couldn't be identified (Spotify quota lock-out, or nothing matched). */
 function lookupNotice(s: any): string {
@@ -158,88 +158,78 @@ function lookupNotice(s: any): string {
   return "";
 }
 
-const VERDICT: Record<string, string> = {
-  confirmed: "Confirmed", likely: "Likely", possible: "Possible", none: "No evidence found",
-};
+const TIER_WORD: Record<string, string> = { confirmed: "Confirmed", likely: "Likely", possible: "Possible" };
 
-function itemName(it: any): string {
-  if (it.is_artist || !it.title) return esc(it.artist ?? "Unknown artist");
-  return `\u201c${esc(it.title)}\u201d <span class="muted">by ${esc(it.artist ?? "unknown")}</span>`;
+function tag(cat: "pfc" | "ai", label: string, tier: string) {
+  return `<span class="tag tag-${cat}"><span class="tag-dot" aria-hidden="true"></span>${label} · ${TIER_WORD[tier] ?? tier}</span>`;
 }
 
-function verdictLine(label: string, cat: string, v: any): string {
-  const why = v.reasons.map((w: any) =>
-    esc(w.detail) + (w.sources[0] ? ` · <a href="${safeUrl(w.sources[0])}" target="_blank" rel="noopener">source</a>` : "")).join("; ");
-  return `<div class="verdict v-${v.tier}"><span class="vlabel ${cat}-c">${label}</span><span class="pill ${esc(v.tier)}">${VERDICT[v.tier]}</span>
-    ${why ? `<p class="why">${why}</p>` : ""}</div>`;
+function why(e: Explanation) {
+  const link = e.source ? ` <a href="${safeUrl(e.source.url)}" target="_blank" rel="noopener">Source: ${esc(e.source.name)}</a>` : "";
+  return `<div class="why-item${e.strong ? " strong" : ""}"><b>${esc(e.headline)}</b>${e.body || link ? `<p>${esc(e.body)}${link}</p>` : ""}</div>`;
 }
 
-/** A handful of songs/artists: one verdict each instead of percentages. */
-function renderVerdicts(s: any): string {
-  const items = s.items as any[];
-  const one = items.length === 1 ? items[0] : null;
-  const heading = one
-    ? one.is_artist || !one.title ? `Is ${esc(one.artist ?? "this artist")} real?` : `Who's really behind \u201c${esc(one.title)}\u201d?`
-    : `Your ${items.length} checks`;
-  const blocks = items.map((it) => `
-    <div class="check">
-      <h3>${it.pending && !it.artist ? `<span class="muted">Looking up…</span>` : itemName(it)}</h3>
-      ${it.matched || it.pending ? "" : `<p class="small warn">We couldn't find this in the catalog. Check the spelling, or paste a Spotify link instead.</p>`}
-      ${verdictLine("Ghost artist", "pfc", it.pfc)}
-      ${verdictLine("AI-generated", "ai", it.ai)}
-      ${it.fans != null ? `<p class="muted small">${num(it.fans)} fans on Deezer</p>` : ""}
-    </div>`).join("");
-  return [
-    card("neutral", `<p class="kicker">Ghostwrapped · quick check</p><h1 class="h-check">${heading}</h1>${lookupNotice(s)}${blocks}`),
-    methodology(s, "Checks use sourced lists of ghost and AI artists, plus each release's label."),
-  ].join("\n");
+function songsLine(songs: string[]) {
+  if (!songs.length) return "";
+  const shown = songs.slice(0, 3).map((t) => `\u201c${esc(t)}\u201d`);
+  const more = songs.length - shown.length;
+  return `<p class="flag-songs">On this list: ${shown.join(", ")}${more ? ` and ${more} more` : ""}</p>`;
 }
 
+function flagBlock(a: any): string {
+  const name = a.spotify_id
+    ? `<a href="https://open.spotify.com/artist/${esc(a.spotify_id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
+    : esc(a.name);
+  const tags = [a.pfc && tag("pfc", "Ghost artist", a.pfc.tier), a.ai && tag("ai", "AI-generated", a.ai.tier)].filter(Boolean).join("");
+  const reasons = [...(a.pfc ? explainAll(a.pfc.reasons) : []), ...(a.ai ? explainAll(a.ai.reasons) : [])];
+  return `<article class="flag">
+    <div class="flag-head"><h3>${name}</h3><div class="tags">${tags}</div></div>
+    ${reasons.map(why).join("")}
+    ${songsLine(a.songs)}
+  </article>`;
+}
+
+/** For a handful of checks, also say what came back clean (or wasn't found). */
+function clearList(s: any): string {
+  const rows = (s.items ?? []).filter((it: any) => it.pfc.tier === "none" && it.ai.tier === "none");
+  if (!rows.length) return "";
+  const label = (it: any) => it.is_artist || !it.title ? esc(it.artist ?? "Unknown artist")
+    : `\u201c${esc(it.title)}\u201d <span class="muted">by ${esc(it.artist ?? "unknown")}</span>`;
+  return `<h3 class="clear-title">No evidence found</h3><ul class="clear">${rows.map((it: any) =>
+    `<li>${it.pending ? `<span class="muted">Looking up…</span>` : label(it)}${!it.pending && !it.matched
+      ? ` <span class="small warn">couldn't find this in the catalog</span>` : ""}</li>`).join("")}</ul>`;
+}
+
+const SHOW_FIRST = 20;
+
+/** Pasted songs/artists/playlists: lead with the flagged artists and why, no percentages. */
 export function renderPlaylist(s: any): string {
-  if (s.items) return renderVerdicts(s);
   const k = KINDS[s.kind] ?? KINDS.other;
   const named = (s.lists ?? []).filter((l: any) => l.name);
-  const listName: string | null = named.length === 1 && s.kind === "playlist" ? named[0].name : null;
+  const where = named.length === 1 ? named[0].name : k.label;
+  const flagged = s.flagged_artists as any[];
+  const n = flagged.length;
+  const noun = (n: number) => (s.items?.some((it: any) => it.is_artist) ? (n === 1 ? "item" : "items") : n === 1 ? "song" : "songs");
+  const what = s.sampled ? `a random ${num(s.analysed)} of the ${num(s.total)} songs` : `the ${num(s.analysed)} ${noun(s.analysed)}`;
+  const from = s.kind === "other" && !named.length ? "" : ` from ${esc(where)}`;
+  const heading = n ? `${n} flagged ${n === 1 ? "artist" : "artists"}` : s.pending ? "Checking…" : "Nothing flagged";
+  const sub = n
+    ? `${s.flagged_songs ? `${num(s.flagged_songs)} of ${what} you checked${from} ${s.flagged_songs === 1 ? "is" : "are"} by ${n === 1 ? "this artist" : "these artists"}.` : `Checked ${what}${from}.`}`
+    : s.pending ? `Looking up ${what}${from}…` : `We checked ${what}${from} and found no ghost or AI artists on our lists.`;
   const truncNote = (s.lists ?? []).some((l: any) => l.truncated)
-    ? `<p class="muted small">Pasted playlist links show their first 100 songs. For the whole list, copy the songs in the desktop app instead.</p>` : "";
-  const out: string[] = [];
-  const sampleNote = s.sampled
-    ? `<p class="muted small">Estimated from a random sample of ${num(s.analysed)} of your ${num(s.total)} songs (± is the 95% margin of error).</p>`
-    : `<p class="muted small">${num(s.total)} songs checked${s.duplicates ? ` (${s.duplicates} duplicates ignored)` : ""}.</p>`;
-  out.push(card("neutral", `
-    <p class="kicker">Ghostwrapped · ${esc(listName ?? k.label)}</p>
-    <h1>Who's really on ${esc(listName ?? k.label)}?</h1>
-    <div class="split">
-      <div><p class="kicker">AI-generated</p><div class="big ai-c">${pctLine(s.ai, s.sampled)}</div>
-        <p class="muted small">${s.ai.tracks_flagged} songs by ${s.ai.artists_flagged} artists</p></div>
-      <div><p class="kicker">Ghost artists</p><div class="big pfc-c">${pctLine(s.pfc, s.sampled)}</div>
-        <p class="muted small">${s.pfc.tracks_flagged} songs by ${s.pfc.artists_flagged} artists</p></div>
-    </div>
-    ${sampleNote}${truncNote}
-    <p class="muted small">Shares are by number of songs. Ranges run from confirmed only up to everything possible.</p>`));
-
-  for (const [cat, label, title] of [["pfc", "Ghost artists", "The ghosts in here"], ["ai", "AI-generated", "The machines in here"]]) {
-    const c = s[cat];
-    if (!c.tracks_flagged) continue;
-    out.push(card(cat, `<p class="kicker">${label}</p><h2>${title}</h2>${topTracks(c.top_tracks.map((r: any) => ({ ...r, track: r.title ?? "Unknown track", minutes: null })))}
-      ${c.tracks_flagged > c.top_tracks.length ? `<p class="muted small">…and ${c.tracks_flagged - c.top_tracks.length} more.</p>` : ""}`));
-  }
-
-  const comp = s.pfc.composers ?? [];
-  if (comp.length) {
-    const top = comp[0];
-    out.push(card("pfc", `
-      <p class="kicker">Ghost artists · behind the names</p>
-      <h2>${top.aliases.length} ${top.aliases.length > 1 ? "artists" : "artist"} here ${top.aliases.length > 1 ? "are" : "is"} reportedly <span class="accent">${esc(top.producer)}</span></h2>
-      <p>${top.aliases.map(esc).join(", ")} &mdash; ${top.tracks} songs.</p>
-      ${comp.slice(1, 5).map((g: any) => `<p class="muted small">${esc(g.producer)}: ${g.aliases.map(esc).join(", ")} (${g.tracks} songs)</p>`).join("")}
-      ${top.sources?.[0] ? `<p class="small muted"><a href="${safeUrl(top.sources[0])}" target="_blank" rel="noopener">Source</a></p>` : ""}`));
-  }
-  if (!s.ai.tracks_flagged && !s.pfc.tracks_flagged) {
-    out.push(card("neutral", `<p class="kicker">Result</p><h2>No ghosts or machines found</h2><p>Nothing on our lists turned up in ${esc(k.label)}.</p>`));
-  }
-  const unmatched = lookupNotice(s);
-  if (unmatched) out.unshift(card("neutral", `<p class="kicker">Heads up</p><h2>Couldn't look these up</h2>${unmatched}`));
-  out.push(methodology(s, `We found catalog data for ${s.coverage.matched_pct}% of the songs checked; unmatched songs can't be flagged.`));
-  return out.join("\n");
+    ? `<p class="muted small">Playlist links show their first 100 songs. For the whole list, copy the songs in the desktop app instead.</p>` : "";
+  const blocks = flagged.map(flagBlock);
+  const list = blocks.length > SHOW_FIRST
+    ? blocks.slice(0, SHOW_FIRST).join("") + `<details class="more-flags"><summary>Show ${blocks.length - SHOW_FIRST} more flagged artists</summary>${blocks.slice(SHOW_FIRST).join("")}</details>`
+    : blocks.join("");
+  return [
+    card("neutral", `
+      <p class="kicker">Ghostwrapped${from ? ` · ${esc(where)}` : " · quick check"}</p>
+      <h1 class="h-check">${heading}</h1>
+      <p class="lede">${sub}</p>
+      ${lookupNotice(s)}${truncNote}
+      <div class="flags">${list}</div>
+      ${clearList(s)}`),
+    methodology(s, `We found catalog data for ${s.coverage.matched_pct}% of what you checked; items we couldn't identify can't be flagged.`),
+  ].join("\n");
 }

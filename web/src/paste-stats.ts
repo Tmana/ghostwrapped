@@ -2,7 +2,7 @@
 import type { DetectionData } from "./detect";
 import { norm } from "./norm";
 import { marginOfError } from "./paste";
-import type { Tier, TrackInfo, TrackScore } from "./types";
+import type { Reason, Tier, TrackInfo, TrackScore } from "./types";
 
 export const KINDS: Record<string, { label: string; owner: string }> = {
   playlist: { label: "this playlist", owner: "This playlist" },
@@ -25,6 +25,39 @@ export interface PasteMeta {
 
 /** Up to this many items get a per-item verdict view instead of percentages. */
 export const VERDICT_MAX = 10;
+
+interface Verdictish { tier: Tier; reasons: Reason[] }
+export interface FlaggedArtist {
+  name: string; spotify_id: string | null; songs: string[]; artist_check: boolean;
+  pfc: Verdictish | null; ai: Verdictish | null;
+}
+
+/** Flagged artists, strongest evidence first: what the result page leads with. */
+function flaggedArtists(meta: PasteMeta, infos: Map<string, TrackInfo>, scores: Map<string, TrackScore>, isArtist: Set<string>) {
+  const groups = new Map<string, FlaggedArtist & { order: number }>();
+  let songs = 0;
+  meta.keys.forEach((k, order) => {
+    const sc = scores.get(k);
+    const info = infos.get(k)!;
+    if (!sc || (sc.pfc.tier === "none" && sc.ai.tier === "none")) return;
+    if (!isArtist.has(k)) songs++;
+    const gk = info.spotify_artist_ids[0] ?? norm(info.artists[0] ?? k);
+    let g = groups.get(gk);
+    if (!g) {
+      groups.set(gk, (g = { name: info.artists[0] ?? "Unknown artist", spotify_id: info.spotify_artist_ids[0] ?? null,
+        songs: [], artist_check: false, pfc: null, ai: null, order }));
+    }
+    if (isArtist.has(k)) g.artist_check = true;
+    else if (info.title && !g.songs.includes(info.title)) g.songs.push(info.title);
+    for (const c of ["pfc", "ai"] as const) {
+      const v = sc[c];
+      if (v.tier !== "none" && (!g[c] || RANK[v.tier] > RANK[g[c]!.tier])) g[c] = { tier: v.tier, reasons: v.reasons };
+    }
+  });
+  const top = (g: FlaggedArtist) => Math.max(RANK[g.pfc?.tier ?? "none"], RANK[g.ai?.tier ?? "none"]);
+  const list = [...groups.values()].sort((a, b) => top(b) - top(a) || b.songs.length - a.songs.length || a.order - b.order);
+  return { artists: list.map(({ order: _o, ...g }) => g), songs };
+}
 
 export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, scores: Map<string, TrackScore>, dd: DetectionData) {
   const n = meta.keys.length;
@@ -66,9 +99,13 @@ export function pasteStats(meta: PasteMeta, infos: Map<string, TrackInfo>, score
       break;
     }
   }
+  const flagged = flaggedArtists(meta, infos, scores, isArtist);
   return {
     mode: "paste",
     kind: meta.kind,
+    flagged_artists: flagged.artists,
+    flagged_songs: flagged.songs,
+    pending: pending.size,
     total: meta.total,
     analysed: n,
     sampled: n < meta.total,

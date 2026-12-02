@@ -52,7 +52,10 @@
       "strong": false,
       "sources": [
        "https://example.org/ai"
-      ]
+      ],
+      "facts": {
+       "artist": "Synthia Vale"
+      }
      }
     ]
    },
@@ -69,7 +72,10 @@
       "strong": false,
       "sources": [
        "https://example.org/ai"
-      ]
+      ],
+      "facts": {
+       "artist": "Velvet Circuit"
+      }
      }
     ]
    },
@@ -86,7 +92,10 @@
       "strong": false,
       "sources": [
        "https://example.org/ai"
-      ]
+      ],
+      "facts": {
+       "artist": "Synthia Vale"
+      }
      }
     ]
    },
@@ -101,14 +110,22 @@
       "detail": "140 releases, 90 fans, new since 2025",
       "weight": 0.35,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "albums": 140,
+       "fans": 90,
+       "year": 2025
+      }
      },
      {
       "signal": "obscure_artist",
       "detail": "Artist has only 90 fans on Deezer",
       "weight": 0.1,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "fans": 90
+      }
      }
     ]
    },
@@ -125,7 +142,13 @@
       "strong": false,
       "sources": [
        "https://example.org/aim"
-      ]
+      ],
+      "facts": {
+       "company": "Autotune Machines",
+       "matched": "Autotune Machines Ltd",
+       "note": "",
+       "via": "release"
+      }
      }
     ]
    }
@@ -433,7 +456,13 @@
       "strong": true,
       "sources": [
        "https://example.org/anna"
-      ]
+      ],
+      "facts": {
+       "artist": "Ilse Morrow",
+       "producer": "Anna Example",
+       "company": null,
+       "note": ""
+      }
      },
      {
       "signal": "label_medium",
@@ -442,21 +471,35 @@
       "strong": false,
       "sources": [
        "https://example.org/quietwave"
-      ]
+      ],
+      "facts": {
+       "company": "Quietwave Studios",
+       "matched": "℗ 2024 Quietwave Studios AB",
+       "note": "",
+       "via": "release"
+      }
      },
      {
       "signal": "mood_genre",
       "detail": "Mood/background genre (Classical)",
       "weight": 0.2,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "genres": [
+        "Classical"
+       ]
+      }
      },
      {
       "signal": "obscure_artist",
       "detail": "Artist has only 15 fans on Deezer",
       "weight": 0.15,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "fans": 15
+      }
      }
     ]
    },
@@ -473,7 +516,13 @@
       "strong": true,
       "sources": [
        "https://example.org/anna"
-      ]
+      ],
+      "facts": {
+       "artist": "Fjordlight Ensemble",
+       "producer": "Anna Example",
+       "company": "Nebula Stock Music",
+       "note": ""
+      }
      },
      {
       "signal": "label_high",
@@ -482,21 +531,35 @@
       "strong": true,
       "sources": [
        "https://example.org/nebula"
-      ]
+      ],
+      "facts": {
+       "company": "Nebula Stock Music",
+       "matched": "Nebula Stock Music AB",
+       "note": "",
+       "via": "release"
+      }
      },
      {
       "signal": "mood_genre",
       "detail": "Mood/background genre (Relaxation)",
       "weight": 0.2,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "genres": [
+        "Relaxation"
+       ]
+      }
      },
      {
       "signal": "obscure_artist",
       "detail": "Artist has only 40 fans on Deezer",
       "weight": 0.15,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "fans": 40
+      }
      }
     ]
    },
@@ -513,21 +576,34 @@
       "strong": false,
       "sources": [
        "https://example.org/quietwave"
-      ]
+      ],
+      "facts": {
+       "company": "Quietwave Studios",
+       "isrc": "SEQWV2400017",
+       "note": ""
+      }
      },
      {
       "signal": "mood_genre",
       "detail": "Mood/background genre (Ambient)",
       "weight": 0.2,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "genres": [
+        "Ambient"
+       ]
+      }
      },
      {
       "signal": "obscure_artist",
       "detail": "Artist has only 300 fans on Deezer",
       "weight": 0.15,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "fans": 300
+      }
      }
     ]
    },
@@ -542,14 +618,22 @@
       "detail": "Mood/background genre (Chill Out/Trip-Hop/Lounge)",
       "weight": 0.2,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "genres": [
+        "Chill Out/Trip-Hop/Lounge"
+       ]
+      }
      },
      {
       "signal": "obscure_artist",
       "detail": "Artist has only 12 fans on Deezer",
       "weight": 0.15,
       "strong": false,
-      "sources": []
+      "sources": [],
+      "facts": {
+       "fans": 12
+      }
      }
     ]
    },
@@ -566,7 +650,13 @@
       "strong": false,
       "sources": [
        "https://example.org/alleged"
-      ]
+      ],
+      "facts": {
+       "artist": "Lonely Alias",
+       "producer": null,
+       "company": null,
+       "note": ""
+      }
      }
     ]
    },
@@ -583,7 +673,13 @@
       "strong": true,
       "sources": [
        "https://example.org/nebula"
-      ]
+      ],
+      "facts": {
+       "company": "Nebula Stock Music",
+       "matched": "Nebula Stock Music AB",
+       "note": "",
+       "via": "artist"
+      }
      }
     ]
    }

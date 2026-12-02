@@ -52,6 +52,7 @@ export interface Reason {
   weight: number;
   strong: boolean;
   sources: string[];
+  facts: Record<string, unknown>; // structured details for human-readable explanations (explain.ts)
 }
 
 export interface Verdict {

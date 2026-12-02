@@ -10,7 +10,7 @@
   name: Epidemic Sound
   patterns: ["Epidemic Sound"]
   confidence: high
-  note: Named as a PFC provider in Spotify Slack messages reported by Liz Pelly (Harper's, Jan 2025); parent of Overtone Studios.
+  note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists. It also owns Overtone Studios.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
     - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
@@ -19,7 +19,7 @@
   name: Overtone Studios
   patterns: ["Overtone Studios", "A-P Records"]
   confidence: high
-  note: Epidemic Sound's mood-music label (renamed from A-P Records in March 2023); label of Johan Röhr's alias releases.
+  note: Epidemic Sound's mood-music label (called A-P Records until 2023). Composer Johan Röhr's music under hundreds of invented names is released here.
   sources:
     - https://corporate.epidemicsound.com/press-and-media/press-releases/2023/a-p-records-announces-rebranding-to-overtone-studios-bolstering-its-mission-to-create-mood-music-for-every-moment/
     - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
@@ -28,7 +28,7 @@
   name: AP Records (possibly Overtone Studios' former name)
   patterns: ["AP Records"]
   confidence: medium
-  note: Unhyphenated spelling of Overtone Studios' former name; could collide with unrelated labels, so only Likely.
+  note: Possibly Overtone Studios under its old name (A-P Records). Other labels could share this name, so this is only a likely match.
   sources:
     - https://corporate.epidemicsound.com/press-and-media/press-releases/2023/a-p-records-announces-rebranding-to-overtone-studios-bolstering-its-mission-to-create-mood-music-for-every-moment/
 
@@ -36,7 +36,7 @@
   name: Firefly Entertainment
   patterns: ["Firefly Entertainment"]
   confidence: high
-  note: Swedish label tied by Dagens Nyheter (2022) to ~830 fake-artist names; listed as a PFC provider in Pelly's reporting.
+  note: A Swedish label that the newspaper Dagens Nyheter linked in 2022 to about 830 invented artist names, and that Liz Pelly's reporting names as a supplier of stock music for Spotify's playlists.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
     - https://www.musicbusinessworldwide.com/remember-spotify-fake-artist-theyre-still-going-strong-and-still-attracting-scandal/
@@ -45,7 +45,7 @@
   name: Chillmi
   patterns: ["Chillmi"]
   confidence: high
-  note: Chillout label reported (SvD/MBW) to release tracks under fake artist names from 2015.
+  note: A chill-out label reported to have released tracks under invented artist names for Spotify's playlists since 2015.
   sources:
     - https://www.musicbusinessworldwide.com/remember-spotify-fake-artist-theyre-still-going-strong-and-still-attracting-scandal/
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
@@ -55,7 +55,7 @@
   # NOT bare "Hush Hush": that is also an unrelated techno label.
   patterns: ["Hush Hush LLC"]
   confidence: high
-  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
 
@@ -63,7 +63,7 @@
   name: Catfarm Music
   patterns: ["Catfarm Music"]
   confidence: high
-  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
 
@@ -71,7 +71,7 @@
   name: Queenstreet Content
   patterns: ["Queenstreet Content"]
   confidence: high
-  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
 
@@ -79,7 +79,7 @@
   name: Industria Works
   patterns: ["Industria Works"]
   confidence: high
-  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.
   sources:
     - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
 
@@ -87,6 +87,6 @@
   name: Quiz & Larossi rights entities
   patterns: ["DW Prod", "PTRMTSK", "KB Inspelningar"]
   confidence: medium
-  note: Rights holders on alleged fake artists Deep Watch, Piotr Miteska and Karin Borg (MBW 2017); not named as PFC suppliers.
+  note: Companies holding the rights to alleged invented artists such as Deep Watch and Karin Borg (Music Business Worldwide, 2017). Indirect evidence only.
   sources:
     - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/

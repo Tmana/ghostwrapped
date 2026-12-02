@@ -36,8 +36,8 @@ test("drop export -> story cards, and history never leaves the browser", async (
   await expect(page.locator("#story")).toBeVisible();
   await expect(page.locator("#cards")).toContainText("Your most-played ghosts");
   await expect(page.locator("#cards")).toContainText("Fjordlight Ensemble");
-  await expect(page.locator("#cards")).toContainText("Released via Overtone Studios");
-  await expect(page.locator("#cards")).toContainText("Released via Ameritz Music");
+  await expect(page.locator("#cards")).toContainText("Released by Overtone Studios");
+  await expect(page.locator("#cards")).toContainText("Released by Ameritz Music");
   await expect(page.locator("#year")).toHaveValue("2025");
 
   // Privacy: only catalog identifiers were sent.
@@ -88,7 +88,7 @@ async function mockEnrich(page: import("@playwright/test").Page, bodies: any[] =
   return bodies;
 }
 
-test("a few songs and artists -> one verdict each; only ids/names are sent", async ({ page }) => {
+test("a few songs and artists -> flagged artists with readable reasons; only ids/names are sent", async ({ page }) => {
   const bodies = await mockEnrich(page);
   const ids = Object.keys(NAMED);
   await page.goto("/");
@@ -98,18 +98,22 @@ test("a few songs and artists -> one verdict each; only ids/names are sent", asy
   await page.click("#paste-go");
 
   const cards = page.locator("#cards");
-  await expect(cards).toContainText("Your 5 checks");
-  await expect(cards.locator(".check")).toHaveCount(5);
-  await expect(cards).toContainText("pseudonym of Johan Röhr");
-  await expect(cards).toContainText("Released via Firefly Entertainment");
-  await expect(cards.locator(".check", { hasText: "Creep" }).locator(".pill").first()).toHaveText("No evidence found");
+  await expect(cards.locator("h1")).toHaveText("3 flagged artists");
+  await expect(cards.locator(".flag")).toHaveCount(3);
+  const maya = cards.locator(".flag", { hasText: "Maya Åström" });
+  await expect(maya.locator(".tag")).toHaveText(/Ghost artist · Confirmed/);
+  await expect(maya.locator(".why-item b").first()).toHaveText("A reported pseudonym of Johan Röhr");
+  await expect(cards.locator(".flag", { hasText: "Charles Bolt" })).toContainText("Released by Firefly Entertainment");
+  await expect(cards.locator(".flag", { hasText: "Someone" }).locator(".tag")).toHaveText(/AI-generated · Likely/);
+  await expect(cards.locator(".clear")).toContainText("Creep");
+  await expect(cards.locator("section").first()).not.toContainText("%"); // no percentages up front
   for (const b of bodies) for (const it of b.items) {
     expect(Object.keys(it).every((k) => ["key", "artist", "title", "track_id", "artist_id", "fans"].includes(k))).toBe(true);
     expect(it.fans).toBe(true); // verdict views ask for the artist's fan count
   }
 });
 
-test("paste a big playlist -> playlist cards with percentages", async ({ page }) => {
+test("paste a big playlist -> flagged artists first, no percentages", async ({ page }) => {
   await mockEnrich(page);
   const filler = Array.from({ length: 12 }, (_, i) => `Filler Artist ${i} – Song ${i}`);
   await page.goto("/");
@@ -118,8 +122,11 @@ test("paste a big playlist -> playlist cards with percentages", async ({ page })
   await page.selectOption("#kind", "discover");
   await page.click("#paste-go");
   const cards = page.locator("#cards");
-  await expect(cards).toContainText("Who's really on your Discover Weekly?");
+  await expect(cards.locator(".kicker").first()).toContainText("your Discover Weekly");
+  await expect(cards.locator("h1")).toHaveText(/\d+ flagged artists/);
+  await expect(cards.locator(".flag").first()).toContainText("Maya Åström");
   await expect(cards).toContainText("Om än bara för en stund");
+  await expect(cards).toContainText("are by these artists");
   await expect(page.locator("#year")).toBeHidden();
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#save")]);
   expect(dl.suggestedFilename()).toBe("ghostwrapped-discover.png");
@@ -154,7 +161,8 @@ test("pasting a playlist link reads its songs; Liked Songs links explain the wor
   await expect(page.locator("#paste-go")).toBeEnabled();
   await page.click("#paste-go");
   const cards = page.locator("#cards");
-  await expect(cards).toContainText("Who's really on Deep Focus?");
+  await expect(cards.locator(".kicker").first()).toContainText("Deep Focus");
+  await expect(cards.locator(".flag").first()).toBeVisible();
   await expect(cards).toContainText("Om än bara för en stund");
   await expect(page.locator("#refining")).toBeHidden(); // final result
 });
@@ -174,10 +182,10 @@ test("export results show at once and refine while lookups run", async ({ page }
   await expect(page.locator("#story")).toBeVisible();
   await expect(page.locator("#refining")).toBeVisible();
   await expect(page.locator("#refining-text")).toContainText("of");
-  await expect(page.locator("#cards")).not.toContainText("Released via Overtone Studios");
+  await expect(page.locator("#cards")).not.toContainText("Released by Overtone Studios");
   release();
   await expect(page.locator("#refining")).toBeHidden();
-  await expect(page.locator("#cards")).toContainText("Released via Overtone Studios");
+  await expect(page.locator("#cards")).toContainText("Released by Overtone Studios");
 });
 
 test("story timeline shows every event, reveals on scroll and filters by thread", async ({ page }) => {
@@ -258,7 +266,8 @@ test("explore: tabs, charts, tooltips and table views", async ({ page }) => {
   await expect(ghost).toBeHidden();
   await expect(ai.locator(".viz-tiles b").first()).toHaveText("over 50%");
   await expect(ai.locator("svg.viz-svg").first()).toBeVisible();
-  expect(await ai.locator("svg.viz-svg").first().evaluate((s) => s.getBoundingClientRect().width)).toBeGreaterThan(250);
+  // charts redraw once their tab becomes visible (ResizeObserver), so poll rather than measure once
+  await expect.poll(() => ai.locator("svg.viz-svg").first().evaluate((s) => s.getBoundingClientRect().width)).toBeGreaterThan(250);
   await ai.locator("svg.viz-svg").first().focus();
   await expect(page.locator(".viz-tip")).toContainText("over 50%");
 });

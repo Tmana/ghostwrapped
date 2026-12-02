@@ -25,6 +25,21 @@ export async function summaryPng(s: any): Promise<Blob> {
   text(paste ? "Who's really" : "Who was really", X, 320, 96, "#f4f1ff", 800);
   text(paste ? "on here?" : "playing?", X, 430, 96, "#f4f1ff", 800);
 
+  if (paste) {
+    const flagged = (s.flagged_artists ?? []) as any[];
+    text("FLAGGED ARTISTS", X, 620, 34, "#a59fc0");
+    text(String(flagged.length), X, 800, 190, "#c9a7ff", 800);
+    let yy = 940;
+    for (const a of flagged.slice(0, 6)) {
+      const kind = [a.pfc && "ghost", a.ai && "AI"].filter(Boolean).join(" + ");
+      text(fit(`${a.name}`, W - 2 * X - 160, 50, 700), X, yy, 50, "#f4f1ff", 700);
+      text(kind, W - X - 150, yy, 34, a.ai && !a.pfc ? "#7cf2c8" : "#c9a7ff", 600);
+      yy += 92;
+    }
+    if (flagged.length > 6) text(`+ ${flagged.length - 6} more`, X, yy, 36, "#a59fc0");
+    text(`${s.total.toLocaleString("en-US")} checked · reasons and sources on the site`, X, H - 120, 30, "#a59fc0", 500);
+    return new Promise((res) => c.toBlob((b) => res(b!), "image/png"));
+  }
   text("AI-GENERATED", X, 620, 34, "#a59fc0");
   text(range(s.ai.pct), X, 790, 170, "#7cf2c8", 800);
   text("GHOST ARTISTS", X, 960, 34, "#a59fc0");
