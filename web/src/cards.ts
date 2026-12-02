@@ -117,9 +117,11 @@ export function renderStory(s: any): string {
     out.push(card("neutral", inner));
   }
 
-  const offline = s.enrich_error
-    ? `<p class="small warn">We couldn't reach the catalog lookup service (${esc(s.enrich_error)}), so this only uses name lists. Label-based detection was skipped, so real numbers are likely higher.</p>`
-    : "";
+  const offline = s.enrich_error === "offline"
+    ? `<p class="small warn">Catalog lookups aren't switched on for this site yet, so this only matched artist names against the lists. Label-based detection was skipped, so the real numbers are likely higher.</p>`
+    : s.enrich_error
+      ? `<p class="small warn">We couldn't reach the catalog lookup service (${esc(s.enrich_error)}), so this only matched artist names against the lists. Label-based detection was skipped, so the real numbers are likely higher.</p>`
+      : "";
   out.push(card("neutral", `
     <p class="kicker">How this works</p>
     <h2>Estimates, with receipts</h2>

@@ -4,11 +4,12 @@ import { summaryPng } from "./share";
 import Worker from "./worker?worker";
 
 const ENRICH_URL: string | null =
-  import.meta.env.VITE_ENRICH_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8787/enrich" : null);
+  import.meta.env.VITE_ENRICH_URL || (import.meta.env.DEV ? "http://127.0.0.1:8787/enrich" : null);
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const landing = $("landing"), busy = $("busy"), story = $("story");
 let stats: any = null;
+if (import.meta.env.VITE_REPO_URL) $<HTMLAnchorElement>("repo").href = import.meta.env.VITE_REPO_URL;
 let worker: Worker | null = null;
 
 function download(blob: Blob, name: string) {

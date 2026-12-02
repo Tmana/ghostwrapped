@@ -1,0 +1,62 @@
+name: Test and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 4 * * 1" # weekly: pick up new entries from the community AI-artist lists
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Python tests
+        working-directory: py
+        run: uv sync && uv run pytest -q
+
+      - name: Build detection data (AI lists are fetched, not committed)
+        working-directory: py
+        run: uv run ghostwrapped refresh-ai-list && uv run ghostwrapped build-data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Web tests and build
+        working-directory: web
+        env:
+          # Set the repo variable ENRICH_URL once the enrichment API is deployed;
+          # until then the site runs in name-list-only mode and says so.
+          VITE_ENRICH_URL: ${{ vars.ENRICH_URL }}
+          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: npm ci && npm test && npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
