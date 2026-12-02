@@ -180,19 +180,32 @@ test("export results show at once and refine while lookups run", async ({ page }
   await expect(page.locator("#cards")).toContainText("Released via Overtone Studios");
 });
 
-test("story timeline renders and filters by thread", async ({ page }) => {
+test("story timeline shows every event, reveals on scroll and filters by thread", async ({ page }) => {
   await page.goto("/");
-  const items = page.locator("#story-section .timeline li");
-  expect(await items.count()).toBe(8);
-  await page.click("#story-section .more");
+  const items = page.locator("#story-section .timeline li.event");
   const all = await items.count();
   expect(all).toBeGreaterThan(20);
+  await expect(page.locator("#story-section .more")).toHaveCount(0);
+  // entries start hidden and slide in once scrolled into view
+  const last = items.last();
+  await expect(last).not.toHaveClass(/\bin\b/);
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toHaveClass(/\bin\b/);
+  expect(await page.locator(".timeline-fill").evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(100);
+
   await page.click('#story-section .chip[data-thread="api"]');
   const api = await items.count();
   expect(api).toBeGreaterThan(2);
   expect(api).toBeLessThan(all);
   for (const t of await items.locator(".thread").allInnerTexts()) expect(t.toLowerCase()).toBe("spotify's api");
-  // every entry cites at least one https source
   await page.click('#story-section .chip[data-thread="all"]');
   for (const li of await items.all()) expect(await li.locator(".src a[href^='https://']").count()).toBeGreaterThan(0);
+});
+
+test("reduced motion: timeline is fully visible without animation", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator("#story-section .timeline li.event").last()).toHaveClass(/\bin\b/);
+  await ctx.close();
 });
