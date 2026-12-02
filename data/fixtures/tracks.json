@@ -244,6 +244,48 @@
    "fixture"
   ]
  },
+ "spotify:t12": {
+  "key": "spotify:t12",
+  "title": "Big Hit",
+  "artists": [
+   "Common Name"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t12"
+  ],
+  "isrc": "XXT120000001",
+  "label": "Major Label",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 80000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t13": {
+  "key": "spotify:t13",
+  "title": "Rain Loop",
+  "artists": [
+   "Lonely Alias"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t13"
+  ],
+  "isrc": "XXT130000001",
+  "label": "Lonely Alias",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 20,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
  "name:the real band\u001factual song": {
   "key": "name:the real band\u001factual song",
   "title": "Actual Song",
@@ -462,6 +504,44 @@
   "duration_s": 180,
   "genres": [],
   "deezer_artist_fans": 300,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:common name\u001fbig hit": {
+  "key": "name:common name\u001fbig hit",
+  "title": "Big Hit",
+  "artists": [
+   "Common Name"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT120000001",
+  "label": "Major Label",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 80000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:lonely alias\u001frain loop": {
+  "key": "name:lonely alias\u001frain loop",
+  "title": "Rain Loop",
+  "artists": [
+   "Lonely Alias"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT130000001",
+  "label": "Lonely Alias",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 20,
   "deezer_artist_albums": null,
   "sources": [
    "fixture"

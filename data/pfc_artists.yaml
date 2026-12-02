@@ -1,0 +1,286 @@
+# Artist names reported as pseudonyms used for ghost / stock ("Perfect Fit Content") releases.
+#   confidence: high   -> a named producer/rights entity is reported behind the alias (match = Confirmed)
+#               medium -> "alleged" in reporting, not proven (match = Likely)
+#   ambiguous: true    -> the name is shared with unrelated real acts; a name match only counts when
+#                         the artist is also obscure (few Deezer fans) or another signal agrees.
+# Prefer adding spotify_id when known. Every entry needs a source. Checked 2026-12-02.
+
+# --- Johan Röhr (Overtone Studios); reported 650+ aliases, only these are named publicly ---
+- name: 'Maya Åström'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.digitalmusicnews.com/2024/03/19/mystery-composer-fake-streams-spotify-exposed/
+- name: 'Minik Knudsen'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.digitalmusicnews.com/2024/03/19/mystery-composer-fake-streams-spotify-exposed/
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+- name: 'Mingmei Hsueh'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.digitalmusicnews.com/2024/03/19/mystery-composer-fake-streams-spotify-exposed/
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+- name: 'Csizmazia Etel'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.digitalmusicnews.com/2024/03/19/mystery-composer-fake-streams-spotify-exposed/
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+- name: 'Adelmar Borrego'
+  confidence: high
+  producer: 'Johan Röhr'
+  company: 'Overtone Studios'
+  sources:
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+
+# --- Quiz & Larossi (Andreas Romdhane, Josef Svedlund), via BMI credits (MBW 2017) ---
+- name: 'Deep Watch'
+  confidence: high
+  producer: 'Quiz & Larossi'
+  note: 'rights: DW Prod'
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/
+- name: 'Piotr Miteska'
+  confidence: high
+  producer: 'Quiz & Larossi'
+  note: 'rights: PTRMTSK; with Robin Bennich'
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/
+- name: 'Karin Borg'
+  confidence: high
+  producer: 'Quiz & Larossi'
+  note: 'rights: KB Inspelningar'
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/
+- name: 'Evolution Of Stars'
+  confidence: high
+  producer: 'Quiz & Larossi'
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/
+- name: 'The 2 Inversions'
+  confidence: high
+  producer: 'Quiz & Larossi'
+  note: 'rights: The Inversions'
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/
+
+# --- Music Business Worldwide 2017 list of 50 alleged fake artists (MBW: "can't be sure") ---
+- name: 'Amity Cadet'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Gabriel Parker'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Charlie Key'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Ana Olgica'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Lo Mimieux'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Mbo Mentho'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Benny Treskow'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Greg Barley'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Relajar'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Jeff Bright Jr'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Mayhem'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Novo Talos'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Advaitas'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Clay Edwards'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Benny Bernstein'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Enno Aare'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Amy Yeager'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Otto Wahl'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Leon Noel'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Giuseppe Galvetti'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Caro Utobarto'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Risto Carto'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Hultana'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Hiroshi Yamazaki'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Milos Stavos'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Allysa Nelson'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'They Dream By Day'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Evelyn Stein'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Józef Gatysik'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Jonathan Coffey'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Pernilla Mayer'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Hermann'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Aaron Lansing'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Dylan Francis'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Christopher Colman'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Sam Eber'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Fellows'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Martin Fox'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Bon Vie'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Wilma Harrods'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Antologie'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Heinz Goldblatt'
+  confidence: medium
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Charles Bolt'
+  confidence: medium
+  company: 'Firefly Entertainment'
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Samuel Lindon'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Tony Lieberman'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/
+- name: 'Mia Strass'
+  confidence: medium
+  ambiguous: true
+  sources:
+    - https://www.musicbusinessworldwide.com/spotify-denies-its-playlisting-fake-artists-so-why-are-all-these-fake-artists-on-its-playlists/

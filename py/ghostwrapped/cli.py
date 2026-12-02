@@ -11,6 +11,7 @@ import json
 import sys
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import detect_data, ingest, report, stats
@@ -102,6 +103,15 @@ def cmd_refresh_ai_list(a) -> int:
     return 0
 
 
+def cmd_build_data(a) -> int:
+    src = Path(a.src) if a.src else None
+    bundle = detect_data.to_bundle(detect_data.load(src))
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Wrote {a.out}: {detect_data.load(src).summary()}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ghostwrapped", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -123,6 +133,11 @@ def main(argv=None) -> int:
 
     rf = sub.add_parser("refresh-ai-list", help="rebuild data/ai_artists.csv from community lists")
     rf.set_defaults(fn=cmd_refresh_ai_list)
+
+    bd = sub.add_parser("build-data", help="bundle detection data as JSON for the web app")
+    bd.add_argument("--src", help="detection data dir (default: repo data/)")
+    bd.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "web/src/generated/detection.json"))
+    bd.set_defaults(fn=cmd_build_data)
 
     a = ap.parse_args(argv)
     return a.fn(a)

@@ -1,0 +1,207 @@
+{
+ "ai_list_attribution": [
+  {
+   "name": "spotify-ai-blocker by CennoxX (MIT)",
+   "url": "https://github.com/CennoxX/spotify-ai-blocker"
+  },
+  {
+   "name": "loved.music AI Artists (CC BY 4.0)",
+   "url": "https://loved.music"
+  },
+  {
+   "name": "Soul Over AI / Zoundhub (CC BY 4.0)",
+   "url": "https://souloverai.com"
+  },
+  {
+   "name": "spotify-ai-blocklist by eye-wave (GPL-3.0)",
+   "url": "https://github.com/eye-wave/spotify-ai-blocklist"
+  }
+ ],
+ "rules": {
+  "_doc": "Single source of truth for scoring, shared by py/ghostwrapped/score.py and web/src/score.ts. Signal weights combine as noisy-OR: score = 1 - prod(1 - w). A signal marked strong makes the track Confirmed regardless of score. Heuristic-only tracks can never be Confirmed.",
+  "tiers": {
+   "likely": 0.6,
+   "possible": 0.3
+  },
+  "pfc": {
+   "label_high": {
+    "weight": 1.0,
+    "strong": true
+   },
+   "label_medium": {
+    "weight": 0.6
+   },
+   "alias": {
+    "weight": 1.0,
+    "strong": true
+   },
+   "alias_medium": {
+    "weight": 0.6
+   },
+   "isrc_prefix": {
+    "weight": 0.6
+   },
+   "mood_genre": {
+    "weight": 0.2
+   },
+   "obscure_artist": {
+    "weight": 0.15
+   }
+  },
+  "ai": {
+   "list_id": {
+    "weight": 1.0,
+    "strong": true
+   },
+   "list_name": {
+    "weight": 0.7
+   },
+   "label": {
+    "weight": 0.6
+   },
+   "prolific_new_artist": {
+    "weight": 0.35
+   },
+   "obscure_artist": {
+    "weight": 0.1
+   }
+  },
+  "thresholds": {
+   "obscure_fans": 1000,
+   "prolific_albums": 60,
+   "new_release_year": 2023
+  },
+  "mood_genres": [
+   "relaxation",
+   "ambient",
+   "chill",
+   "lounge",
+   "sleep",
+   "meditation",
+   "piano",
+   "lo fi",
+   "lofi",
+   "new age",
+   "study",
+   "focus",
+   "jazz",
+   "classical",
+   "bossa nova"
+  ],
+  "min_play_ms": 30000
+ },
+ "pfc_labels": [
+  {
+   "id": "nebula",
+   "name": "Nebula Stock Music",
+   "patterns": [
+    "nebula stock music"
+   ],
+   "confidence": "high",
+   "note": "",
+   "isrc_prefixes": [],
+   "sources": [
+    "https://example.org/nebula"
+   ]
+  },
+  {
+   "id": "quietwave",
+   "name": "Quietwave Studios",
+   "patterns": [
+    "quietwave studios"
+   ],
+   "confidence": "medium",
+   "note": "",
+   "isrc_prefixes": [
+    "SEQWV"
+   ],
+   "sources": [
+    "https://example.org/quietwave"
+   ]
+  }
+ ],
+ "ai_labels": [
+  {
+   "id": "autotune-machines",
+   "name": "Autotune Machines",
+   "patterns": [
+    "autotune machines"
+   ],
+   "confidence": "medium",
+   "note": "",
+   "isrc_prefixes": [],
+   "sources": [
+    "https://example.org/aim"
+   ]
+  }
+ ],
+ "pfc_artists": {
+  "fjordlight ensemble": {
+   "name": "Fjordlight Ensemble",
+   "category": "pfc",
+   "note": "",
+   "producer": "Anna Example",
+   "company": "Nebula Stock Music",
+   "confidence": "high",
+   "ambiguous": false,
+   "spotify_id": null,
+   "sources": [
+    "https://example.org/anna"
+   ]
+  },
+  "ilse morrow": {
+   "name": "Ilse Morrow",
+   "category": "pfc",
+   "note": "",
+   "producer": "Anna Example",
+   "company": null,
+   "confidence": "high",
+   "ambiguous": false,
+   "spotify_id": null,
+   "sources": [
+    "https://example.org/anna"
+   ]
+  },
+  "common name": {
+   "name": "Common Name",
+   "category": "pfc",
+   "note": "",
+   "producer": null,
+   "company": null,
+   "confidence": "medium",
+   "ambiguous": true,
+   "spotify_id": null,
+   "sources": [
+    "https://example.org/alleged"
+   ]
+  },
+  "lonely alias": {
+   "name": "Lonely Alias",
+   "category": "pfc",
+   "note": "",
+   "producer": null,
+   "company": null,
+   "confidence": "medium",
+   "ambiguous": true,
+   "spotify_id": null,
+   "sources": [
+    "https://example.org/alleged"
+   ]
+  }
+ },
+ "ai_sources": [
+  "https://example.org/ai"
+ ],
+ "ai_artists": [
+  [
+   "Synthia Vale",
+   "AIVALE0001",
+   0
+  ],
+  [
+   "Velvet Circuit",
+   null,
+   0
+  ]
+ ]
+}

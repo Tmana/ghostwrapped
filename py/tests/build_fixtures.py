@@ -41,10 +41,16 @@ CATALOG = [
      {"spotify_artist_ids": ["HUMANVALE9"], "label": "Small Label", "deezer_artist_fans": 5000}),
     ("t11", "Echo Labs Artist", "Synthetic Sunrise", "Synthetic Sunrise",
      {"label": "Autotune Machines Ltd", "deezer_artist_fans": 300}),
+    # ambiguous alleged alias: popular namesake must NOT be flagged, obscure one is
+    ("t12", "Common Name", "Big Hit", "Big Hit",
+     {"label": "Major Label", "deezer_artist_fans": 80000}),
+    ("t13", "Lonely Alias", "Rain Loop", "Rain Loop",
+     {"label": "Lonely Alias", "deezer_artist_fans": 20}),
 ]
 # plays per track and typical ms played
 WEIGHTS = {"t01": 120, "t02": 80, "t03": 40, "t04": 60, "t05": 25, "t06": 15, "t07": 30,
-           "t08": 20, "t09": 10, "t10": 12, "t11": 8}
+           "t08": 20, "t09": 10, "t10": 12, "t11": 8,
+           "t12": 18, "t13": 9}
 
 
 def _info(tid, artist, title, over):
@@ -149,6 +155,14 @@ def main():
 - name: Ilse Morrow
   producer: Anna Example
   sources: ["https://example.org/anna"]
+- name: Common Name
+  confidence: medium
+  ambiguous: true
+  sources: ["https://example.org/alleged"]
+- name: Lonely Alias
+  confidence: medium
+  ambiguous: true
+  sources: ["https://example.org/alleged"]
 """)
     (det / "ai_artists.csv").write_text(
         "name,spotify_id,source\nSynthia Vale,AIVALE0001,https://example.org/ai\nVelvet Circuit,,https://example.org/ai\n")
@@ -165,6 +179,7 @@ def main():
     from ghostwrapped.score import score_all
 
     dd = detect_data.load(det)
+    (det / "detection.json").write_text(json.dumps(detect_data.to_bundle(dd), indent=1, ensure_ascii=False))
     tis = {k: TrackInfo.from_json(v) for k, v in infos.items()}
     scores = score_all(tis, dd)
     (ROOT / "expected_scores.json").write_text(

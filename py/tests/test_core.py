@@ -69,6 +69,8 @@ def test_scoring_semantics(dd, infos):
     assert s["spotify:t10"].ai.tier == "none"  # same name, different Spotify id: namesake
     assert s["spotify:t06"].pfc.tier == "possible"  # heuristics alone never confirm
     assert s["spotify:t01"].ai.tier == s["spotify:t01"].pfc.tier == "none"
+    assert s["spotify:t12"].pfc.tier == "none"  # ambiguous alias, popular namesake
+    assert s["spotify:t13"].pfc.tier == "likely"  # ambiguous alias, corroborated by obscurity
     # without ids, the namesake can only be a name match
     k = "name:synthia vale\x1fnamesake human"
     assert s[k].ai.tier == "likely"

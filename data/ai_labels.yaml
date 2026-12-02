@@ -1,0 +1,10 @@
+# Labels / distributors reported as major sources of AI-generated releases.
+# A match is only "Likely" (medium) unless reporting is explicit. Checked 2026-12-02.
+
+- id: ameritz-music
+  name: Ameritz Music
+  patterns: ["Ameritz Music"]
+  confidence: medium
+  note: The Verge traced many AI-generated tracks to it (as cited by Wikipedia).
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify

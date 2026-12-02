@@ -1,0 +1,92 @@
+# Labels / P-line rights holders reported to supply "Perfect Fit Content" (ghost-artist stock music).
+# Matched (case/accent/punctuation-insensitive, whole words) against the Deezer album `label`
+# and the Spotify album copyright lines. Every entry needs at least one source URL.
+#   confidence: high   -> named as a PFC / fake-artist supplier in reporting (match = Confirmed)
+#               medium -> indirect: rights entity behind alleged fake artists (match = Likely)
+# Do not add bare generic patterns that collide with unrelated labels (see Hush Hush note).
+# Checked 2026-12-02.
+
+- id: epidemic-sound
+  name: Epidemic Sound
+  patterns: ["Epidemic Sound"]
+  confidence: high
+  note: Named as a PFC provider in Spotify Slack messages reported by Liz Pelly (Harper's, Jan 2025); parent of Overtone Studios.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+
+- id: overtone-studios
+  name: Overtone Studios
+  patterns: ["Overtone Studios", "A-P Records"]
+  confidence: high
+  note: Epidemic Sound's mood-music label (renamed from A-P Records in March 2023); label of Johan Röhr's alias releases.
+  sources:
+    - https://corporate.epidemicsound.com/press-and-media/press-releases/2023/a-p-records-announces-rebranding-to-overtone-studios-bolstering-its-mission-to-create-mood-music-for-every-moment/
+    - https://www.musicbusinessworldwide.com/this-secret-composer-is-behind-650-fake-artists-on-spotify-his-music-has-been-streamed-15bn-times-on-the-platform-report
+
+- id: ap-records-unhyphenated
+  name: AP Records (possibly Overtone Studios' former name)
+  patterns: ["AP Records"]
+  confidence: medium
+  note: Unhyphenated spelling of Overtone Studios' former name; could collide with unrelated labels, so only Likely.
+  sources:
+    - https://corporate.epidemicsound.com/press-and-media/press-releases/2023/a-p-records-announces-rebranding-to-overtone-studios-bolstering-its-mission-to-create-mood-music-for-every-moment/
+
+- id: firefly-entertainment
+  name: Firefly Entertainment
+  patterns: ["Firefly Entertainment"]
+  confidence: high
+  note: Swedish label tied by Dagens Nyheter (2022) to ~830 fake-artist names; listed as a PFC provider in Pelly's reporting.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+    - https://www.musicbusinessworldwide.com/remember-spotify-fake-artist-theyre-still-going-strong-and-still-attracting-scandal/
+
+- id: chillmi
+  name: Chillmi
+  patterns: ["Chillmi"]
+  confidence: high
+  note: Chillout label reported (SvD/MBW) to release tracks under fake artist names from 2015.
+  sources:
+    - https://www.musicbusinessworldwide.com/remember-spotify-fake-artist-theyre-still-going-strong-and-still-attracting-scandal/
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+
+- id: hush-hush-llc
+  name: Hush Hush LLC
+  # NOT bare "Hush Hush": that is also an unrelated techno label.
+  patterns: ["Hush Hush LLC"]
+  confidence: high
+  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+
+- id: catfarm-music
+  name: Catfarm Music
+  patterns: ["Catfarm Music"]
+  confidence: high
+  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+
+- id: queenstreet-content
+  name: Queenstreet Content
+  patterns: ["Queenstreet Content"]
+  confidence: high
+  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+
+- id: industria-works
+  name: Industria Works
+  patterns: ["Industria Works"]
+  confidence: high
+  note: Listed as a PFC provider in the Spotify Slack messages reported by Pelly.
+  sources:
+    - https://en.wikipedia.org/wiki/Controversy_over_fake_artists_on_Spotify
+
+- id: quiz-larossi-entities
+  name: Quiz & Larossi rights entities
+  patterns: ["DW Prod", "PTRMTSK", "KB Inspelningar"]
+  confidence: medium
+  note: Rights holders on alleged fake artists Deep Watch, Piotr Miteska and Karin Borg (MBW 2017); not named as PFC suppliers.
+  sources:
+    - https://www.musicbusinessworldwide.com/so-whos-actually-behind-spotifys-fake-artists/

@@ -43,6 +43,7 @@ class TrackInfo:
     isrc: str | None = None
     label: str | None = None  # Deezer album label
     p_lines: list[str] = field(default_factory=list)  # Spotify album copyrights
+    artist_labels: list[str] = field(default_factory=list)  # labels on the artist's recent albums (fallback)
     release_date: str | None = None
     duration_s: int | None = None
     genres: list[str] = field(default_factory=list)
@@ -180,6 +181,18 @@ class Deezer:
         return best
 
 
+    def artist_exact(self, name: str):
+        k = norm(name)
+        data = self._cached("dz_artist_search", k, f"{DEEZER}/search/artist", {"q": name, "limit": 10})
+        hits = [h for h in (data or {}).get("data") or [] if norm(h.get("name", "")) == k]
+        # several exact namesakes: take the one with the most fans, like the user most likely heard
+        return max(hits, key=lambda h: h.get("nb_fan") or 0) if hits else None
+
+    def artist_albums(self, aid: int, limit: int = 3):
+        data = self._cached("dz_artist_albums", f"{aid}:{limit}", f"{DEEZER}/artist/{aid}/albums", {"limit": limit})
+        return (data or {}).get("data") or []
+
+
 class Spotify:
     def __init__(self, cache: Cache, client_id: str, client_secret: str):
         self.cache = cache
@@ -249,7 +262,24 @@ class Enricher:
             dz = self.deezer.search(artist, title)  # search hits carry isrc, album and artist ids
         if dz:
             self._from_deezer(info, dz)
+        elif artist:
+            self._from_deezer_artist(info, artist)
         return info
+
+    def _from_deezer_artist(self, info: TrackInfo, artist: str) -> None:
+        """Track not found (e.g. a cover drowned out by the original): fall back to artist-level facts."""
+        hit = self.deezer.artist_exact(artist)
+        if not hit:
+            return
+        info.sources.append("deezer-artist")
+        info.deezer_artist_fans = hit.get("nb_fan")
+        info.deezer_artist_albums = hit.get("nb_album")
+        labels: list[str] = []
+        for alb in self.deezer.artist_albums(hit["id"]):
+            a = self.deezer.album(alb["id"])
+            if a and a.get("label") and a["label"] not in labels:
+                labels.append(a["label"])
+        info.artist_labels = labels
 
     def _from_spotify(self, info: TrackInfo, track_id: str) -> None:
         t = self.spotify.track(track_id)

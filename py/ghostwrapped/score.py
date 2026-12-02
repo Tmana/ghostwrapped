@@ -78,17 +78,23 @@ def score_track(info: TrackInfo, dd: DetectionData) -> TrackScore:
         )
 
     artists = [a for a in info.artists if a]
-    label_texts = [t for t in [info.label, *info.p_lines] if t]
+    label_texts = [t for t in [info.label, *info.p_lines, *info.artist_labels] if t]
+
+    obscure = info.deezer_artist_fans is not None and info.deezer_artist_fans < th["obscure_fans"]
+    m = _match_label(label_texts, dd.pfc_labels)
 
     # --- PFC -----------------------------------------------------------------
     for a in artists:
         e = dd.pfc_artists.get(norm(a))
-        if e:
-            detail = f"{a} is reported as a pseudonym" + (f" ({e.note})" if e.note else "")
-            add(pfc, "pfc", "alias", detail, e.sources)
+        # Names shared with real acts only count with corroboration.
+        if e and (not e.ambiguous or obscure or m):
+            who = e.producer or e.company
+            detail = f"{a} is reported as a pseudonym" + (f" of {who}" if who else "")
+            if e.confidence != "high":
+                detail = f"{a} was named as an alleged fake artist"
+            add(pfc, "pfc", "alias" if e.confidence == "high" else "alias_medium", detail, e.sources)
             break
 
-    m = _match_label(label_texts, dd.pfc_labels)
     if m:
         e, text = m
         sig = "label_high" if e.confidence == "high" else "label_medium"
@@ -100,7 +106,6 @@ def score_track(info: TrackInfo, dd: DetectionData) -> TrackScore:
                 add(pfc, "pfc", "isrc_prefix", f"ISRC {info.isrc} registered by {e.name}", e.sources)
                 break
 
-    obscure = info.deezer_artist_fans is not None and info.deezer_artist_fans < th["obscure_fans"]
     moody = any(_contains(g, mg) for g in info.genres for mg in R["mood_genres"])
     if moody and obscure:
         add(pfc, "pfc", "mood_genre", f"Mood/background genre ({', '.join(info.genres)})")

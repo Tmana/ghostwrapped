@@ -5,6 +5,7 @@
     "label_high": { "weight": 1.0, "strong": true },
     "label_medium": { "weight": 0.6 },
     "alias": { "weight": 1.0, "strong": true },
+    "alias_medium": { "weight": 0.6 },
     "isrc_prefix": { "weight": 0.6 },
     "mood_genre": { "weight": 0.2 },
     "obscure_artist": { "weight": 0.15 }

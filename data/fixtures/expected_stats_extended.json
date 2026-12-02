@@ -2,10 +2,10 @@
  "year": 2025,
  "format": "extended",
  "totals": {
-  "minutes": 777,
-  "streams": 301,
-  "tracks": 11,
-  "artists": 10,
+  "minutes": 826,
+  "streams": 318,
+  "tracks": 13,
+  "artists": 12,
   "podcast_minutes": 30
  },
  "coverage": {
@@ -32,9 +32,9 @@
    "possible": 7
   },
   "pct": {
-   "low": 6.89,
-   "mid": 14.48,
-   "high": 17.03
+   "low": 6.47,
+   "mid": 13.61,
+   "high": 16.01
   },
   "tracks_flagged": 4,
   "artists_flagged": 4,
@@ -149,47 +149,47 @@
    },
    {
     "month": "2025-04",
-    "pct": 9.67,
+    "pct": 8.81,
     "minutes": 6
    },
    {
     "month": "2025-05",
-    "pct": 17.8,
+    "pct": 15.66,
     "minutes": 8
    },
    {
     "month": "2025-06",
-    "pct": 27.15,
+    "pct": 22.11,
     "minutes": 18
    },
    {
     "month": "2025-07",
-    "pct": 17.23,
-    "minutes": 10
+    "pct": 17.12,
+    "minutes": 11
    },
    {
     "month": "2025-08",
-    "pct": 17.13,
+    "pct": 17.08,
     "minutes": 12
    },
    {
     "month": "2025-09",
-    "pct": 28.68,
+    "pct": 27.24,
     "minutes": 16
    },
    {
     "month": "2025-10",
-    "pct": 13.01,
+    "pct": 12.21,
     "minutes": 12
    },
    {
     "month": "2025-11",
-    "pct": 11.56,
+    "pct": 10.89,
     "minutes": 8
    },
    {
     "month": "2025-12",
-    "pct": 15.2,
+    "pct": 13.67,
     "minutes": 11
    }
   ],
@@ -207,14 +207,14 @@
     null,
     null,
     0.0,
-    19.55,
+    19.29,
     null,
     null,
     0.0,
     null,
-    22.24,
-    40.62,
-    47.55,
+    21.9,
+    40.19,
+    46.79,
     10.83,
     null,
     0.0,
@@ -229,18 +229,18 @@
     null,
     null,
     null,
-    17.52,
+    14.84,
     null,
     0.0,
     0.0,
-    28.42,
+    24.0,
     null,
     null,
     0.0,
     null,
     21.53,
-    2.08,
-    1.86,
+    1.59,
+    1.44,
     0.0,
     null,
     0.0,
@@ -255,7 +255,7 @@
     null,
     null,
     null,
-    60.55,
+    27.17,
     0.0,
     null,
     null,
@@ -264,7 +264,7 @@
     0.0,
     null,
     null,
-    14.13,
+    11.16,
     17.55,
     0.0,
     13.58,
@@ -292,7 +292,7 @@
     null,
     21.71,
     0.0,
-    20.0,
+    14.29,
     24.52,
     null,
     0.0,
@@ -311,14 +311,14 @@
     null,
     0.0,
     0.0,
-    23.44,
+    22.73,
     null,
     0.0,
     0.0,
     null,
-    24.37,
+    24.11,
     26.07,
-    39.17,
+    35.68,
     2.36,
     null,
     0.0,
@@ -342,8 +342,8 @@
     0.0,
     0.0,
     null,
+    19.85,
     32.61,
-    33.33,
     29.31,
     25.48,
     null,
@@ -363,15 +363,15 @@
     null,
     0.0,
     null,
-    29.93,
+    24.95,
     null,
     0.0,
     0.0,
     null,
     47.83,
     16.82,
-    21.69,
-    68.0,
+    19.51,
+    30.91,
     null,
     0.0,
     0.0
@@ -379,56 +379,56 @@
   ],
   "peak_hour": {
    "hour": 17,
-   "pct": 25.09,
+   "pct": 22.69,
    "minutes": 23
   },
   "reason_start": {
    "fwdbtn": {
     "flagged_pct": 35.83,
-    "overall_pct": 27.68
+    "overall_pct": 27.88
    },
    "clickrow": {
     "flagged_pct": 31.56,
-    "overall_pct": 23.03
+    "overall_pct": 22.45
    },
    "autoplay": {
     "flagged_pct": 20.75,
-    "overall_pct": 27.65
+    "overall_pct": 26.58
    },
    "trackdone": {
     "flagged_pct": 11.86,
-    "overall_pct": 21.64
+    "overall_pct": 23.1
    }
   }
  },
  "pfc": {
   "minutes": {
    "confirmed": 191,
-   "likely": 47,
+   "likely": 65,
    "possible": 21
   },
   "streams": {
    "confirmed": 78,
-   "likely": 19,
+   "likely": 25,
    "possible": 8
   },
   "pct": {
-   "low": 24.64,
-   "mid": 30.7,
-   "high": 33.36
+   "low": 23.17,
+   "mid": 31.07,
+   "high": 33.57
   },
-  "tracks_flagged": 4,
-  "artists_flagged": 4,
+  "tracks_flagged": 5,
+  "artists_flagged": 5,
   "top_tracks": [
    {
     "track": "Piano for Sleep",
     "artist": "Ilse Morrow",
-    "minutes": 113.8,
+    "minutes": 113.9,
     "tier": "confirmed",
     "reasons": [
      {
       "signal": "alias",
-      "detail": "Ilse Morrow is reported as a pseudonym",
+      "detail": "Ilse Morrow is reported as a pseudonym of Anna Example",
       "weight": 1.0,
       "strong": true,
       "sources": [
@@ -463,12 +463,12 @@
    {
     "track": "Calm Waters",
     "artist": "Fjordlight Ensemble",
-    "minutes": 77.5,
+    "minutes": 77.6,
     "tier": "confirmed",
     "reasons": [
      {
       "signal": "alias",
-      "detail": "Fjordlight Ensemble is reported as a pseudonym",
+      "detail": "Fjordlight Ensemble is reported as a pseudonym of Anna Example",
       "weight": 1.0,
       "strong": true,
       "sources": [
@@ -534,7 +534,7 @@
    {
     "track": "Low Light",
     "artist": "Moss & Ember",
-    "minutes": 20.6,
+    "minutes": 20.7,
     "tier": "possible",
     "reasons": [
      {
@@ -552,16 +552,33 @@
       "sources": []
      }
     ]
+   },
+   {
+    "track": "Rain Loop",
+    "artist": "Lonely Alias",
+    "minutes": 18.3,
+    "tier": "likely",
+    "reasons": [
+     {
+      "signal": "alias_medium",
+      "detail": "Lonely Alias was named as an alleged fake artist",
+      "weight": 0.6,
+      "strong": false,
+      "sources": [
+       "https://example.org/alleged"
+      ]
+     }
+    ]
    }
   ],
   "top_artists": [
    {
     "artist": "Ilse Morrow",
-    "minutes": 113.8
+    "minutes": 113.9
    },
    {
     "artist": "Fjordlight Ensemble",
-    "minutes": 77.5
+    "minutes": 77.6
    },
    {
     "artist": "Kasper Lind",
@@ -569,7 +586,11 @@
    },
    {
     "artist": "Moss & Ember",
-    "minutes": 20.6
+    "minutes": 20.7
+   },
+   {
+    "artist": "Lonely Alias",
+    "minutes": 18.3
    }
   ],
   "months": [
@@ -580,7 +601,7 @@
    },
    {
     "month": "2025-02",
-    "pct": 39.18,
+    "pct": 39.06,
     "minutes": 26
    },
    {
@@ -590,48 +611,48 @@
    },
    {
     "month": "2025-04",
-    "pct": 18.53,
+    "pct": 16.87,
     "minutes": 11
    },
    {
     "month": "2025-05",
-    "pct": 21.26,
-    "minutes": 9
+    "pct": 24.64,
+    "minutes": 12
    },
    {
     "month": "2025-06",
-    "pct": 28.91,
-    "minutes": 19
+    "pct": 34.71,
+    "minutes": 29
    },
    {
     "month": "2025-07",
-    "pct": 25.0,
+    "pct": 25.16,
     "minutes": 15
    },
    {
     "month": "2025-08",
-    "pct": 19.72,
+    "pct": 19.66,
     "minutes": 14
    },
    {
     "month": "2025-09",
-    "pct": 38.34,
+    "pct": 36.42,
     "minutes": 22
    },
    {
     "month": "2025-10",
-    "pct": 24.11,
-    "minutes": 22
+    "pct": 25.56,
+    "minutes": 25
    },
    {
     "month": "2025-11",
-    "pct": 56.3,
+    "pct": 53.04,
     "minutes": 40
    },
    {
     "month": "2025-12",
-    "pct": 30.07,
-    "minutes": 21
+    "pct": 30.86,
+    "minutes": 24
    }
   ],
   "heatmap": [
@@ -674,14 +695,14 @@
     null,
     100.0,
     100.0,
-    0.0,
+    15.56,
     null,
     null,
     100.0,
     null,
     0.0,
-    0.0,
-    0.0,
+    23.24,
+    1.44,
     0.0,
     null,
     100.0,
@@ -696,7 +717,7 @@
     null,
     null,
     null,
-    0.0,
+    27.17,
     100.0,
     null,
     null,
@@ -705,7 +726,7 @@
     100.0,
     null,
     null,
-    0.0,
+    19.69,
     0.0,
     0.0,
     0.0,
@@ -748,7 +769,7 @@
     null,
     null,
     null,
-    0.0,
+    1.46,
     null,
     100.0,
     100.0,
@@ -783,8 +804,8 @@
     100.0,
     100.0,
     null,
-    0.0,
-    0.0,
+    19.29,
+    2.17,
     0.0,
     0.0,
     null,
@@ -804,7 +825,7 @@
     null,
     100.0,
     null,
-    0.0,
+    16.64,
     null,
     100.0,
     100.0,
@@ -825,20 +846,20 @@
   },
   "reason_start": {
    "trackdone": {
-    "flagged_pct": 28.42,
-    "overall_pct": 21.64
+    "flagged_pct": 28.78,
+    "overall_pct": 23.1
    },
    "autoplay": {
-    "flagged_pct": 27.04,
-    "overall_pct": 27.65
-   },
-   "clickrow": {
-    "flagged_pct": 22.77,
-    "overall_pct": 23.03
+    "flagged_pct": 26.33,
+    "overall_pct": 26.58
    },
    "fwdbtn": {
-    "flagged_pct": 21.77,
-    "overall_pct": 27.68
+    "flagged_pct": 22.49,
+    "overall_pct": 27.88
+   },
+   "clickrow": {
+    "flagged_pct": 22.4,
+    "overall_pct": 22.45
    }
   },
   "composers": [

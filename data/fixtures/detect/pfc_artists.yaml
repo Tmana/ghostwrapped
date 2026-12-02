@@ -5,3 +5,11 @@
 - name: Ilse Morrow
   producer: Anna Example
   sources: ["https://example.org/anna"]
+- name: Common Name
+  confidence: medium
+  ambiguous: true
+  sources: ["https://example.org/alleged"]
+- name: Lonely Alias
+  confidence: medium
+  ambiguous: true
+  sources: ["https://example.org/alleged"]

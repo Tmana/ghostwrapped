@@ -22,8 +22,19 @@ BENCHMARKS = {
 }
 
 
-def _pct(part: float, whole: float) -> float:
-    return round(100.0 * part / whole, 2) if whole else 0.0
+# Integer half-up rounding so the TypeScript port (web/src/stats.ts) gets bit-identical results.
+def _pct(part: int, whole: int) -> float:
+    """Percentage to 2 decimals."""
+    return ((20000 * part + whole) // (2 * whole)) / 100 if whole else 0.0
+
+
+def _min(ms: int) -> int:
+    return (ms + 30000) // 60000
+
+
+def _min1(ms: int) -> float:
+    """Minutes to 1 decimal."""
+    return ((ms + 3000) // 6000) / 10
 
 
 def _tier(score: TrackScore | None, cat: str) -> str:
@@ -48,11 +59,11 @@ def compute(
         "year": year,
         "format": export_format,
         "totals": {
-            "minutes": round(total_ms / 60000),
+            "minutes": _min(total_ms),
             "streams": len(streams),
             "tracks": len({p.key for p in music}),
             "artists": len({norm(p.artist) for p in music if p.artist}),
-            "podcast_minutes": round(sum(p.ms_played for p in plays if p.kind == "podcast") / 60000),
+            "podcast_minutes": _min(sum(p.ms_played for p in plays if p.kind == "podcast")),
         },
         "coverage": _coverage(music, infos, total_ms),
         "benchmarks": BENCHMARKS,
@@ -125,7 +136,7 @@ def _category(cat, music, scores, infos, dd, tz, total_ms, fmt) -> dict:
             sc = getattr(scores[key], cat)
             p = sample[key]
             rows.append({
-                "track": p.track, "artist": p.artist, "minutes": round(ms / 60000, 1),
+                "track": p.track, "artist": p.artist, "minutes": _min1(ms),
                 "tier": sc.tier, "reasons": [r.__dict__ for r in sc.reasons],
             })
         return rows
@@ -138,7 +149,7 @@ def _category(cat, music, scores, infos, dd, tz, total_ms, fmt) -> dict:
             continue
         share = _pct(hour_hit[h], all_ms)
         if peak is None or share > peak["pct"]:
-            peak = {"hour": h, "pct": share, "minutes": round(hour_hit[h] / 60000)}
+            peak = {"hour": h, "pct": share, "minutes": _min(hour_hit[h])}
 
     reasons = None
     if reason_hit:
@@ -149,17 +160,17 @@ def _category(cat, music, scores, infos, dd, tz, total_ms, fmt) -> dict:
         }
 
     return {
-        "minutes": {t: round(by_tier_ms[t] / 60000) for t in ("confirmed", "likely", "possible")},
+        "minutes": {t: _min(by_tier_ms[t]) for t in ("confirmed", "likely", "possible")},
         "streams": {t: by_tier_streams[t] for t in ("confirmed", "likely", "possible")},
         "pct": {"low": _pct(conf, total_ms), "mid": _pct(likely, total_ms), "high": _pct(high, total_ms)},
         "tracks_flagged": len(track_ms),
         "artists_flagged": len(artist_ms),
         "top_tracks": top_tracks(),
         "top_artists": [
-            {"artist": artist_name[a], "minutes": round(ms / 60000, 1)} for a, ms in artist_ms.most_common(10)
+            {"artist": artist_name[a], "minutes": _min1(ms)} for a, ms in artist_ms.most_common(10)
         ],
         "months": [
-            {"month": m, "pct": _pct(month_hit[m], month_all[m]), "minutes": round(month_hit[m] / 60000)}
+            {"month": m, "pct": _pct(month_hit[m], month_all[m]), "minutes": _min(month_hit[m])}
             for m in sorted(month_all)
         ],
         "heatmap": [
@@ -186,7 +197,7 @@ def _composers(music: list[Play], scores: dict[str, TrackScore], dd: DetectionDa
         g["ms"] += p.ms_played
     rows = sorted(groups.values(), key=lambda g: -g["ms"])
     return [
-        {"producer": g["producer"], "aliases": sorted(g["aliases"]), "minutes": round(g["ms"] / 60000),
+        {"producer": g["producer"], "aliases": sorted(g["aliases"]), "minutes": _min(g["ms"]),
          "sources": g["sources"]}
         for g in rows
     ]

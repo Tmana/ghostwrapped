@@ -1,4 +1,17 @@
 {
+ "name:common name\u001fbig hit": {
+  "key": "name:common name\u001fbig hit",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
  "name:echo labs artist\u001fsynthetic sunrise": {
   "key": "name:echo labs artist\u001fsynthetic sunrise",
   "ai": {
@@ -35,7 +48,7 @@
    "reasons": [
     {
      "signal": "alias",
-     "detail": "Fjordlight Ensemble is reported as a pseudonym",
+     "detail": "Fjordlight Ensemble is reported as a pseudonym of Anna Example",
      "weight": 1.0,
      "strong": true,
      "sources": [
@@ -94,7 +107,7 @@
    "reasons": [
     {
      "signal": "alias",
-     "detail": "Ilse Morrow is reported as a pseudonym",
+     "detail": "Ilse Morrow is reported as a pseudonym of Anna Example",
      "weight": 1.0,
      "strong": true,
      "sources": [
@@ -160,6 +173,29 @@
      "weight": 0.15,
      "strong": false,
      "sources": []
+    }
+   ]
+  }
+ },
+ "name:lonely alias\u001frain loop": {
+  "key": "name:lonely alias\u001frain loop",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.6,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "alias_medium",
+     "detail": "Lonely Alias was named as an alleged fake artist",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/alleged"
+     ]
     }
    ]
   }
@@ -341,7 +377,7 @@
    "reasons": [
     {
      "signal": "alias",
-     "detail": "Fjordlight Ensemble is reported as a pseudonym",
+     "detail": "Fjordlight Ensemble is reported as a pseudonym of Anna Example",
      "weight": 1.0,
      "strong": true,
      "sources": [
@@ -387,7 +423,7 @@
    "reasons": [
     {
      "signal": "alias",
-     "detail": "Ilse Morrow is reported as a pseudonym",
+     "detail": "Ilse Morrow is reported as a pseudonym of Anna Example",
      "weight": 1.0,
      "strong": true,
      "sources": [
@@ -593,6 +629,42 @@
    "score": 0.0,
    "tier": "none",
    "reasons": []
+  }
+ },
+ "spotify:t12": {
+  "key": "spotify:t12",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t13": {
+  "key": "spotify:t13",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.6,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "alias_medium",
+     "detail": "Lonely Alias was named as an alleged fake artist",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/alleged"
+     ]
+    }
+   ]
   }
  }
 }
