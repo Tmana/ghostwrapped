@@ -1,0 +1,598 @@
+{
+ "name:echo labs artist\u001fsynthetic sunrise": {
+  "key": "name:echo labs artist\u001fsynthetic sunrise",
+  "ai": {
+   "score": 0.6,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "label",
+     "detail": "Released via Autotune Machines (“Autotune Machines Ltd”)",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/aim"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:fjordlight ensemble\u001fcalm waters": {
+  "key": "name:fjordlight ensemble\u001fcalm waters",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "alias",
+     "detail": "Fjordlight Ensemble is reported as a pseudonym",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/anna"
+     ]
+    },
+    {
+     "signal": "label_high",
+     "detail": "Released via Nebula Stock Music (“Nebula Stock Music AB”)",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/nebula"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Relaxation)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 40 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "name:human singer\u001ffeelings": {
+  "key": "name:human singer\u001ffeelings",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:ilse morrow\u001fpiano for sleep": {
+  "key": "name:ilse morrow\u001fpiano for sleep",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "alias",
+     "detail": "Ilse Morrow is reported as a pseudonym",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/anna"
+     ]
+    },
+    {
+     "signal": "label_medium",
+     "detail": "Released via Quietwave Studios (“℗ 2024 Quietwave Studios AB”)",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/quietwave"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Classical)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 15 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "name:kasper lind\u001fsoft focus": {
+  "key": "name:kasper lind\u001fsoft focus",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.728,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "isrc_prefix",
+     "detail": "ISRC SEQWV2400017 registered by Quietwave Studios",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/quietwave"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Ambient)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 300 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "name:moss ember\u001flow light": {
+  "key": "name:moss ember\u001flow light",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.32,
+   "tier": "possible",
+   "reasons": [
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Chill Out/Trip-Hop/Lounge)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 12 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "name:prompt kid\u001fhyperreal": {
+  "key": "name:prompt kid\u001fhyperreal",
+  "ai": {
+   "score": 0.415,
+   "tier": "possible",
+   "reasons": [
+    {
+     "signal": "prolific_new_artist",
+     "detail": "140 releases, 90 fans, new since 2025",
+     "weight": 0.35,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 90 fans on Deezer",
+     "weight": 0.1,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:synthia vale\u001fnamesake human": {
+  "key": "name:synthia vale\u001fnamesake human",
+  "ai": {
+   "score": 0.7,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "list_name",
+     "detail": "Synthia Vale matches a community AI-artist list by name",
+     "weight": 0.7,
+     "strong": false,
+     "sources": [
+      "https://example.org/ai"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:synthia vale\u001fneon prompt": {
+  "key": "name:synthia vale\u001fneon prompt",
+  "ai": {
+   "score": 0.7,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "list_name",
+     "detail": "Synthia Vale matches a community AI-artist list by name",
+     "weight": 0.7,
+     "strong": false,
+     "sources": [
+      "https://example.org/ai"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:the real band\u001factual song": {
+  "key": "name:the real band\u001factual song",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "name:velvet circuit\u001fmodel love": {
+  "key": "name:velvet circuit\u001fmodel love",
+  "ai": {
+   "score": 0.7,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "list_name",
+     "detail": "Velvet Circuit matches a community AI-artist list by name",
+     "weight": 0.7,
+     "strong": false,
+     "sources": [
+      "https://example.org/ai"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t01": {
+  "key": "spotify:t01",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t02": {
+  "key": "spotify:t02",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t03": {
+  "key": "spotify:t03",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "alias",
+     "detail": "Fjordlight Ensemble is reported as a pseudonym",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/anna"
+     ]
+    },
+    {
+     "signal": "label_high",
+     "detail": "Released via Nebula Stock Music (“Nebula Stock Music AB”)",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/nebula"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Relaxation)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 40 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "spotify:t04": {
+  "key": "spotify:t04",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "alias",
+     "detail": "Ilse Morrow is reported as a pseudonym",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/anna"
+     ]
+    },
+    {
+     "signal": "label_medium",
+     "detail": "Released via Quietwave Studios (“℗ 2024 Quietwave Studios AB”)",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/quietwave"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Classical)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 15 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "spotify:t05": {
+  "key": "spotify:t05",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.728,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "isrc_prefix",
+     "detail": "ISRC SEQWV2400017 registered by Quietwave Studios",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/quietwave"
+     ]
+    },
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Ambient)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 300 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "spotify:t06": {
+  "key": "spotify:t06",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.32,
+   "tier": "possible",
+   "reasons": [
+    {
+     "signal": "mood_genre",
+     "detail": "Mood/background genre (Chill Out/Trip-Hop/Lounge)",
+     "weight": 0.2,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 12 fans on Deezer",
+     "weight": 0.15,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  }
+ },
+ "spotify:t07": {
+  "key": "spotify:t07",
+  "ai": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "list_id",
+     "detail": "Synthia Vale is on a community AI-artist list",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/ai"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t08": {
+  "key": "spotify:t08",
+  "ai": {
+   "score": 0.7,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "list_name",
+     "detail": "Velvet Circuit matches a community AI-artist list by name",
+     "weight": 0.7,
+     "strong": false,
+     "sources": [
+      "https://example.org/ai"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t09": {
+  "key": "spotify:t09",
+  "ai": {
+   "score": 0.415,
+   "tier": "possible",
+   "reasons": [
+    {
+     "signal": "prolific_new_artist",
+     "detail": "140 releases, 90 fans, new since 2025",
+     "weight": 0.35,
+     "strong": false,
+     "sources": []
+    },
+    {
+     "signal": "obscure_artist",
+     "detail": "Artist has only 90 fans on Deezer",
+     "weight": 0.1,
+     "strong": false,
+     "sources": []
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t10": {
+  "key": "spotify:t10",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ },
+ "spotify:t11": {
+  "key": "spotify:t11",
+  "ai": {
+   "score": 0.6,
+   "tier": "likely",
+   "reasons": [
+    {
+     "signal": "label",
+     "detail": "Released via Autotune Machines (“Autotune Machines Ltd”)",
+     "weight": 0.6,
+     "strong": false,
+     "sources": [
+      "https://example.org/aim"
+     ]
+    }
+   ]
+  },
+  "pfc": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  }
+ }
+}

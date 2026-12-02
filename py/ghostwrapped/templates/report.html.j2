@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostwrapped {{ s.year or "" }}</title>
+<style>
+  :root {
+    --bg: #0c0a14; --fg: #f4f1ff; --muted: #a59fc0; --line: #2a2540;
+    --ai: #7cf2c8; --pfc: #c9a7ff; --warn: #ffcf6b;
+    --card-ai: linear-gradient(160deg, #0f3d34, #0c0a14 70%);
+    --card-pfc: linear-gradient(160deg, #35205e, #0c0a14 70%);
+    --card-neutral: linear-gradient(160deg, #1d1830, #0c0a14 70%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y proximity; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  section { min-height: 100svh; scroll-snap-align: start; display: flex; align-items: center;
+            justify-content: center; padding: 48px 16px; }
+  .card { width: 100%; max-width: 560px; }
+  .ai { background: var(--card-ai); } .pfc { background: var(--card-pfc); } .neutral { background: var(--card-neutral); }
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  h1 { font-size: clamp(40px, 11vw, 76px); line-height: 1; margin: 0 0 16px; letter-spacing: -.03em; }
+  h2 { font-size: clamp(28px, 7vw, 44px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.02em; }
+  .big { font-size: clamp(64px, 20vw, 132px); font-weight: 800; line-height: .9; letter-spacing: -.05em; margin: 8px 0 12px; }
+  .ai .big, .ai .accent { color: var(--ai); } .pfc .big, .pfc .accent { color: var(--pfc); }
+  p { margin: 0 0 12px; } .muted { color: var(--muted); } .small { font-size: 13px; }
+  ol { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: n; }
+  ol li { counter-increment: n; display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 10px;
+          padding: 10px 0; border-bottom: 1px solid var(--line); }
+  ol li::before { content: counter(n); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t { font-weight: 600; overflow-wrap: anywhere; } .a { color: var(--muted); font-size: 14px; }
+  .mins { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
+  .why { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+  .why a { color: inherit; }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px;
+          border: 1px solid currentColor; margin-left: 6px; vertical-align: 2px; }
+  .confirmed { color: var(--fg); } .likely { color: var(--warn); } .possible { color: var(--muted); }
+  .heat { display: grid; grid-template-columns: 34px repeat(24, 1fr); gap: 2px; margin-top: 16px; font-size: 10px; }
+  .heat div { aspect-ratio: 1; border-radius: 2px; }
+  .heat .lbl { aspect-ratio: auto; color: var(--muted); align-self: center; }
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 160px; margin-top: 16px; }
+  .bars div { flex: 1; background: currentColor; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+  .bars span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .tiers div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .tiers b { display: block; font-size: 22px; }
+  a { color: var(--pfc); }
+  footer { padding: 32px 16px 64px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+{% set t = s.totals %}
+<section class="neutral"><div class="card">
+  <p class="kicker">Ghostwrapped · {{ s.year or "all time" }}</p>
+  <h1>Who was really playing?</h1>
+  <p>You streamed <b>{{ "{:,}".format(t.minutes) }} minutes</b> across {{ "{:,}".format(t.tracks) }} tracks by {{ "{:,}".format(t.artists) }} artists.</p>
+  <p class="muted">Some of those artists may not exist. Let's find out how many.</p>
+</div></section>
+
+{% for cat, label, blurb in [
+  ("ai", "AI-generated", "of your listening was music listed or flagged as AI-generated."),
+  ("pfc", "Ghost artists", "of your listening came from stock-music producers releasing under invented artist names (“Perfect Fit Content”).")
+] %}
+{% set c = s[cat] %}
+<section class="{{ cat }}"><div class="card">
+  <p class="kicker">{{ label }}</p>
+  {% if c.tracks_flagged %}
+  <div class="big">{{ c.pct | range }}</div>
+  <p>{{ blurb }}</p>
+  <p class="muted">Best estimate <b class="accent">{{ c.pct.mid }}%</b> · {{ c.tracks_flagged }} tracks by {{ c.artists_flagged }} artists.</p>
+  <div class="tiers">
+    <div><b>{{ c.minutes.confirmed }}</b><span class="small muted">min confirmed</span></div>
+    <div><b>{{ c.minutes.likely }}</b><span class="small muted">min likely</span></div>
+    <div><b>{{ c.minutes.possible }}</b><span class="small muted">min possible</span></div>
+  </div>
+  {% if cat == "ai" %}<p class="small muted" style="margin-top:16px">For scale: {{ s.benchmarks.ai_stream_share.text }} (<a href="{{ s.benchmarks.ai_stream_share.source }}">source</a>).</p>{% endif %}
+  {% else %}
+  <div class="big">0%</div>
+  <p>Nothing on our {{ label | lower }} lists turned up in your year. Clean ears.</p>
+  {% endif %}
+</div></section>
+
+{% if c.top_tracks %}
+<section class="{{ cat }}"><div class="card">
+  <p class="kicker">{{ label }} · your top tracks</p>
+  <h2>{% if cat == "ai" %}The machines you played most{% else %}Your most-played ghosts{% endif %}</h2>
+  <ol>
+  {% for r in c.top_tracks %}
+    <li><span><span class="t">{{ r.track }}</span><span class="pill {{ r.tier }}">{{ r.tier }}</span><br><span class="a">{{ r.artist }}</span></span>
+        <span class="mins">{{ r.minutes }} min</span>
+        <span class="why">{% for why in r.reasons %}{{ why.detail }}{% for src in why.sources[:1] %} · <a href="{{ src }}">source</a>{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</span></li>
+  {% endfor %}
+  </ol>
+</div></section>
+{% endif %}
+{% endfor %}
+
+{% if s.pfc.composers %}
+<section class="pfc"><div class="card">
+  <p class="kicker">Ghost artists · behind the names</p>
+  {% set top = s.pfc.composers[0] %}
+  <h2>{{ top.aliases | length }} of your artists {% if top.aliases|length > 1 %}are{% else %}is{% endif %} reportedly <span class="accent">{{ top.producer }}</span></h2>
+  <p>{{ top.aliases | join(", ") }} &mdash; {{ top.minutes }} minutes in total.</p>
+  {% for g in s.pfc.composers[1:5] %}<p class="muted small">{{ g.producer }}: {{ g.aliases | join(", ") }} ({{ g.minutes }} min)</p>{% endfor %}
+  {% if top.sources %}<p class="small muted"><a href="{{ top.sources[0] }}">Source</a></p>{% endif %}
+</div></section>
+{% endif %}
+
+{% for cat, label in [("pfc", "Ghost artists"), ("ai", "AI-generated")] %}
+{% set c = s[cat] %}
+{% if c.tracks_flagged and c.peak_hour %}
+<section class="{{ cat }}"><div class="card">
+  <p class="kicker">{{ label }} · when they strike</p>
+  <h2>At {{ c.peak_hour.hour | hour }}, <span class="accent">{{ c.peak_hour.pct }}%</span> of what you heard was {% if cat == "ai" %}AI{% else %}ghost music{% endif %}.</h2>
+  <div class="heat" role="img" aria-label="Share of flagged listening by weekday and hour">
+    {% for d in range(7) %}
+      <div class="lbl">{{ days[d] }}</div>
+      {% for v in c.heatmap[d] %}
+        <div title="{{ days[d] }} {{ loop.index0 | hour }}: {{ v if v is not none else 'no listening' }}{{ '%' if v is not none }}"
+             style="background: {% if v is none %}transparent; outline: 1px solid var(--line){% else %}var(--{{ cat }}); opacity: {{ [0.08, (v / 100) ** 0.6] | max }}{% endif %}"></div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% set maxp = c.months | map(attribute="pct") | max %}
+  <p class="kicker" style="margin-top:28px">Month by month (best estimate)</p>
+  <div class="bars" style="color: var(--{{ cat }})">
+    {% for m in c.months %}<div style="height: {{ (m.pct / maxp * 100) if maxp else 0 }}%" title="{{ m.month }}: {{ m.pct }}%"><span>{{ m.month[5:] }}</span></div>{% endfor %}
+  </div>
+</div></section>
+{% endif %}
+{% endfor %}
+
+{% if s.pfc.reason_start or s.ai.reason_start %}
+<section class="neutral"><div class="card">
+  <p class="kicker">How they got in</p>
+  <h2>Did you choose them?</h2>
+  {% for cat, label in [("pfc", "Ghost tracks"), ("ai", "AI tracks")] %}{% if s[cat].reason_start %}
+  <p class="kicker" style="margin-top:20px">{{ label }} started because…</p>
+  <ol>{% for r, v in s[cat].reason_start.items() %}
+    <li><span class="t">{{ r | reason }}</span><span class="mins">{{ v.flagged_pct }}%</span><span class="why">vs {{ v.overall_pct }}% of all your listening</span></li>
+  {% endfor %}</ol>
+  {% endif %}{% endfor %}
+</div></section>
+{% endif %}
+
+<section class="neutral"><div class="card">
+  <p class="kicker">How this works</p>
+  <h2>Estimates, with receipts</h2>
+  <p><b class="confirmed">Confirmed</b>: the artist is on a sourced list, or the release carries the label of a company reported to supply ghost tracks.</p>
+  <p><b class="likely">Likely</b>: strong but indirect evidence, such as a name-only list match.</p>
+  <p><b class="possible">Possible</b>: heuristics only (an obscure artist in a background-music genre, an implausibly prolific new artist).</p>
+  <p class="muted small">We matched {{ s.coverage.matched_pct }}% of your minutes to catalog data, and found label information for {{ s.coverage.label_pct }}%. Unmatched music can't be flagged, so the real numbers may be higher. Being flagged is not an accusation: lists can be wrong and producers are entitled to use pseudonyms. Each flag cites its source.</p>
+  <p class="muted small">Your listening history never left your computer; only track identifiers were looked up.</p>
+</div></section>
+<footer>Ghostwrapped is not affiliated with Spotify. Generated from your {{ s.format }} streaming-history export.</footer>
+</body>
+</html>

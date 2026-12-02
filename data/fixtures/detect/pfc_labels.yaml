@@ -1,0 +1,11 @@
+- id: nebula
+  name: Nebula Stock Music
+  patterns: ["Nebula Stock Music"]
+  confidence: high
+  sources: ["https://example.org/nebula"]
+- id: quietwave
+  name: Quietwave Studios
+  patterns: ["Quietwave Studios"]
+  isrc_prefixes: ["SEQWV"]
+  confidence: medium
+  sources: ["https://example.org/quietwave"]

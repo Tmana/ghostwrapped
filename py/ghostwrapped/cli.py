@@ -1,0 +1,132 @@
+"""ghostwrapped CLI.
+
+  ghostwrapped analyze my_spotify_data.zip --report wrapped.html
+  ghostwrapped refresh-ai-list
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from . import detect_data, ingest, report, stats
+from .enrich import Enricher, TrackInfo, to_jsonable
+from .score import score_all
+
+
+def _local_tz():
+    return datetime.now().astimezone().tzinfo
+
+
+def _progress(i: int, n: int) -> None:
+    if i == n or i % 25 == 0:
+        sys.stderr.write(f"\r  enriching tracks {i}/{n}")
+        if i == n:
+            sys.stderr.write("\n")
+        sys.stderr.flush()
+
+
+def cmd_analyze(a) -> int:
+    tz = ZoneInfo(a.tz) if a.tz else _local_tz()
+    exp = ingest.load_export(a.export)
+    year = None if a.all else (a.year or ingest.latest_year(exp.plays, tz))
+    plays = ingest.filter_year(exp.plays, year, tz)
+    dd = detect_data.load()
+    print(f"Loaded {len(exp.plays)} plays ({exp.format} export); {len(plays)} in {year or 'all years'}.",
+          file=sys.stderr)
+    print(f"Detection data: {dd.summary()}", file=sys.stderr)
+
+    # One lookup per unique track, most-listened first; skip never-really-played tracks.
+    ms_by_key: Counter = Counter()
+    first: dict[str, ingest.Play] = {}
+    for p in plays:
+        if p.kind == "music" and p.key:
+            ms_by_key[p.key] += p.ms_played
+            first.setdefault(p.key, p)
+    keys = [k for k, ms in ms_by_key.most_common() if ms >= dd.rules["min_play_ms"]]
+    if a.max_tracks:
+        keys = keys[: a.max_tracks]
+    items = [(k, first[k].artist, first[k].track, first[k].track_id) for k in keys]
+
+    if a.offline:
+        infos = {k: TrackInfo(key=k, title=t, artists=[ar] if ar else []) for k, ar, t, _ in items}
+    else:
+        enr = Enricher(use_spotify=not a.no_spotify)
+        if not enr.spotify:
+            print("  (no SPOTIFY_CLIENT_ID/SECRET: using Deezer name search only)", file=sys.stderr)
+        infos = enr.enrich_many(items, workers=a.workers, progress=_progress)
+    # Tracks below the lookup threshold still get name-based list matching.
+    for k, p in first.items():
+        infos.setdefault(k, TrackInfo(key=k, title=p.track, artists=[p.artist] if p.artist else []))
+
+    scores = score_all(infos, dd)
+    result = stats.compute(plays, scores, infos, dd, tz, year, exp.format)
+
+    if a.json:
+        with open(a.json, "w") as f:
+            json.dump(result, f, indent=2, default=str)
+    if a.dump_tracks:
+        with open(a.dump_tracks, "w") as f:
+            json.dump(
+                {k: {"info": to_jsonable({k: infos[k]})[k], "score": scores[k].to_json(), "ms": ms_by_key[k]}
+                 for k in ms_by_key},
+                f, indent=2,
+            )
+    if a.report:
+        report.write(result, a.report)
+        print(f"Report written to {a.report}", file=sys.stderr)
+    _print_summary(result)
+    return 0
+
+
+def _print_summary(r: dict) -> None:
+    t = r["totals"]
+    print(f"\n{r['year'] or 'All time'}: {t['minutes']:,} minutes, {t['tracks']:,} tracks, {t['artists']:,} artists")
+    print(f"Catalog match: {r['coverage']['matched_pct']}% of minutes, label known for {r['coverage']['label_pct']}%")
+    for cat, name in (("ai", "AI-generated"), ("pfc", "Ghost artists / PFC")):
+        c = r[cat]
+        print(f"\n{name}: {c['pct']['low']}% confirmed, {c['pct']['mid']}% best estimate, up to {c['pct']['high']}%")
+        for row in c["top_tracks"][:5]:
+            print(f"  [{row['tier']:9}] {row['artist']} – {row['track']} ({row['minutes']} min)")
+
+
+def cmd_refresh_ai_list(a) -> int:
+    from .curate import ai_list
+
+    n = ai_list.refresh(detect_data.data_dir() / "ai_artists.csv")
+    print(f"Wrote {n} AI artists")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="ghostwrapped", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    an = sub.add_parser("analyze", help="analyse a Spotify privacy export (.zip or folder)")
+    an.add_argument("export")
+    g = an.add_mutually_exclusive_group()
+    g.add_argument("--year", type=int, help="calendar year (default: latest in the export)")
+    g.add_argument("--all", action="store_true", help="analyse every year in the export")
+    an.add_argument("--tz", help="IANA timezone for hour/month stats (default: system)")
+    an.add_argument("--offline", action="store_true", help="name-list matching only, no network")
+    an.add_argument("--no-spotify", action="store_true", help="skip Spotify API even if credentials are set")
+    an.add_argument("--max-tracks", type=int, help="only look up the N most-played tracks")
+    an.add_argument("--workers", type=int, default=6)
+    an.add_argument("--report", help="write a Wrapped-style HTML report here")
+    an.add_argument("--json", help="write aggregate stats JSON here")
+    an.add_argument("--dump-tracks", help="write per-track info + scores (for curation) here")
+    an.set_defaults(fn=cmd_analyze)
+
+    rf = sub.add_parser("refresh-ai-list", help="rebuild data/ai_artists.csv from community lists")
+    rf.set_defaults(fn=cmd_refresh_ai_list)
+
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

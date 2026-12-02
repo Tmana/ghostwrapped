@@ -1,0 +1,5 @@
+- id: autotune-machines
+  name: Autotune Machines
+  patterns: ["Autotune Machines"]
+  confidence: medium
+  sources: ["https://example.org/aim"]

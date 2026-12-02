@@ -1,0 +1,26 @@
+{
+  "_doc": "Single source of truth for scoring, shared by py/ghostwrapped/score.py and web/src/score.ts. Signal weights combine as noisy-OR: score = 1 - prod(1 - w). A signal marked strong makes the track Confirmed regardless of score. Heuristic-only tracks can never be Confirmed.",
+  "tiers": { "likely": 0.6, "possible": 0.3 },
+  "pfc": {
+    "label_high": { "weight": 1.0, "strong": true },
+    "label_medium": { "weight": 0.6 },
+    "alias": { "weight": 1.0, "strong": true },
+    "isrc_prefix": { "weight": 0.6 },
+    "mood_genre": { "weight": 0.2 },
+    "obscure_artist": { "weight": 0.15 }
+  },
+  "ai": {
+    "list_id": { "weight": 1.0, "strong": true },
+    "list_name": { "weight": 0.7 },
+    "label": { "weight": 0.6 },
+    "prolific_new_artist": { "weight": 0.35 },
+    "obscure_artist": { "weight": 0.1 }
+  },
+  "thresholds": {
+    "obscure_fans": 1000,
+    "prolific_albums": 60,
+    "new_release_year": 2023
+  },
+  "mood_genres": ["relaxation", "ambient", "chill", "lounge", "sleep", "meditation", "piano", "lo fi", "lofi", "new age", "study", "focus", "jazz", "classical", "bossa nova"],
+  "min_play_ms": 30000
+}

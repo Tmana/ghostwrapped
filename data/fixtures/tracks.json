@@ -1,0 +1,470 @@
+{
+ "spotify:t01": {
+  "key": "spotify:t01",
+  "title": "Actual Song",
+  "artists": [
+   "The Real Band"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t01"
+  ],
+  "isrc": "XXT010000001",
+  "label": "Big Indie Records",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Rock"
+  ],
+  "deezer_artist_fans": 250000,
+  "deezer_artist_albums": 12,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t02": {
+  "key": "spotify:t02",
+  "title": "Feelings",
+  "artists": [
+   "Human Singer"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t02"
+  ],
+  "isrc": "XXT020000001",
+  "label": "Human Singer",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Pop"
+  ],
+  "deezer_artist_fans": 9000,
+  "deezer_artist_albums": 4,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t03": {
+  "key": "spotify:t03",
+  "title": "Calm Waters",
+  "artists": [
+   "Fjordlight Ensemble"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t03"
+  ],
+  "isrc": "XXT030000001",
+  "label": "Nebula Stock Music AB",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Relaxation"
+  ],
+  "deezer_artist_fans": 40,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t04": {
+  "key": "spotify:t04",
+  "title": "Piano for Sleep",
+  "artists": [
+   "Ilse Morrow"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t04"
+  ],
+  "isrc": "XXT040000001",
+  "label": "Ilse Morrow",
+  "p_lines": [
+   "℗ 2024 Quietwave Studios AB"
+  ],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Classical"
+  ],
+  "deezer_artist_fans": 15,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t05": {
+  "key": "spotify:t05",
+  "title": "Soft Focus",
+  "artists": [
+   "Kasper Lind"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t05"
+  ],
+  "isrc": "SEQWV2400017",
+  "label": "Independent",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Ambient"
+  ],
+  "deezer_artist_fans": 300,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t06": {
+  "key": "spotify:t06",
+  "title": "Low Light",
+  "artists": [
+   "Moss & Ember"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t06"
+  ],
+  "isrc": "XXT060000001",
+  "label": "Moss & Ember",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Chill Out/Trip-Hop/Lounge"
+  ],
+  "deezer_artist_fans": 12,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t07": {
+  "key": "spotify:t07",
+  "title": "Neon Prompt",
+  "artists": [
+   "Synthia Vale"
+  ],
+  "spotify_artist_ids": [
+   "AIVALE0001"
+  ],
+  "isrc": "XXT070000001",
+  "label": "Synthia Vale",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 2000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t08": {
+  "key": "spotify:t08",
+  "title": "Model Love",
+  "artists": [
+   "Velvet Circuit"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t08"
+  ],
+  "isrc": "XXT080000001",
+  "label": "Velvet Circuit",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 800,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t09": {
+  "key": "spotify:t09",
+  "title": "Hyperreal",
+  "artists": [
+   "Prompt Kid"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t09"
+  ],
+  "isrc": "XXT090000001",
+  "label": "Prompt Kid",
+  "p_lines": [],
+  "release_date": "2025-04-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 90,
+  "deezer_artist_albums": 140,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t10": {
+  "key": "spotify:t10",
+  "title": "Namesake Human",
+  "artists": [
+   "Synthia Vale"
+  ],
+  "spotify_artist_ids": [
+   "HUMANVALE9"
+  ],
+  "isrc": "XXT100000001",
+  "label": "Small Label",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 5000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "spotify:t11": {
+  "key": "spotify:t11",
+  "title": "Synthetic Sunrise",
+  "artists": [
+   "Echo Labs Artist"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t11"
+  ],
+  "isrc": "XXT110000001",
+  "label": "Autotune Machines Ltd",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 300,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:the real band\u001factual song": {
+  "key": "name:the real band\u001factual song",
+  "title": "Actual Song",
+  "artists": [
+   "The Real Band"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT010000001",
+  "label": "Big Indie Records",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Rock"
+  ],
+  "deezer_artist_fans": 250000,
+  "deezer_artist_albums": 12,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:human singer\u001ffeelings": {
+  "key": "name:human singer\u001ffeelings",
+  "title": "Feelings",
+  "artists": [
+   "Human Singer"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT020000001",
+  "label": "Human Singer",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Pop"
+  ],
+  "deezer_artist_fans": 9000,
+  "deezer_artist_albums": 4,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:fjordlight ensemble\u001fcalm waters": {
+  "key": "name:fjordlight ensemble\u001fcalm waters",
+  "title": "Calm Waters",
+  "artists": [
+   "Fjordlight Ensemble"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT030000001",
+  "label": "Nebula Stock Music AB",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Relaxation"
+  ],
+  "deezer_artist_fans": 40,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:ilse morrow\u001fpiano for sleep": {
+  "key": "name:ilse morrow\u001fpiano for sleep",
+  "title": "Piano for Sleep",
+  "artists": [
+   "Ilse Morrow"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT040000001",
+  "label": "Ilse Morrow",
+  "p_lines": [
+   "℗ 2024 Quietwave Studios AB"
+  ],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Classical"
+  ],
+  "deezer_artist_fans": 15,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:kasper lind\u001fsoft focus": {
+  "key": "name:kasper lind\u001fsoft focus",
+  "title": "Soft Focus",
+  "artists": [
+   "Kasper Lind"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "SEQWV2400017",
+  "label": "Independent",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Ambient"
+  ],
+  "deezer_artist_fans": 300,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:moss ember\u001flow light": {
+  "key": "name:moss ember\u001flow light",
+  "title": "Low Light",
+  "artists": [
+   "Moss & Ember"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT060000001",
+  "label": "Moss & Ember",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [
+   "Chill Out/Trip-Hop/Lounge"
+  ],
+  "deezer_artist_fans": 12,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:synthia vale\u001fneon prompt": {
+  "key": "name:synthia vale\u001fneon prompt",
+  "title": "Neon Prompt",
+  "artists": [
+   "Synthia Vale"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT070000001",
+  "label": "Synthia Vale",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 2000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:velvet circuit\u001fmodel love": {
+  "key": "name:velvet circuit\u001fmodel love",
+  "title": "Model Love",
+  "artists": [
+   "Velvet Circuit"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT080000001",
+  "label": "Velvet Circuit",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 800,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:prompt kid\u001fhyperreal": {
+  "key": "name:prompt kid\u001fhyperreal",
+  "title": "Hyperreal",
+  "artists": [
+   "Prompt Kid"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT090000001",
+  "label": "Prompt Kid",
+  "p_lines": [],
+  "release_date": "2025-04-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 90,
+  "deezer_artist_albums": 140,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:synthia vale\u001fnamesake human": {
+  "key": "name:synthia vale\u001fnamesake human",
+  "title": "Namesake Human",
+  "artists": [
+   "Synthia Vale"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT100000001",
+  "label": "Small Label",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 5000,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ },
+ "name:echo labs artist\u001fsynthetic sunrise": {
+  "key": "name:echo labs artist\u001fsynthetic sunrise",
+  "title": "Synthetic Sunrise",
+  "artists": [
+   "Echo Labs Artist"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT110000001",
+  "label": "Autotune Machines Ltd",
+  "p_lines": [],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 300,
+  "deezer_artist_albums": null,
+  "sources": [
+   "fixture"
+  ]
+ }
+}
