@@ -29,7 +29,7 @@ from .ingest import norm
 DEEZER = "https://api.deezer.com"
 SPOTIFY = "https://api.spotify.com/v1"
 CACHE_TTL_S = 30 * 24 * 3600
-USER_AGENT = "ghostwrapped/0.1 (+https://github.com/ghostwrapped)"
+USER_AGENT = "ghostwrapped/0.1 (+https://github.com/Tmana/ghostwrapped)"
 
 
 @dataclass
