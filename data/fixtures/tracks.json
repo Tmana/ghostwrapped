@@ -11,6 +11,7 @@
   "isrc": "XXT010000001",
   "label": "Big Indie Records",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -34,6 +35,7 @@
   "isrc": "XXT020000001",
   "label": "Human Singer",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -57,6 +59,7 @@
   "isrc": "XXT030000001",
   "label": "Nebula Stock Music AB",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -82,6 +85,7 @@
   "p_lines": [
    "℗ 2024 Quietwave Studios AB"
   ],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -105,6 +109,7 @@
   "isrc": "SEQWV2400017",
   "label": "Independent",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -128,6 +133,7 @@
   "isrc": "XXT060000001",
   "label": "Moss & Ember",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -151,6 +157,7 @@
   "isrc": "XXT070000001",
   "label": "Synthia Vale",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -172,6 +179,7 @@
   "isrc": "XXT080000001",
   "label": "Velvet Circuit",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -193,6 +201,7 @@
   "isrc": "XXT090000001",
   "label": "Prompt Kid",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2025-04-01",
   "duration_s": 180,
   "genres": [],
@@ -214,6 +223,7 @@
   "isrc": "XXT100000001",
   "label": "Small Label",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -235,6 +245,7 @@
   "isrc": "XXT110000001",
   "label": "Autotune Machines Ltd",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -256,6 +267,7 @@
   "isrc": "XXT120000001",
   "label": "Major Label",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -277,6 +289,7 @@
   "isrc": "XXT130000001",
   "label": "Lonely Alias",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -284,6 +297,31 @@
   "deezer_artist_albums": null,
   "sources": [
    "fixture"
+  ]
+ },
+ "spotify:t14": {
+  "key": "spotify:t14",
+  "title": "Famous Song",
+  "artists": [
+   "Cover Ghost"
+  ],
+  "spotify_artist_ids": [
+   "SPA_t14"
+  ],
+  "isrc": "XXT140000001",
+  "label": null,
+  "p_lines": [],
+  "artist_labels": [
+   "Cover Ghost",
+   "Nebula Stock Music AB"
+  ],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 25,
+  "deezer_artist_albums": null,
+  "sources": [
+   "deezer-artist"
   ]
  },
  "name:the real band\u001factual song": {
@@ -296,6 +334,7 @@
   "isrc": "XXT010000001",
   "label": "Big Indie Records",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -317,6 +356,7 @@
   "isrc": "XXT020000001",
   "label": "Human Singer",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -338,6 +378,7 @@
   "isrc": "XXT030000001",
   "label": "Nebula Stock Music AB",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -361,6 +402,7 @@
   "p_lines": [
    "℗ 2024 Quietwave Studios AB"
   ],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -382,6 +424,7 @@
   "isrc": "SEQWV2400017",
   "label": "Independent",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -403,6 +446,7 @@
   "isrc": "XXT060000001",
   "label": "Moss & Ember",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [
@@ -424,6 +468,7 @@
   "isrc": "XXT070000001",
   "label": "Synthia Vale",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -443,6 +488,7 @@
   "isrc": "XXT080000001",
   "label": "Velvet Circuit",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -462,6 +508,7 @@
   "isrc": "XXT090000001",
   "label": "Prompt Kid",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2025-04-01",
   "duration_s": 180,
   "genres": [],
@@ -481,6 +528,7 @@
   "isrc": "XXT100000001",
   "label": "Small Label",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -500,6 +548,7 @@
   "isrc": "XXT110000001",
   "label": "Autotune Machines Ltd",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -519,6 +568,7 @@
   "isrc": "XXT120000001",
   "label": "Major Label",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -538,6 +588,7 @@
   "isrc": "XXT130000001",
   "label": "Lonely Alias",
   "p_lines": [],
+  "artist_labels": [],
   "release_date": "2020-01-01",
   "duration_s": 180,
   "genres": [],
@@ -545,6 +596,29 @@
   "deezer_artist_albums": null,
   "sources": [
    "fixture"
+  ]
+ },
+ "name:cover ghost\u001ffamous song": {
+  "key": "name:cover ghost\u001ffamous song",
+  "title": "Famous Song",
+  "artists": [
+   "Cover Ghost"
+  ],
+  "spotify_artist_ids": [],
+  "isrc": "XXT140000001",
+  "label": null,
+  "p_lines": [],
+  "artist_labels": [
+   "Cover Ghost",
+   "Nebula Stock Music AB"
+  ],
+  "release_date": "2020-01-01",
+  "duration_s": 180,
+  "genres": [],
+  "deezer_artist_fans": 25,
+  "deezer_artist_albums": null,
+  "sources": [
+   "deezer-artist"
   ]
  }
 }

@@ -1,0 +1,236 @@
+/**
+ * Catalog enrichment core: TS port of py/ghostwrapped/enrich.py, runtime-agnostic (Deno edge
+ * function in production, Node in tests). Only catalog identifiers are handled here.
+ */
+
+export interface TrackInfo {
+  key: string; title: string | null; artists: string[]; spotify_artist_ids: string[];
+  isrc: string | null; label: string | null; p_lines: string[]; artist_labels: string[];
+  release_date: string | null; duration_s: number | null; genres: string[];
+  deezer_artist_fans: number | null; deezer_artist_albums: number | null; sources: string[];
+}
+export interface Item { key: string; artist: string | null; title: string | null; track_id: string | null }
+export interface Cache {
+  getMany(ns: string, keys: string[]): Promise<Map<string, unknown>>;
+  put(ns: string, k: string, v: unknown): Promise<void>;
+}
+
+const DEEZER = "https://api.deezer.com";
+const SPOTIFY = "https://api.spotify.com/v1";
+export const MAX_ITEMS = 50;
+const ALLOWED = new Set(["key", "artist", "title", "track_id"]);
+const TRACK_ID_RE = /^[A-Za-z0-9]{22}$/;
+
+export function norm(s: string): string {
+  const ascii = s.normalize("NFKD").replace(/[^\x00-\x7f]/g, "");
+  return ascii.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean).join(" ");
+}
+
+/** Reject anything that isn't a catalog identifier (mirrors py/ghostwrapped/server.py). */
+export function validate(body: any): Item[] {
+  const items = body?.items;
+  if (!Array.isArray(items) || !items.length || items.length > MAX_ITEMS) throw new Error(`items must be a list of 1..${MAX_ITEMS}`);
+  return items.map((it: any) => {
+    if (!it || typeof it !== "object" || Object.keys(it).some((k) => !ALLOWED.has(k)) || typeof it.key !== "string")
+      throw new Error(`each item may only contain ${[...ALLOWED].sort().join(", ")}`);
+    const tid = it.track_id ?? null;
+    if (tid !== null && !(typeof tid === "string" && TRACK_ID_RE.test(tid))) throw new Error("bad track_id");
+    const artist = typeof it.artist === "string" ? it.artist.slice(0, 300) || null : null;
+    const title = typeof it.title === "string" ? it.title.slice(0, 300) || null : null;
+    if (!tid && !(artist && title)) throw new Error("need track_id or artist+title");
+    return { key: it.key.slice(0, 600), artist, title, track_id: tid };
+  });
+}
+
+function emptyInfo(key: string, title: string | null, artist: string | null): TrackInfo {
+  return {
+    key, title, artists: artist ? [artist] : [], spotify_artist_ids: [], isrc: null, label: null, p_lines: [],
+    artist_labels: [], release_date: null, duration_s: null, genres: [], deezer_artist_fans: null,
+    deezer_artist_albums: null, sources: [],
+  };
+}
+
+/** Sliding-window limiter + retry. One instance per upstream per invocation. */
+export class Upstream {
+  private stamps: number[] = [];
+  constructor(private n: number, private perMs: number, private fetchFn: typeof fetch = fetch,
+              private sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))) {}
+
+  private async slot() {
+    for (;;) {
+      const now = Date.now();
+      this.stamps = this.stamps.filter((t) => now - t < this.perMs);
+      if (this.stamps.length < this.n) { this.stamps.push(now); return; }
+      await this.sleep(this.perMs - (now - this.stamps[0]) + 5);
+    }
+  }
+
+  async json(url: string, headers?: Record<string, string>, tries = 4): Promise<any | null> {
+    for (let a = 0; a < tries; a++) {
+      await this.slot();
+      let r: Response;
+      try { r = await this.fetchFn(url, { headers }); } catch { await this.sleep(500 * 2 ** a); continue; }
+      if (r.status === 429) { await this.sleep((Number(r.headers.get("Retry-After")) || 2 ** a) * 1000 + 250); continue; }
+      if (r.status >= 500) { await this.sleep(500 * 2 ** a); continue; }
+      if (r.status === 404 || !r.ok) return null;
+      let d: any;
+      try { d = await r.json(); } catch { await this.sleep(500 * 2 ** a); continue; } // Deezer: empty 200 bodies
+      if (d && typeof d.error === "object") {
+        if (d.error.code === 4) { await this.sleep(1000 * 2 ** a); continue; } // Deezer quota
+        return null;
+      }
+      return d;
+    }
+    return null;
+  }
+}
+
+export class Enricher {
+  private memo = new Map<string, Promise<any>>();
+  private spotifyToken: { token: string; exp: number } | null = null;
+
+  constructor(
+    private cache: Cache,
+    private deezer: Upstream,
+    private spotify: { up: Upstream; id: string; secret: string } | null,
+    private fetchFn: typeof fetch = fetch,
+  ) {}
+
+  /** Cached GET; concurrent identical calls share one request. Misses are cached as {}. */
+  private cached(ns: string, k: string, load: () => Promise<any>): Promise<any> {
+    const mk = `${ns}\x1f${k}`;
+    let p = this.memo.get(mk);
+    if (!p) {
+      p = (async () => {
+        const hit = (await this.cache.getMany(ns, [k])).get(k);
+        if (hit !== undefined) return hit && Object.keys(hit as object).length ? hit : null;
+        const v = await load();
+        await this.cache.put(ns, k, v ?? {});
+        return v;
+      })();
+      this.memo.set(mk, p);
+    }
+    return p;
+  }
+
+  private dz = (ns: string, k: string, path: string) => this.cached(ns, k, () => this.deezer.json(`${DEEZER}${path}`));
+
+  async search(artist: string, title: string) {
+    const k = `${norm(artist)}\x1f${norm(title)}`;
+    const q = new URLSearchParams({ q: `${artist} ${title}`, limit: "10" });
+    const data = await this.dz("dz_search2", k, `/search?${q}`);
+    const wantA = norm(artist), wantT = norm(title);
+    let best: any = null, bestRank = 0;
+    for (const h of data?.data ?? []) {
+      if (norm(h?.artist?.name ?? "") !== wantA) continue;
+      const gotT = norm(h.title ?? "");
+      const rank = gotT === wantT ? 3 : norm(h.title_short ?? "") === wantT ? 2
+        : gotT.startsWith(wantT) || wantT.startsWith(gotT) ? 1 : 0;
+      if (rank > bestRank) { best = h; bestRank = rank; }
+    }
+    return best;
+  }
+
+  async artistExact(name: string) {
+    const k = norm(name);
+    const data = await this.dz("dz_artist_search", k, `/search/artist?${new URLSearchParams({ q: name, limit: "10" })}`);
+    const hits = (data?.data ?? []).filter((h: any) => norm(h.name ?? "") === k);
+    return hits.length ? hits.reduce((a: any, b: any) => ((b.nb_fan ?? 0) > (a.nb_fan ?? 0) ? b : a)) : null;
+  }
+
+  private async spotifyAuth(): Promise<Record<string, string>> {
+    const s = this.spotify!;
+    if (!this.spotifyToken || Date.now() > this.spotifyToken.exp - 60_000) {
+      const r = await this.fetchFn("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { Authorization: `Basic ${btoa(`${s.id}:${s.secret}`)}`, "Content-Type": "application/x-www-form-urlencoded" },
+        body: "grant_type=client_credentials",
+      });
+      if (!r.ok) throw new Error(`spotify token ${r.status}`);
+      const j = await r.json();
+      this.spotifyToken = { token: j.access_token, exp: Date.now() + j.expires_in * 1000 };
+    }
+    return { Authorization: `Bearer ${this.spotifyToken.token}` };
+  }
+
+  private sp = (ns: string, k: string, path: string) =>
+    this.cached(ns, k, async () => this.spotify!.up.json(`${SPOTIFY}${path}`, await this.spotifyAuth()));
+
+  async enrichOne(it: Item): Promise<TrackInfo> {
+    const info = emptyInfo(it.key, it.title, it.artist);
+    if (it.track_id && this.spotify) {
+      const t = await this.sp("sp_track", it.track_id, `/tracks/${it.track_id}`);
+      if (t) {
+        info.sources.push("spotify");
+        info.spotify_artist_ids = (t.artists ?? []).map((a: any) => a.id).filter(Boolean);
+        if (t.artists?.length) info.artists = t.artists.map((a: any) => a.name);
+        info.isrc = t.external_ids?.isrc ?? null;
+        info.duration_s = Math.floor((t.duration_ms ?? 0) / 1000) || null;
+        info.release_date = t.album?.release_date ?? null;
+        if (t.album?.id) {
+          const a = await this.sp("sp_album", t.album.id, `/albums/${t.album.id}`);
+          if (a) {
+            info.p_lines = (a.copyrights ?? []).map((c: any) => c.text).filter(Boolean);
+            if (a.label) info.label = a.label; // absent for dev-mode apps since Feb 2026
+          }
+        }
+      }
+    }
+    let dz: any = null;
+    if (info.isrc) dz = await this.dz("dz_isrc", info.isrc, `/track/isrc:${encodeURIComponent(info.isrc)}`);
+    const artist = it.artist, title = it.title;
+    if (!dz && artist && title) dz = await this.search(artist, title);
+    if (dz) await this.fromDeezer(info, dz);
+    else if (artist) await this.fromDeezerArtist(info, artist);
+    return info;
+  }
+
+  private async fromDeezer(info: TrackInfo, t: any) {
+    info.sources.push("deezer");
+    info.isrc ??= t.isrc ?? null;
+    info.duration_s ??= t.duration ?? null;
+    info.release_date ??= t.release_date ?? null;
+    if (!info.artists.length && t.artist) info.artists = [t.artist.name];
+    if (t.album?.id) {
+      const a = await this.dz("dz_album", String(t.album.id), `/album/${t.album.id}`);
+      if (a) {
+        info.label ??= a.label ?? null;
+        info.release_date ??= a.release_date ?? null;
+        info.genres = (a.genres?.data ?? []).map((g: any) => g.name);
+      }
+    }
+    if (t.artist?.id) {
+      const ar = await this.dz("dz_artist", String(t.artist.id), `/artist/${t.artist.id}`);
+      if (ar) { info.deezer_artist_fans = ar.nb_fan ?? null; info.deezer_artist_albums = ar.nb_album ?? null; }
+    }
+  }
+
+  private async fromDeezerArtist(info: TrackInfo, artist: string) {
+    const hit = await this.artistExact(artist);
+    if (!hit) return;
+    info.sources.push("deezer-artist");
+    info.deezer_artist_fans = hit.nb_fan ?? null;
+    info.deezer_artist_albums = hit.nb_album ?? null;
+    const albums = await this.dz("dz_artist_albums", `${hit.id}:3`, `/artist/${hit.id}/albums?limit=3`);
+    const labels: string[] = [];
+    for (const alb of albums?.data ?? []) {
+      const a = await this.dz("dz_album", String(alb.id), `/album/${alb.id}`);
+      if (a?.label && !labels.includes(a.label)) labels.push(a.label);
+    }
+    info.artist_labels = labels;
+  }
+
+  async enrichMany(items: Item[], concurrency = 6): Promise<Record<string, TrackInfo>> {
+    const out: Record<string, TrackInfo> = {};
+    let i = 0;
+    const worker = async () => {
+      while (i < items.length) {
+        const it = items[i++];
+        try { out[it.key] = await this.enrichOne(it); }
+        catch (e) { out[it.key] = { ...emptyInfo(it.key, it.title, it.artist), sources: [`error:${(e as Error).name}`] }; }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+    return out;
+  }
+}

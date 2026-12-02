@@ -14,3 +14,6 @@ my_spotify_data*/
 # generated from upstream lists with mixed licences: rebuilt by `ghostwrapped refresh-ai-list` / `build-data`
 data/ai_artists.csv
 web/src/generated/
+e2e/out/
+test-results/
+playwright-report/

@@ -324,6 +324,12 @@
   "msPlayed": 12000
  },
  {
+  "endTime": "2025-02-24 07:00",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
+  "msPlayed": 90000
+ },
+ {
   "endTime": "2025-02-24 19:35",
   "artistName": "The Real Band",
   "trackName": "Actual Song",
@@ -550,6 +556,12 @@
   "artistName": "The Real Band",
   "trackName": "Actual Song",
   "msPlayed": 180000
+ },
+ {
+  "endTime": "2025-03-28 19:24",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
+  "msPlayed": 175000
  },
  {
   "endTime": "2025-03-30 16:58",
@@ -885,6 +897,12 @@
   "endTime": "2025-05-17 15:19",
   "artistName": "Velvet Circuit",
   "trackName": "Model Love",
+  "msPlayed": 180000
+ },
+ {
+  "endTime": "2025-05-19 06:08",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
   "msPlayed": 180000
  },
  {
@@ -1230,6 +1248,12 @@
   "msPlayed": 175000
  },
  {
+  "endTime": "2025-07-01 17:05",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
+  "msPlayed": 90000
+ },
+ {
   "endTime": "2025-07-05 20:37",
   "artistName": "Fjordlight Ensemble",
   "trackName": "Calm Waters",
@@ -1317,6 +1341,12 @@
   "endTime": "2025-07-14 18:47",
   "artistName": "The Real Band",
   "trackName": "Actual Song",
+  "msPlayed": 175000
+ },
+ {
+  "endTime": "2025-07-14 18:50",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
   "msPlayed": 175000
  },
  {
@@ -1438,6 +1468,12 @@
   "artistName": "The Real Band",
   "trackName": "Actual Song",
   "msPlayed": 175000
+ },
+ {
+  "endTime": "2025-07-31 16:49",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
+  "msPlayed": 180000
  },
  {
   "endTime": "2025-08-01 15:59",
@@ -1995,6 +2031,12 @@
   "endTime": "2025-10-13 17:08",
   "artistName": "Synthia Vale",
   "trackName": "Namesake Human",
+  "msPlayed": 12000
+ },
+ {
+  "endTime": "2025-10-13 17:32",
+  "artistName": "Cover Ghost",
+  "trackName": "Famous Song",
   "msPlayed": 12000
  },
  {

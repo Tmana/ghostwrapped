@@ -46,18 +46,22 @@ CATALOG = [
      {"label": "Major Label", "deezer_artist_fans": 80000}),
     ("t13", "Lonely Alias", "Rain Loop", "Rain Loop",
      {"label": "Lonely Alias", "deezer_artist_fans": 20}),
+    # track not found; only the artist's other albums are known
+    ("t14", "Cover Ghost", "Famous Song", "Famous Song",
+     {"label": None, "artist_labels": ["Cover Ghost", "Nebula Stock Music AB"], "deezer_artist_fans": 25,
+      "sources": ["deezer-artist"]}),
 ]
 # plays per track and typical ms played
 WEIGHTS = {"t01": 120, "t02": 80, "t03": 40, "t04": 60, "t05": 25, "t06": 15, "t07": 30,
            "t08": 20, "t09": 10, "t10": 12, "t11": 8,
-           "t12": 18, "t13": 9}
+           "t12": 18, "t13": 9, "t14": 7}
 
 
 def _info(tid, artist, title, over):
     d = {
         "key": f"spotify:{tid}", "title": title, "artists": [artist],
         "spotify_artist_ids": [f"SPA_{tid}"], "isrc": f"XX{tid.upper()}0000001",
-        "label": None, "p_lines": [], "release_date": "2020-01-01", "duration_s": 180,
+        "label": None, "p_lines": [], "artist_labels": [], "release_date": "2020-01-01", "duration_s": 180,
         "genres": [], "deezer_artist_fans": None, "deezer_artist_albums": None,
         "sources": ["fixture"],
     }

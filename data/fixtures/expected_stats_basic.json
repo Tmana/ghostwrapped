@@ -2,10 +2,10 @@
  "year": 2025,
  "format": "basic",
  "totals": {
-  "minutes": 826,
-  "streams": 318,
-  "tracks": 13,
-  "artists": 12,
+  "minutes": 841,
+  "streams": 324,
+  "tracks": 14,
+  "artists": 13,
   "podcast_minutes": 30
  },
  "coverage": {
@@ -33,8 +33,8 @@
   },
   "pct": {
    "low": 0.0,
-   "mid": 16.06,
-   "high": 18.46
+   "mid": 15.77,
+   "high": 18.13
   },
   "tracks_flagged": 5,
   "artists_flagged": 4,
@@ -156,12 +156,12 @@
    },
    {
     "month": "2025-02",
-    "pct": 4.44,
+    "pct": 4.34,
     "minutes": 3
    },
    {
     "month": "2025-03",
-    "pct": 18.84,
+    "pct": 18.02,
     "minutes": 12
    },
    {
@@ -171,7 +171,7 @@
    },
    {
     "month": "2025-05",
-    "pct": 18.71,
+    "pct": 17.63,
     "minutes": 9
    },
    {
@@ -181,7 +181,7 @@
    },
    {
     "month": "2025-07",
-    "pct": 17.45,
+    "pct": 15.56,
     "minutes": 11
    },
    {
@@ -196,7 +196,7 @@
    },
    {
     "month": "2025-10",
-    "pct": 15.43,
+    "pct": 15.4,
     "minutes": 15
    },
    {
@@ -220,7 +220,7 @@
     null,
     null,
     null,
-    37.76,
+    27.41,
     null,
     null,
     0.0,
@@ -231,8 +231,8 @@
     null,
     21.9,
     40.19,
-    48.4,
-    10.83,
+    47.63,
+    8.95,
     null,
     0.0,
     0.0
@@ -257,7 +257,7 @@
     null,
     21.53,
     1.59,
-    1.44,
+    1.3,
     0.0,
     null,
     0.0,
@@ -336,7 +336,7 @@
     24.11,
     26.07,
     35.68,
-    2.36,
+    2.02,
     null,
     0.0,
     0.0
@@ -403,22 +403,22 @@
  },
  "pfc": {
   "minutes": {
-   "confirmed": 191,
+   "confirmed": 206,
    "likely": 65,
    "possible": 21
   },
   "streams": {
-   "confirmed": 78,
+   "confirmed": 84,
    "likely": 25,
    "possible": 8
   },
   "pct": {
-   "low": 23.17,
-   "mid": 31.07,
-   "high": 33.57
+   "low": 24.54,
+   "mid": 32.3,
+   "high": 34.76
   },
-  "tracks_flagged": 5,
-  "artists_flagged": 5,
+  "tracks_flagged": 6,
+  "artists_flagged": 6,
   "top_tracks": [
    {
     "track": "Piano for Sleep",
@@ -569,6 +569,23 @@
       ]
      }
     ]
+   },
+   {
+    "track": "Famous Song",
+    "artist": "Cover Ghost",
+    "minutes": 15.0,
+    "tier": "confirmed",
+    "reasons": [
+     {
+      "signal": "label_high",
+      "detail": "Artist also releases via Nebula Stock Music (“Nebula Stock Music AB”)",
+      "weight": 1.0,
+      "strong": true,
+      "sources": [
+       "https://example.org/nebula"
+      ]
+     }
+    ]
    }
   ],
   "top_artists": [
@@ -591,6 +608,10 @@
    {
     "artist": "Lonely Alias",
     "minutes": 18.3
+   },
+   {
+    "artist": "Cover Ghost",
+    "minutes": 15.0
    }
   ],
   "months": [
@@ -601,13 +622,13 @@
    },
    {
     "month": "2025-02",
-    "pct": 39.06,
-    "minutes": 26
+    "pct": 40.42,
+    "minutes": 27
    },
    {
     "month": "2025-03",
-    "pct": 33.06,
-    "minutes": 21
+    "pct": 35.99,
+    "minutes": 24
    },
    {
     "month": "2025-04",
@@ -616,8 +637,8 @@
    },
    {
     "month": "2025-05",
-    "pct": 24.64,
-    "minutes": 12
+    "pct": 28.97,
+    "minutes": 15
    },
    {
     "month": "2025-06",
@@ -626,8 +647,8 @@
    },
    {
     "month": "2025-07",
-    "pct": 25.16,
-    "minutes": 15
+    "pct": 33.24,
+    "minutes": 23
    },
    {
     "month": "2025-08",
@@ -641,8 +662,8 @@
    },
    {
     "month": "2025-10",
-    "pct": 25.56,
-    "minutes": 25
+    "pct": 25.71,
+    "minutes": 26
    },
    {
     "month": "2025-11",
@@ -665,7 +686,7 @@
     null,
     null,
     null,
-    0.0,
+    27.41,
     null,
     null,
     100.0,
@@ -676,8 +697,8 @@
     null,
     0.0,
     0.0,
-    0.0,
-    0.0,
+    1.58,
+    17.4,
     null,
     71.77,
     74.83
@@ -702,7 +723,7 @@
     null,
     0.0,
     23.24,
-    1.44,
+    11.02,
     0.0,
     null,
     100.0,
@@ -753,7 +774,7 @@
     null,
     null,
     0.0,
-    0.0,
+    38.96,
     0.0,
     0.0,
     null,
@@ -781,7 +802,7 @@
     0.0,
     0.0,
     0.0,
-    0.0,
+    14.69,
     null,
     100.0,
     96.83

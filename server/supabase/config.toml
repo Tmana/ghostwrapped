@@ -1,0 +1,3 @@
+# Minimal Supabase project config for the Ghostwrapped enrichment function.
+[functions.enrich]
+verify_jwt = false  # public endpoint; input is validated to catalog ids only

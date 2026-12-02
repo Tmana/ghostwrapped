@@ -12,6 +12,29 @@
    "reasons": []
   }
  },
+ "name:cover ghost\u001ffamous song": {
+  "key": "name:cover ghost\u001ffamous song",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "label_high",
+     "detail": "Artist also releases via Nebula Stock Music (“Nebula Stock Music AB”)",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/nebula"
+     ]
+    }
+   ]
+  }
+ },
  "name:echo labs artist\u001fsynthetic sunrise": {
   "key": "name:echo labs artist\u001fsynthetic sunrise",
   "ai": {
@@ -662,6 +685,29 @@
      "strong": false,
      "sources": [
       "https://example.org/alleged"
+     ]
+    }
+   ]
+  }
+ },
+ "spotify:t14": {
+  "key": "spotify:t14",
+  "ai": {
+   "score": 0.0,
+   "tier": "none",
+   "reasons": []
+  },
+  "pfc": {
+   "score": 1.0,
+   "tier": "confirmed",
+   "reasons": [
+    {
+     "signal": "label_high",
+     "detail": "Artist also releases via Nebula Stock Music (“Nebula Stock Music AB”)",
+     "weight": 1.0,
+     "strong": true,
+     "sources": [
+      "https://example.org/nebula"
      ]
     }
    ]

@@ -37,7 +37,7 @@
   .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px;
           border: 1px solid currentColor; margin-left: 6px; vertical-align: 2px; }
   .confirmed { color: var(--fg); } .likely { color: var(--warn); } .possible { color: var(--muted); }
-  .heat { display: grid; grid-template-columns: 34px repeat(24, 1fr); gap: 2px; margin-top: 16px; font-size: 10px; }
+  .heat { display: grid; grid-template-columns: 30px repeat(24, minmax(0, 1fr)); gap: 2px; margin-top: 16px; font-size: 10px; }
   .heat div { aspect-ratio: 1; border-radius: 2px; }
   .heat .lbl { aspect-ratio: auto; color: var(--muted); align-self: center; }
   .bars { display: flex; align-items: flex-end; gap: 4px; height: 160px; margin-top: 16px; }
@@ -78,7 +78,7 @@
   {% if cat == "ai" %}<p class="small muted" style="margin-top:16px">For scale: {{ s.benchmarks.ai_stream_share.text }} (<a href="{{ s.benchmarks.ai_stream_share.source }}">source</a>).</p>{% endif %}
   {% else %}
   <div class="big">0%</div>
-  <p>Nothing on our {{ label | lower }} lists turned up in your year. Clean ears.</p>
+  <p>Nothing on our {{ "AI-artist" if cat == "ai" else "ghost-artist" }} lists turned up in your year. Clean ears.</p>
   {% endif %}
 </div></section>
 

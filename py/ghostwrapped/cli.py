@@ -112,6 +112,13 @@ def cmd_build_data(a) -> int:
     return 0
 
 
+def cmd_serve(a) -> int:
+    from .server import serve
+
+    serve(a.host, a.port, a.allow_origin, use_spotify=not a.no_spotify)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ghostwrapped", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -138,6 +145,13 @@ def main(argv=None) -> int:
     bd.add_argument("--src", help="detection data dir (default: repo data/)")
     bd.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "web/src/generated/detection.json"))
     bd.set_defaults(fn=cmd_build_data)
+
+    sv = sub.add_parser("serve", help="run the enrichment API used by the web app")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8787)
+    sv.add_argument("--allow-origin", default="*")
+    sv.add_argument("--no-spotify", action="store_true")
+    sv.set_defaults(fn=cmd_serve)
 
     a = ap.parse_args(argv)
     return a.fn(a)

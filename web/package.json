@@ -8,12 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "data": "cd ../py && uv run ghostwrapped build-data"
   },
   "dependencies": {
     "jszip": "3.10.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.53.1",
     "@types/node": "22.15.3",
     "typescript": "5.8.3",
     "vite": "6.3.5",

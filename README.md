@@ -1,0 +1,95 @@
+# Ghostwrapped
+
+A complement to your yearly streaming recap: how much of your year was **AI-generated music**, and how much
+came from **ghost artists** ("Perfect Fit Content": stock mood music released under invented names by
+production companies such as Epidemic Sound / Overtone Studios and Firefly Entertainment).
+
+Results are estimates shown as a range (Confirmed / Likely / Possible), and every flag cites its source.
+
+## How it works
+
+1. **Ingest** a Spotify privacy export (Extended streaming history, or basic Account data). Parsed locally.
+2. **Enrich** each unique track with public catalog data: Deezer (label, ISRC, genres, artist fan count),
+   optionally Spotify client-credentials (artist ids, ISRC, album P-line). Only catalog identifiers are
+   sent; the server rejects anything that looks like listening history.
+3. **Score** each track against curated, sourced lists (`data/`) and a few heuristics (`data/rules.json`).
+4. **Aggregate** Wrapped-style stats and render story cards.
+
+The Python CLI and the web app implement steps 1, 3 and 4 identically; both are tested against the same
+golden fixtures in `data/fixtures/`.
+
+```
+data/            curated detection data + rules + fixtures (shared)
+py/              Python package + CLI: analysis, curation, local enrichment server
+web/             Vite + TypeScript static site (analysis runs in a Web Worker)
+server/supabase/ Edge Function `enrich` (public enrichment API) + cache table migration
+```
+
+## Quick start (CLI)
+
+```sh
+cd py
+uv sync
+uv run ghostwrapped refresh-ai-list          # fetch community AI-artist lists -> data/ai_artists.csv
+uv run ghostwrapped analyze ~/Downloads/my_spotify_data.zip --report wrapped.html
+#   --year 2025 | --all     --tz Europe/Stockholm     --offline (name lists only, no network)
+#   --dump-tracks tracks.json   per-track evidence, for reviewing flags
+```
+
+Set `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` to also use the Spotify Web API (optional; Deezer
+alone works). Lookups are cached in `~/.cache/ghostwrapped/cache.sqlite`.
+
+## Web app (dev)
+
+```sh
+cd py && uv run ghostwrapped build-data      # bundle data/ -> web/src/generated/detection.json
+uv run ghostwrapped serve &                  # local enrichment API on :8787
+cd ../web && npm install && npm run dev
+```
+
+Production builds read the enrichment endpoint from `VITE_ENRICH_URL`; without one, the app falls back
+to name-list matching and says so on the methodology card.
+
+## Enrichment server (Supabase)
+
+`server/supabase/functions/enrich` uses the same core as the tests (`_shared/enrich.ts`). To deploy:
+
+```sh
+supabase link --project-ref <ref>
+supabase db push                                   # creates enrich_cache
+supabase secrets set ALLOWED_ORIGINS=https://<site> SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=...
+supabase functions deploy enrich --no-verify-jwt
+```
+
+## Curating detection data
+
+* `data/pfc_labels.yaml`: labels / P-line holders, with `confidence: high|medium` and sources.
+* `data/pfc_artists.yaml`: reported aliases. `ambiguous: true` for names shared with real acts. Those
+  only count when the artist is also obscure, or a label matches too.
+* `data/ai_labels.yaml`: AI-music sources.
+* `data/ai_artists.csv`: **generated** (not committed) from CennoxX/spotify-ai-blocker and
+  eye-wave/spotify-ai-blocklist, which mix MIT, CC BY 4.0 and GPL-3.0 sources. Attribution is shown in the app.
+
+Every entry needs a source URL. After changing scoring or stats on purpose, regenerate the goldens with
+`uv run python tests/build_fixtures.py`.
+
+## Tests
+
+```sh
+cd py && uv run pytest                  # ingest, scoring/stats goldens, report, CLI, server validation
+cd web && npm test                      # TS goldens (must match Python) + enrichment core
+cd web && npm run test:e2e              # Playwright: drop export -> cards; asserts no history leaves the page
+```
+
+On WSL without sudo, Chromium's missing NSS libraries can be extracted locally:
+`apt-get download libnss3 libnspr4` then `dpkg -x` each into `~/.local/share/pw-libs/root`
+(`playwright.config.ts` picks that up).
+
+## Known limits
+
+* Spotify offers no API to request the export, so people request it themselves (the landing page walks
+  them through it and offers calendar reminders). Extended history takes up to 30 days.
+* Since February 2026, Spotify dev-mode apps don't return album `label`, and batch endpoints are gone, so labels come from Deezer.
+* Deezer's advanced search syntax currently returns nothing, so name search uses a plain query with exact
+  artist matching, plus an artist-level fallback.
+* Lists are incomplete: one composer alone is reported to use 650+ names, and only a handful are public.

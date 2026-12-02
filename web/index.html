@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghostwrapped</title>
+  <meta name="description" content="How much of your streaming year was AI-generated, or ghost artists? Runs in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="landing">
+    <section class="hero neutral"><div class="card">
+      <p class="kicker">Ghostwrapped</p>
+      <h1>Who was really playing?</h1>
+      <p class="lede">Your year in music, minus the people. Find out how much of what you streamed was
+        <b class="ai-c">AI-generated</b>, or came from <b class="pfc-c">ghost artists</b>: stock tracks released under invented names.</p>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose your Spotify data export">
+        <p><b>Drop your Spotify data here</b></p>
+        <p class="muted small">my_spotify_data.zip, or the Streaming_History JSON files</p>
+        <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
+      </div>
+      <p class="muted small">🔒 Your listening history stays in this browser. Only track identifiers are looked up, to find each release's label.</p>
+      <p id="err" class="warn" hidden></p>
+    </div></section>
+
+    <section class="neutral"><div class="card">
+      <p class="kicker">Don't have it yet?</p>
+      <h2>Get your data from Spotify</h2>
+      <p class="muted">Spotify doesn't let other apps fetch this for you, so you ask for it once and it arrives by email.</p>
+      <ol class="steps">
+        <li>Open your <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">Spotify privacy settings</a> and log in.</li>
+        <li>Tick <b>Extended streaming history</b> (best: every play, takes up to 30 days). For a faster look, also tick <b>Account data</b> (last year only, about 5 days).</li>
+        <li>Press <b>Request data</b>, then confirm the email Spotify sends you.</li>
+        <li>When the "your data is ready" email arrives, download the zip and drop it above. The link expires after 14 days.</li>
+      </ol>
+      <p class="small">Add a reminder:
+        <button class="link" data-remind="6">in 6 days</button> ·
+        <button class="link" data-remind="30">in 30 days</button></p>
+    </div></section>
+
+    <section class="neutral"><div class="card">
+      <p class="kicker">What counts</p>
+      <h2>Ghosts and machines</h2>
+      <p><b class="pfc-c">Ghost artists</b>: "Perfect Fit Content", cheap mood music from production companies placed in playlists like Deep Focus and Sleep, as reported by Liz Pelly in <i>Mood Machine</i>. One composer alone is reported to be behind more than 650 artist names.</p>
+      <p><b class="ai-c">AI-generated</b>: artists on community-maintained AI lists, or releases from AI-music sources.</p>
+      <p class="muted small">Every flag shows its evidence and source. Results are estimates, shown as a range.</p>
+    </div></section>
+    <footer>Not affiliated with Spotify. <a href="https://github.com/" id="repo">Open source</a>.</footer>
+  </main>
+
+  <div id="busy" class="busy" hidden><div class="card"><p class="kicker">Ghostwrapped</p><h2 id="busy-text">Reading your export…</h2><div class="meter"><div id="busy-bar"></div></div></div></div>
+
+  <div id="story" hidden>
+    <nav class="toolbar">
+      <select id="year" aria-label="Year"></select>
+      <button id="save">Save image</button>
+      <button id="restart" class="ghost">Start over</button>
+    </nav>
+    <div id="cards"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
