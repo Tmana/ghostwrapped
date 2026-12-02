@@ -230,7 +230,10 @@ const EXPLORE = {
   ],
   ghost: {
     artists_found: 2, monthly_listeners_total: 1_300_000,
-    top: [{ spotify_id: "AAAAAAAAAAAAAAAAAAAAAA", name: "Ghost <b>A</b>", monthly_listeners: 1_200_000, deezer_fans: 21, evidence: "Released via Overtone Studios", label: "Overtone Studios", playlists: ["Deep Focus"] }],
+    top: [
+      { spotify_id: "AAAAAAAAAAAAAAAAAAAAAA", name: "Ghost <b>A</b>", monthly_listeners: 1_200_000, followers: 2_900, deezer_fans: 21, evidence: "Released via Overtone Studios", company: "Overtone Studios", playlists: ["Deep Focus"] },
+      { spotify_id: "CCCCCCCCCCCCCCCCCCCCCC", name: "Ghost B", monthly_listeners: 900_000, followers: 1_200, evidence: "Released via Firefly Entertainment", company: "Firefly Entertainment", playlists: [] },
+    ],
     by_label: [{ label: "Overtone Studios", artists: 2 }],
     releases_by_year: [{ year: "2019", releases: 4 }, { year: "2020", releases: 9 }],
   },
@@ -251,10 +254,11 @@ test("explore: tabs, charts, tooltips and table views", async ({ page }) => {
   await expect(ex.locator(".explore-updated")).toContainText("last measured 2 Dec 2026");
   const ghost = ex.locator("#explore-ghost");
   await expect(ghost.locator(".viz-tiles b").first()).toHaveText("52%+"); // a floor: only identifiable ghosts count
-  await expect(ghost.locator(".viz-hbar-label").first()).toHaveText("Peaceful Piano"); // sorted by share
+  await expect(ghost.locator(".viz-label").first()).toHaveText("Peaceful Piano"); // sorted by share
+  await expect(ghost.locator(".viz-legend").first()).toContainText("Overtone Studios"); // coloured by company, with a legend
   await expect(ghost).toContainText("Ghost <b>A</b>"); // names are text, never HTML
   await expect(ghost.locator(".viz-pending")).toContainText("Tracking started 2 Dec 2026");
-  await ghost.locator(".viz-hbar-track").first().focus();
+  await ghost.locator(".viz-row").first().focus();
   await expect(page.locator(".viz-tip")).toContainText("60 confirmed + 3 likely of 100 songs");
   await ghost.locator(".viz-table summary").first().click();
   await expect(ghost.locator(".viz-table table").first()).toContainText("Deep Focus");

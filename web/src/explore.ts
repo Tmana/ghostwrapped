@@ -1,10 +1,30 @@
 /** The Explore section: weekly ghost/AI artist stats (public/explore.json, built by `ghostwrapped explore`). */
-import { columns, compact, hbars, line, type LinePoint } from "./charts";
+import { columns, compact, hbarChart, line, type LinePoint } from "./charts";
 
 // Mark colors validated with the dataviz palette validator against the dark surface (L 0.48–0.67,
 // >= 3:1); the lighter brand tints stay for text accents only.
 const GHOST = "#9a7ce6";
 const AI = "#27a87d";
+
+// Company colours: the dataviz reference categorical slots 1–3 (validated all-pairs on the dark
+// surface), assigned by company identity, never by rank. Everything else folds into neutral "Other".
+const FAMILY_COLORS: Record<string, string> = {
+  "Firefly Entertainment": "#3987e5",
+  "Overtone Studios": "#d95926",
+  "Epidemic Sound": "#199e70",
+  Other: "#6f6a86",
+};
+function family(company: string | null | undefined): string {
+  if (!company) return "Other";
+  if (/firefly/i.test(company)) return "Firefly Entertainment";
+  if (/overtone|a-p records|r\u00f6hr/i.test(company)) return "Overtone Studios";
+  if (/epidemic/i.test(company)) return "Epidemic Sound";
+  return "Other";
+}
+const familyLegend = (present: string[]) =>
+  Object.keys(FAMILY_COLORS).filter((f) => present.includes(f)).map((f) => ({
+    name: f === "Overtone Studios" ? "Overtone Studios (incl. Johan Röhr)" : f, color: FAMILY_COLORS[f],
+  }));
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthFmt = (t: number) => { const d = new Date(t); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
@@ -67,31 +87,39 @@ function renderGhost(panel: HTMLElement, d: any) {
     [compact(g.monthly_listeners_total), "combined monthly listeners on Spotify"],
   ]);
 
-  hbars(chart(panel, "How much of each mood playlist is ghost music",
+  hbarChart(chart(panel, "How much of each mood playlist is ghost music",
     "Share of each playlist's songs flagged Confirmed or Likely, using the same checks as the rest of this site (first 100 songs of each). These are minimums: only ghost artists we can tie to a known supplier are counted. Brain Food, a hip-hop playlist, is included for comparison."),
   pls.map((p: any) => ({
     label: p.name, value: p.ghost_pct, display: `${p.ghost_pct}%+`,
     href: `https://open.spotify.com/playlist/${p.id}`,
     tip: { value: `${p.ghost_pct}%`, label: p.name,
       lines: [`${p.ghost_confirmed} confirmed + ${p.ghost_likely} likely of ${p.tracks} songs`, `${p.matched} songs identified`] },
-  })), { color: GHOST, headers: ["Playlist", "Ghost share"], max: 100 });
+  })), { color: GHOST, headers: ["Playlist", "Ghost share"], label: "Ghost share by playlist", xMax: 100, xFmt: (v) => `${v}%` });
 
-  hbars(chart(panel, "The most-listened ghost artists",
-    "Monthly listeners on each artist's public Spotify page, for ghost artists found on the mood playlists. Every artist links to its evidence."),
-  g.top.map((a: any) => ({
-    label: a.name, sub: a.company ?? undefined, value: a.monthly_listeners, display: compact(a.monthly_listeners),
+  const top = g.top.map((a: any) => ({ ...a, fam: family(a.company) }));
+  hbarChart(chart(panel, "The most-listened ghost artists",
+    "Monthly listeners on each artist's public Spotify page, coloured by the company the evidence points to. Hover or focus a bar for the evidence."),
+  top.map((a: any) => ({
+    label: a.name, value: a.monthly_listeners, display: compact(a.monthly_listeners), series: a.fam,
     href: `https://open.spotify.com/artist/${a.spotify_id}`,
     tip: { value: `${num(a.monthly_listeners)} monthly listeners`, label: a.name,
-      lines: [a.evidence, a.deezer_fans != null ? `${num(a.deezer_fans)} fans on Deezer` : "", a.playlists?.length ? `On: ${a.playlists.join(", ")}` : ""].filter(Boolean) },
-  })), { color: GHOST, headers: ["Artist", "Monthly listeners"] });
+      lines: [a.evidence,
+        a.followers != null ? `${num(a.followers)} followers on Spotify` : "",
+        a.deezer_fans != null ? `${num(a.deezer_fans)} fans on Deezer` : "",
+        a.playlists?.length ? `On: ${a.playlists.join(", ")}` : ""].filter(Boolean) },
+  })), { colors: FAMILY_COLORS, legend: familyLegend(top.map((a: any) => a.fam)), headers: ["Artist", "Monthly listeners"],
+    label: "Most-listened ghost artists" });
 
   if (g.by_label?.length) {
-    hbars(chart(panel, "Who releases them",
-      "The ghost artists found on the playlists, grouped by the company or person the evidence points to."),
-    g.by_label.map((l: any) => ({
-      label: l.label, value: l.artists, display: num(l.artists),
-      tip: { value: `${l.artists} artists`, label: l.label },
-    })), { color: GHOST, headers: ["Label", "Artists"] });
+    const fams = new Map<string, number>();
+    for (const l of g.by_label) fams.set(family(l.label), (fams.get(family(l.label)) ?? 0) + l.artists);
+    const rows = [...fams].sort((a, b) => b[1] - a[1]);
+    hbarChart(chart(panel, "Who releases them",
+      "The ghost artists we found, grouped by the company the evidence points to."),
+    rows.map(([f, n]) => ({
+      label: f, value: n, display: num(n), series: f,
+      tip: { value: `${n} artists`, label: f },
+    })), { colors: FAMILY_COLORS, headers: ["Company", "Artists"], label: "Ghost artists by company" });
   }
 
   columns(chart(panel, "Releases by these ghost artists, per year",
@@ -144,14 +172,14 @@ function renderAi(panel: HTMLElement, d: any) {
     })), { color: AI, headers: ["First release", "Artists"], label: "AI artists by debut month" });
   }
 
-  hbars(chart(panel, "The most-listened listed AI artists",
+  hbarChart(chart(panel, "The most-listened listed AI artists",
     "Monthly listeners on each artist's public Spotify page. \"Listed\" means a community list flags the artist as AI. Lists can be wrong; each artist links to its page."),
   a.top.map((x: any) => ({
     label: x.name, value: x.monthly_listeners, display: compact(x.monthly_listeners),
     href: `https://open.spotify.com/artist/${x.spotify_id}`,
     tip: { value: `${num(x.monthly_listeners)} monthly listeners`, label: x.name,
-      lines: [x.evidence, x.deezer_fans != null ? `${num(x.deezer_fans)} fans on Deezer` : ""].filter(Boolean) },
-  })), { color: AI, headers: ["Artist", "Monthly listeners"] });
+      lines: [x.evidence, x.followers != null ? `${num(x.followers)} followers on Spotify` : ""].filter(Boolean) },
+  })), { color: AI, headers: ["Artist", "Monthly listeners"], label: "Most-listened AI-listed artists" });
 
   columns(chart(panel, "Most AI artists have almost no listeners",
     `Listed AI artists we measured this week, by monthly listeners on Spotify (${num(a.measured)} artists).`),

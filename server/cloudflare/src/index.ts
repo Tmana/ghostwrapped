@@ -4,8 +4,8 @@
  *   POST /enrich  {items}  -> {tracks, deferred, spotify_unavailable_until?}
  *       Same contract as `ghostwrapped serve` (py/ghostwrapped/server.py), plus `deferred`:
  *       keys this request ran out of outbound-call budget for; the client sends them again.
- *   POST /expand  {links: [{kind: "playlist"|"album", id}]}  -> {lists: [{kind, id, name, tracks, truncated}]}
- *       Public playlist/album track lists via Spotify's embed pages (first 100 tracks).
+ *   POST /expand  {links: [{kind: "playlist"|"album"|"artist", id}]}  -> {lists: [{kind, id, name, tracks, truncated}]}
+ *       Public playlist/album track lists (first 100 tracks) or an artist's top tracks, via Spotify's embed pages.
  *
  * Caching (D1 table `track_cache`, one key space):
  *   - finished per-track results, read in one query and written in one batch per request;
@@ -178,13 +178,13 @@ async function handleEnrich(req: Request, env: Env, ctx: ExecutionContext, h: Re
 const ID_RE = /^[A-Za-z0-9]{22}$/;
 
 async function handleExpand(req: Request, env: Env, h: Record<string, string>) {
-  let links: { kind: "playlist" | "album"; id: string }[];
+  let links: { kind: "playlist" | "album" | "artist"; id: string }[];
   try {
     const body = await readJson(req);
     links = body?.links;
     if (!Array.isArray(links) || !links.length || links.length > 2) throw new Error("links must be a list of 1..2"); // free-plan CPU limit
     for (const l of links) {
-      if (!l || !["playlist", "album"].includes(l.kind) || !ID_RE.test(l.id)) throw new Error("bad link");
+      if (!l || !["playlist", "album", "artist"].includes(l.kind) || !ID_RE.test(l.id)) throw new Error("bad link");
     }
   } catch (e) {
     return json({ error: (e as Error).message }, 400, h);

@@ -133,6 +133,12 @@ def cmd_explore(a) -> int:
             print("Set --url or ENRICH_URL", file=sys.stderr)
             return 2
         print(explore.collect(url, ai_sample=a.ai_sample))
+    elif a.action == "crawl":
+        url = a.url or os.environ.get("ENRICH_URL")
+        if not url:
+            print("Set --url or ENRICH_URL", file=sys.stderr)
+            return 2
+        print(explore.crawl(url, max_candidates=a.max_candidates))
     else:
         out = Path(a.out) if a.out else Path(__file__).resolve().parents[2] / "web/public/explore.json"
         print(explore.build(out))
@@ -179,7 +185,8 @@ def main(argv=None) -> int:
     wm.set_defaults(fn=cmd_warm)
 
     ex = sub.add_parser("explore", help="weekly ghost/AI artist stats for the site's Explore section")
-    ex.add_argument("action", choices=["collect", "build"])
+    ex.add_argument("action", choices=["collect", "build", "crawl"])
+    ex.add_argument("--max-candidates", type=int, default=1500)
     ex.add_argument("--url", help="enrichment endpoint for collect (default: $ENRICH_URL)")
     ex.add_argument("--ai-sample", type=int, default=250)
     ex.add_argument("--out", help="build output (default: web/public/explore.json)")

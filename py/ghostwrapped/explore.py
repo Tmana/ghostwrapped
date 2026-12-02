@@ -16,6 +16,7 @@ Sources:
 
 from __future__ import annotations
 
+import base64
 import csv
 import json
 import random
@@ -50,13 +51,17 @@ def parse_count(num: str, suffix: str) -> int:
     return int(round(v * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[suffix]))
 
 
+INITIAL_STATE_RE = re.compile(r'id="initialState"[^>]*>([^<]+)<')
+
+
 class SpotifyPages:
-    """Monthly listeners from the public artist page (og:description). Polite: one request a second."""
+    """Public artist pages: exact monthly listeners and followers, plus "fans also like" artists.
+    Polite: one request a second."""
 
     def __init__(self, session: requests.Session, per_s: float = 1.0):
         self.s, self.gap, self.last = session, 1.0 / per_s, 0.0
 
-    def monthly_listeners(self, artist_id: str) -> int | None:
+    def _get(self, artist_id: str) -> str | None:
         wait = self.last + self.gap - time.monotonic()
         if wait > 0:
             time.sleep(wait)
@@ -68,8 +73,36 @@ class SpotifyPages:
         if r.status_code == 429:
             time.sleep(30)
             return None
-        m = LISTENERS_RE.search(r.text) if r.ok else None
-        return parse_count(*m.groups()) if m else None
+        return r.text if r.ok else None
+
+    def profile(self, artist_id: str) -> dict | None:
+        """{name, monthly_listeners, followers, related: [(id, name)]}; None if the page is unavailable."""
+        html = self._get(artist_id)
+        if html is None:
+            return None
+        out: dict = {"monthly_listeners": None, "followers": None, "related": [], "name": None}
+        m = INITIAL_STATE_RE.search(html)
+        if m:
+            try:
+                state = json.loads(base64.b64decode(m.group(1)).decode())
+                a = state["entities"]["items"][f"spotify:artist:{artist_id}"]
+                stats = a.get("stats") or {}
+                out["monthly_listeners"] = stats.get("monthlyListeners")
+                out["followers"] = stats.get("followers")
+                out["name"] = (a.get("profile") or {}).get("name")
+                out["related"] = [(i["uri"].rsplit(":", 1)[-1], i["profile"]["name"])
+                                  for i in ((a.get("relatedContent") or {}).get("relatedArtists") or {}).get("items", [])
+                                  if i.get("uri", "").startswith("spotify:artist:")]
+            except (ValueError, KeyError, TypeError):
+                pass
+        if out["monthly_listeners"] is None:  # fall back to the rounded figure in the page description
+            m = LISTENERS_RE.search(html)
+            out["monthly_listeners"] = parse_count(*m.groups()) if m else None
+        return out
+
+    def monthly_listeners(self, artist_id: str) -> int | None:
+        p = self.profile(artist_id)
+        return p["monthly_listeners"] if p else None
 
 
 COMPANY_RE = re.compile(r"^(?:Released via|Artist also releases via) (.+?) \(")
@@ -198,12 +231,18 @@ def collect(enrich_url: str, today: date | None = None, ai_sample: int = AI_SAMP
                                   "evidence": f"{e.name} is on a community AI-artist list",
                                   "source": e.sources[0] if e.sources else None, "playlists": [], "tracks": 0, "label": None}
 
-    log(f"measuring {len(artists['ghost'])} ghost and {len(artists['ai'])} AI artists")
     pages = SpotifyPages(session)
     dz = Deezer(Cache(default_cache_path()))
+    for sid, a in _load_discovered().get("artists", {}).items():  # ghost artists found by `explore crawl`
+        if sid not in artists["ghost"]:
+            artists["ghost"][sid] = {k: a.get(k) for k in ("spotify_id", "name", "tier", "evidence", "source", "label")} | {
+                "playlists": [], "tracks": 0, "found_via": "related artists"}
+    log(f"measuring {len(artists['ghost'])} ghost and {len(artists['ai'])} AI artists")
     for cat in ("ghost", "ai"):
         for i, a in enumerate(artists[cat].values(), 1):
-            a["monthly_listeners"] = pages.monthly_listeners(a["spotify_id"])
+            prof = pages.profile(a["spotify_id"]) or {}
+            a["monthly_listeners"] = prof.get("monthly_listeners")
+            a["followers"] = prof.get("followers")
             a.update(_deezer_profile(dz, a["name"], albums=True))
             if i % 50 == 0:
                 log(f"  {cat}: {i}/{len(artists[cat])}")
@@ -231,7 +270,7 @@ def _append_history(out_dir: Path, snap: dict) -> None:
         ("history_playlists.csv", snap["playlists"], ["date", "id", "name", "tracks", "ghost_pct", "ai_pct"]),
         ("history_artists.csv",
          [{**a, "category": c} for c, key in (("ghost", "ghost_artists"), ("ai", "ai_artists")) for a in snap[key]],
-         ["date", "category", "spotify_id", "name", "monthly_listeners", "deezer_fans"]),
+         ["date", "category", "spotify_id", "name", "monthly_listeners", "followers", "deezer_fans"]),
     ):
         path = out_dir / name
         old = []
@@ -243,6 +282,84 @@ def _append_history(out_dir: Path, snap: dict) -> None:
             w.writeheader()
             w.writerows(old)
             w.writerows({**r, "date": snap["date"]} for r in rows)
+
+
+# ---- crawl: find more ghost artists through Spotify's "fans also like" graph --------------------
+
+def _load_discovered() -> dict:
+    p = explore_dir() / "discovered.json"
+    return json.loads(p.read_text()) if p.exists() else {"artists": {}, "checked": {}}
+
+
+def crawl(enrich_url: str, max_candidates: int = 1500, rounds: int = 2, log=print) -> dict:
+    """Snowball from known ghost artists to the artists Spotify shows as related, and check each
+    candidate's top tracks with the site's own evidence rules. Only candidates with real evidence
+    (a supplier label or a sourced alias) are kept; everything checked is remembered, so re-runs
+    only look at new candidates."""
+    dd = detect_data.load()
+    session = session_for()
+    pages = SpotifyPages(session)
+    disc = _load_discovered()
+    known: dict[str, str] = {a["spotify_id"]: a["name"] for a in json.loads((explore_dir() / "latest.json").read_text())["ghost_artists"]}
+    known |= {k: v["name"] for k, v in disc["artists"].items()}
+    seeds = list(known)
+    expand_url = enrich_url.rsplit("/enrich", 1)[0] + "/expand"
+    budget = max_candidates
+    for rnd in range(1, rounds + 1):
+        # 1) who does Spotify show next to the seeds?
+        votes: Counter = Counter()
+        names: dict[str, str] = {}
+        for i, sid in enumerate(seeds, 1):
+            prof = pages.profile(sid)
+            for rid, rname in (prof or {}).get("related", []):
+                if rid not in known and rid not in disc["checked"]:
+                    votes[rid] += 1
+                    names[rid] = rname
+            if i % 50 == 0:
+                log(f"  round {rnd}: read {i}/{len(seeds)} seed pages, {len(votes)} candidates")
+        cands = [rid for rid, _ in votes.most_common(budget)]
+        budget -= len(cands)
+        log(f"round {rnd}: checking {len(cands)} candidates")
+        # 2) their top tracks, checked like any pasted song
+        tracks: dict[str, list[str]] = {}
+        for rid in cands:
+            res = _post_quiet(session, expand_url, {"links": [{"kind": "artist", "id": rid}]})
+            lst = (res or {}).get("lists") or []
+            tracks[rid] = [t["id"] for t in (lst[0]["tracks"] if lst else [])[:2]]
+        items = [{"key": f"spotify:{t}", "track_id": t} for ts in tracks.values() for t in ts]
+        infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, log=lambda *_: None).items()}
+        found = []
+        for rid in cands:
+            best = None
+            for t in tracks[rid]:
+                info = infos.get(f"spotify:{t}")
+                if not info or rid not in info.spotify_artist_ids:
+                    continue
+                v = score_track(info, dd).pfc
+                if v.tier in HIT and (best is None or v.tier == "confirmed"):
+                    best = (v, info)
+            disc["checked"][rid] = bool(best)
+            if best:
+                v, info = best
+                detail, source = _first_reason(v)
+                disc["artists"][rid] = {"spotify_id": rid, "name": names[rid], "tier": v.tier, "evidence": detail,
+                                        "source": source, "label": info.label, "related_votes": votes[rid], "round": rnd}
+                known[rid] = names[rid]
+                found.append(rid)
+        log(f"round {rnd}: {len(found)} new ghost artists out of {len(cands)} checked")
+        (explore_dir() / "discovered.json").write_text(json.dumps(disc, ensure_ascii=False, indent=1))
+        seeds = found
+        if not seeds or budget <= 0:
+            break
+    return {"discovered": len(disc["artists"]), "checked": len(disc["checked"])}
+
+
+def _post_quiet(session, url, body):
+    try:
+        r = session.post(url, json=body, timeout=60)
+        return r.json() if r.ok else None
+    except (requests.RequestException, ValueError):
+        return None
 
 
 # ---- build: data/explore/* -> web/public/explore.json -------------------------------------------
@@ -260,7 +377,7 @@ def _bucket(n: int) -> str:
 
 
 def _public_artist(a: dict, deezer: bool = True) -> dict:
-    out = {k: a.get(k) for k in ("spotify_id", "name", "monthly_listeners", "evidence", "source", "playlists", "tier")}
+    out = {k: a.get(k) for k in ("spotify_id", "name", "monthly_listeners", "followers", "evidence", "source", "playlists", "tier")}
     out["company"] = company_of(a.get("evidence"))
     if deezer:  # ghost artists only: AI artists are matched to Deezer by name, which may be a namesake
         out["deezer_fans"] = a.get("deezer_fans")
@@ -296,7 +413,7 @@ def build(out: Path) -> dict:
             "ghost": {
                 "artists_found": len(latest["ghost_artists"]),
                 "monthly_listeners_total": sum(a["monthly_listeners"] for a in ghosts),
-                "top": [_public_artist(a) for a in sorted(ghosts, key=lambda a: -a["monthly_listeners"])[:15]],
+                "top": [_public_artist(a) for a in sorted(ghosts, key=lambda a: -a["monthly_listeners"])[:20]],
                 "by_label": [{"label": k, "artists": v} for k, v in Counter(
                     company_of(a.get("evidence")) for a in latest["ghost_artists"]).most_common(8)],
                 "releases_by_year": [{"year": y, "releases": years[y], "partial": y == latest["date"][:4]}

@@ -78,40 +78,106 @@ function table(headers: string[], rows: (string | number)[][]): HTMLDetailsEleme
   return d;
 }
 
-// ---- horizontal bars (rankings): HTML, label above the bar so it works at phone width ----
+// ---- compact horizontal bar chart (rankings): SVG with a label axis, colour by series ----
 
-export interface BarRow { label: string; sub?: string; value: number; display: string; tip: Tip; href?: string }
+export interface HRow { label: string; value: number; display: string; series?: string; href?: string; tip: Tip }
 
-export function hbars(root: HTMLElement, rows: BarRow[], opts: { color: string; headers: [string, string]; max?: number }) {
-  root.replaceChildren();
-  const max = opts.max ?? (Math.max(...rows.map((r) => r.value), 0) || 1); // shares of a whole pass max: 100
-  const list = document.createElement("ol");
-  list.className = "viz-hbars";
-  for (const r of rows) {
-    const li = document.createElement("li");
-    const head = document.createElement("div");
-    head.className = "viz-hbar-head";
-    const name = document.createElement(r.href ? "a" : "span");
-    name.className = "viz-hbar-label";
-    name.textContent = r.label;
-    if (r.href) Object.assign(name, { href: r.href, target: "_blank", rel: "noopener" });
-    head.append(name);
-    if (r.sub) { const sub = document.createElement("span"); sub.className = "viz-hbar-sub"; sub.textContent = r.sub; head.append(sub); }
-    const track = document.createElement("div");
-    track.className = "viz-hbar-track";
-    const bar = document.createElement("div");
-    bar.className = "viz-hbar";
-    bar.style.width = `${Math.max(0.6, (100 * r.value) / max)}%`;
-    bar.style.background = opts.color;
-    const val = document.createElement("span");
-    val.className = "viz-hbar-value";
-    val.textContent = r.display;
-    track.append(bar, val);
-    li.append(head, track);
-    interactive(track, r.tip);
-    list.append(li);
-  }
-  root.append(list, table(opts.headers, rows.map((r) => [r.label + (r.sub ? ` (${r.sub})` : ""), r.display])));
+let measureCtx: CanvasRenderingContext2D | null = null;
+/** Truncate to fit `max` px at the chart's 12px label font (labels are never clipped by their mark). */
+function fit(text: string, max: number): string {
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  if (!measureCtx) return text;
+  measureCtx.font = "600 12px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+  if (measureCtx.measureText(text).width <= max) return text;
+  let t = text;
+  while (t.length > 2 && measureCtx.measureText(`${t}\u2026`).width > max) t = t.slice(0, -1);
+  return `${t.trimEnd()}\u2026`;
+}
+
+export function hbarChart(root: HTMLElement, rows: HRow[], opts: {
+  label: string; headers: [string, string]; color?: string; colors?: Record<string, string>;
+  legend?: { name: string; color: string }[]; xMax?: number; xFmt?: (v: number) => string;
+}) {
+  const xFmt = opts.xFmt ?? compact;
+  const colorOf = (r: HRow) => (r.series && opts.colors?.[r.series]) || opts.color || "#888";
+  const draw = () => {
+    root.replaceChildren();
+    if (opts.legend && opts.legend.length > 1) { // a legend whenever colour carries identity
+      const lg = document.createElement("ul");
+      lg.className = "viz-legend";
+      for (const l of opts.legend) {
+        const li = document.createElement("li");
+        const sw = document.createElement("span");
+        sw.className = "viz-swatch";
+        sw.style.background = l.color;
+        li.append(sw, document.createTextNode(l.name));
+        lg.append(li);
+      }
+      root.append(lg);
+    }
+    const w = Math.max(280, root.clientWidth || 320);
+    const rowH = 22, bar = 12;
+    const labelW = Math.min(190, Math.round(w * 0.42));
+    const pad = { l: labelW + 8, r: 52, t: 4, b: 22 };
+    const iw = w - pad.l - pad.r;
+    const h = pad.t + rows.length * rowH + pad.b;
+    const xMax = opts.xMax ?? niceMax(Math.max(...rows.map((r) => r.value), 0));
+    const X = (v: number) => pad.l + (iw * v) / xMax;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", opts.label);
+    svg.classList.add("viz-svg");
+    const steps = iw >= 300 ? 4 : 2; // fewer ticks when narrow, so tick labels never collide
+    for (let i = 0; i <= steps; i++) { // vertical hairline grid + value ticks along the bottom
+      const v = (xMax * i) / steps;
+      const gl = document.createElementNS(NS, "line");
+      Object.entries({ x1: X(v), x2: X(v), y1: pad.t, y2: h - pad.b }).forEach(([k, val]) => gl.setAttribute(k, String(val)));
+      gl.setAttribute("class", i === 0 ? "viz-axis" : "viz-grid");
+      const t = document.createElementNS(NS, "text");
+      Object.entries({ x: X(v), y: h - 6, "text-anchor": i === 0 ? "start" : i === steps ? "end" : "middle" })
+        .forEach(([k, val]) => t.setAttribute(k, String(val)));
+      t.setAttribute("class", "viz-tick");
+      t.textContent = xFmt(v);
+      svg.append(gl, t);
+    }
+    rows.forEach((r, i) => {
+      const y = pad.t + i * rowH;
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "viz-row");
+      const hit = document.createElementNS(NS, "rect");
+      Object.entries({ x: 0, y, width: w, height: rowH, fill: "transparent" }).forEach(([k, v]) => hit.setAttribute(k, String(v)));
+      const label = document.createElementNS(NS, "text");
+      Object.entries({ x: labelW, y: y + rowH / 2 + 4, "text-anchor": "end" }).forEach(([k, v]) => label.setAttribute(k, String(v)));
+      label.setAttribute("class", "viz-label");
+      label.textContent = fit(r.label, labelW - 4);
+      let labelNode: Element = label;
+      if (r.href) {
+        const a = document.createElementNS(NS, "a");
+        a.setAttribute("href", r.href);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener");
+        a.append(label);
+        labelNode = a;
+      }
+      const bw = Math.max(1, X(Math.min(r.value, xMax)) - pad.l);
+      const by = y + (rowH - bar) / 2, bx = pad.l, rad = Math.min(4, bw / 2);
+      const p = document.createElementNS(NS, "path"); // 4px rounded data-end, square at the baseline
+      p.setAttribute("d", `M${bx},${by}H${bx + bw - rad}Q${bx + bw},${by} ${bx + bw},${by + rad}V${by + bar - rad}Q${bx + bw},${by + bar} ${bx + bw - rad},${by + bar}H${bx}Z`);
+      p.setAttribute("fill", colorOf(r));
+      const val = document.createElementNS(NS, "text");
+      Object.entries({ x: bx + bw + 6, y: y + rowH / 2 + 4 }).forEach(([k, v]) => val.setAttribute(k, String(v)));
+      val.setAttribute("class", "viz-tick");
+      val.textContent = r.display;
+      g.append(hit, labelNode, p, val);
+      interactive(g, r.tip);
+      svg.append(g);
+    });
+    root.append(svg, table(opts.headers, rows.map((r) => [r.label + (r.series ? ` (${r.series})` : ""), r.display])));
+  };
+  draw();
+  watchWidth(root, draw);
 }
 
 // ---- SVG frame shared by columns and lines ----
