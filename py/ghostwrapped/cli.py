@@ -124,6 +124,21 @@ def cmd_warm(a) -> int:
     return 0
 
 
+def cmd_explore(a) -> int:
+    from . import explore
+
+    if a.action == "collect":
+        url = a.url or os.environ.get("ENRICH_URL")
+        if not url:
+            print("Set --url or ENRICH_URL", file=sys.stderr)
+            return 2
+        print(explore.collect(url, ai_sample=a.ai_sample))
+    else:
+        out = Path(a.out) if a.out else Path(__file__).resolve().parents[2] / "web/public/explore.json"
+        print(explore.build(out))
+    return 0
+
+
 def cmd_serve(a) -> int:
     from .server import serve
 
@@ -162,6 +177,13 @@ def main(argv=None) -> int:
     wm.add_argument("--url", help="enrichment endpoint (default: $ENRICH_URL)")
     wm.add_argument("--parallel", type=int, default=2)
     wm.set_defaults(fn=cmd_warm)
+
+    ex = sub.add_parser("explore", help="weekly ghost/AI artist stats for the site's Explore section")
+    ex.add_argument("action", choices=["collect", "build"])
+    ex.add_argument("--url", help="enrichment endpoint for collect (default: $ENRICH_URL)")
+    ex.add_argument("--ai-sample", type=int, default=250)
+    ex.add_argument("--out", help="build output (default: web/public/explore.json)")
+    ex.set_defaults(fn=cmd_explore)
 
     sv = sub.add_parser("serve", help="run the enrichment API used by the web app")
     sv.add_argument("--host", default="127.0.0.1")

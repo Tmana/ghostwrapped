@@ -1,4 +1,5 @@
 import { renderPlaylist, renderStory } from "./cards";
+import { mountExplore } from "./explore";
 import { mountTimeline } from "./story";
 import { INTRO } from "./timeline";
 import { parsePaste, type ParsedPaste } from "./paste";
@@ -150,3 +151,4 @@ $("restart").addEventListener("click", () => { worker?.terminate(); worker = nul
 
 $("story-intro").innerHTML = INTRO;
 mountTimeline($("story-section"));
+mountExplore($("explore-section"), `${import.meta.env.BASE_URL}explore.json`);

@@ -37,12 +37,16 @@ def _post(session: requests.Session, url: str, body: dict, log=print) -> dict | 
     return None
 
 
-def collect(enrich_url: str, data_dir: Path, session: requests.Session, log=print) -> list[dict]:
+def expand_playlist(session: requests.Session, enrich_url: str, playlist_id: str, log=print) -> list[dict]:
     expand_url = enrich_url.rsplit("/enrich", 1)[0] + "/expand"
+    lists = (_post(session, expand_url, {"links": [{"kind": "playlist", "id": playlist_id}]}, log) or {}).get("lists") or []
+    return lists[0]["tracks"] if lists else []
+
+
+def collect(enrich_url: str, data_dir: Path, session: requests.Session, log=print) -> list[dict]:
     items: dict[str, dict] = {}
     for pl in yaml.safe_load((data_dir / "warm.yaml").read_text())["playlists"]:
-        lists = (_post(session, expand_url, {"links": [{"kind": "playlist", "id": pl["id"]}]}, log) or {}).get("lists") or []
-        tracks = lists[0]["tracks"] if lists else []
+        tracks = expand_playlist(session, enrich_url, pl["id"], log)
         log(f"  {pl['name']}: {len(tracks)} tracks")
         for t in tracks:
             items.setdefault(f"spotify:{t['id']}", {"key": f"spotify:{t['id']}", "track_id": t["id"]})
@@ -52,14 +56,13 @@ def collect(enrich_url: str, data_dir: Path, session: requests.Session, log=prin
     return list(items.values())
 
 
-def warm(enrich_url: str, data_dir: Path, parallel: int = 2, log=print) -> dict:
-    session = requests.Session()
-    session.headers["User-Agent"] = "ghostwrapped-warm/0.1 (+https://github.com/Tmana/ghostwrapped)"
-    items = collect(enrich_url, data_dir, session, log)
-    log(f"warming {len(items)} items")
+def enrich_remote(session: requests.Session, enrich_url: str, items: list[dict], parallel: int = 2,
+                  log=print) -> dict[str, dict]:
+    """Look items up through the public API (batches, deferred re-sends, split-and-skip on failure)."""
     tries: dict[str, int] = {}
     queue = [items[i:i + BATCH] for i in range(0, len(items), BATCH)]
-    found = done = skipped = 0
+    out: dict[str, dict] = {}
+    skipped = 0
     t0 = time.time()
     while queue:
         rounds, queue = queue[:parallel], queue[parallel:]
@@ -75,14 +78,28 @@ def warm(enrich_url: str, data_dir: Path, parallel: int = 2, log=print) -> dict:
                     skipped += 1
                 continue
             by_key = {it["key"]: it for it in batch}
-            for v in (res.get("tracks") or {}).values():
-                done += 1
-                found += bool(v.get("sources"))
+            out.update(res.get("tracks") or {})
             for k in res.get("deferred") or []:
                 tries[k] = tries.get(k, 0) + 1
                 if tries[k] < MAX_TRIES:
                     retry.append(by_key[k])
         if retry:
             queue.extend(retry[i:i + BATCH] for i in range(0, len(retry), BATCH))
-        log(f"  {done}/{len(items)} done, {len(retry)} deferred, {skipped} skipped, {time.time() - t0:.0f}s")
-    return {"items": len(items), "done": done, "found": found, "skipped": skipped, "seconds": round(time.time() - t0)}
+        log(f"  {len(out)}/{len(items)} done, {len(retry)} deferred, {skipped} skipped, {time.time() - t0:.0f}s")
+    return out
+
+
+def session_for() -> requests.Session:
+    session = requests.Session()
+    session.headers["User-Agent"] = "ghostwrapped/0.1 (+https://github.com/Tmana/ghostwrapped)"
+    return session
+
+
+def warm(enrich_url: str, data_dir: Path, parallel: int = 2, log=print) -> dict:
+    session = session_for()
+    items = collect(enrich_url, data_dir, session, log)
+    log(f"warming {len(items)} items")
+    t0 = time.time()
+    out = enrich_remote(session, enrich_url, items, parallel, log)
+    found = sum(bool(v.get("sources")) for v in out.values())
+    return {"items": len(items), "done": len(out), "found": found, "seconds": round(time.time() - t0)}

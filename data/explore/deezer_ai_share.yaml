@@ -1,0 +1,7 @@
+# Deezer's published share of daily uploads that are fully AI-generated. Every point is sourced.
+# Plotted as-is; "over 50%" is plotted at 50.
+- { date: 2025-01-24, pct: 10, per_day: 10000, source: "https://www.musicbusinessworldwide.com/10000-ai-tracks-are-uploaded-daily-to-deezer-platform-reveals-as-it-files-two-patents-for-new-ai-detection-tool" }
+- { date: 2025-04-16, pct: 18, per_day: 20000, source: "https://www.digitalmusicnews.com/2025/04/16/deezer-ai-generated-songs-stats/" }
+- { date: 2025-09-11, pct: 28, per_day: 30000, source: "https://www.musicbusinessworldwide.com/nearly-a-third-of-all-tracks-uploaded-to-deezer-are-now-fully-ai-generated-says-platform" }
+- { date: 2026-04-20, pct: 44, per_day: 75000, source: "https://techcrunch.com/2026/04/20/deezer-says-44-of-songs-uploaded-to-its-platform-daily-are-ai-generated/" }
+- { date: 2026-07-21, pct: 50, per_day: 90000, note: "over 50%", source: "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/" }

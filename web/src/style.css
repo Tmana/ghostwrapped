@@ -141,3 +141,51 @@ a.button { display: inline-block; text-decoration: none; color: var(--fg); backg
              background: rgba(12, 10, 20, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .refining .meter { margin-top: 6px; height: 3px; }
 @media (min-width: 601px) { .refining { padding-right: 330px; } }
+
+/* explore */
+.card.wide { max-width: 760px; }
+.explore { align-items: flex-start; }
+.tabs { display: flex; gap: 8px; margin: 18px 0 8px; }
+.tabs [role=tab] { background: transparent; font-weight: 600; }
+.tabs [role=tab][aria-selected="true"] { background: #2d2650; border-color: var(--fg); }
+.viz-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+.viz-tiles > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.viz-tiles b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 4px; }
+.viz-tiles span { font-size: 13px; color: var(--muted); }
+.viz { margin: 28px 0 0; padding: 0; }
+.viz h3 { font-size: 18px; margin: 0 0 4px; }
+.viz-note { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.viz-note a { color: inherit; }
+.viz-body { position: relative; }
+.viz-pending { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; }
+.viz-hbars { list-style: none; margin: 0; padding: 0; }
+.viz-hbars li { margin: 0 0 10px; }
+.viz-hbar-head { display: flex; gap: 8px; align-items: baseline; font-size: 14px; margin-bottom: 4px; min-width: 0; }
+.viz-hbar-label { color: var(--fg); text-decoration: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.viz-hbar-label:hover { text-decoration: underline; }
+.viz-hbar-sub { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz-hbar-track { display: flex; align-items: center; gap: 8px; cursor: default; border-radius: 4px; outline-offset: 3px; }
+.viz-hbar { height: 14px; border-radius: 0 4px 4px 0; transition: filter .15s; }
+.viz-hbar-track:hover .viz-hbar, .viz-hbar-track:focus-visible .viz-hbar { filter: brightness(1.25); }
+.viz-hbar-value { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viz-svg { display: block; overflow: visible; }
+.viz-svg:focus-visible { outline: 2px solid var(--pfc); outline-offset: 4px; border-radius: 4px; }
+.viz-grid { stroke: var(--line); stroke-width: 1; }
+.viz-axis { stroke: #4a4170; stroke-width: 1; }
+.viz-tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.viz-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz-dot { stroke: var(--bg); stroke-width: 2; }
+.viz-hair { stroke: var(--muted); stroke-width: 1; }
+.viz-col { outline: none; }
+.viz-col:hover path, .viz-col:focus path { filter: brightness(1.25); }
+.viz-tip { position: fixed; z-index: 20; pointer-events: none; max-width: 280px; background: #1d1830; border: 1px solid #4a4170;
+           border-radius: 10px; padding: 8px 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); font-size: 13px; }
+.viz-tip strong { display: block; font-size: 15px; color: var(--fg); }
+.viz-tip span { display: block; color: var(--muted); }
+.viz-tip small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+.viz-table { margin-top: 8px; font-size: 13px; }
+.viz-table summary { cursor: pointer; color: var(--muted); }
+.viz-table table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.viz-table th, .viz-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.viz-table td:last-child, .viz-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .viz-tiles { grid-template-columns: 1fr; } }

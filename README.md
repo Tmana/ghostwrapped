@@ -91,6 +91,15 @@ fetched when a heuristic needs it. `ghostwrapped warm` pre-loads the cache with 
 `data/warm.yaml` and every curated alias; CI runs it after each deploy.
 Optional secrets: `npx wrangler secret put SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`.
 
+## Explore (weekly numbers)
+
+`ghostwrapped explore collect` (weekly in CI, committed to `data/explore/`) scans the mood playlists in
+`data/warm.yaml` with the same checks as the site, measures monthly listeners for the flagged ghost
+artists plus last week's top 100 and a fresh random 250 of the community AI list (from each artist's
+public Spotify page, ~1 request/second), adds Deezer fans and release dates, and the AI list's growth
+from its git history. `ghostwrapped explore build` turns that into `web/public/explore.json` on every
+deploy. Ghost-share numbers are floors: only artists tied to a known supplier count.
+
 ## Curating detection data
 
 * `data/pfc_labels.yaml`: labels / P-line holders, with `confidence: high|medium` and sources.

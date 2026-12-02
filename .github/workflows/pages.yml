@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # the weekly run commits the Explore history (data/explore)
   pages: write
   id-token: write
 
@@ -32,6 +32,23 @@ jobs:
       - name: Build detection data (AI lists are fetched, not committed)
         working-directory: py
         run: uv run ghostwrapped refresh-ai-list && uv run ghostwrapped build-data
+
+      - name: Weekly Explore snapshot (scheduled/manual runs only)
+        if: ${{ github.event_name != 'push' && vars.ENRICH_URL != '' }}
+        working-directory: py
+        env:
+          ENRICH_URL: ${{ vars.ENRICH_URL }}
+        run: |
+          uv run ghostwrapped explore collect
+          cd ..
+          git config user.name "ghostwrapped-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/explore
+          git diff --cached --quiet || (git commit -m "Explore: weekly snapshot $(date -u +%F)" && git push)
+
+      - name: Build Explore data for the site
+        working-directory: py
+        run: uv run ghostwrapped explore build
 
       - uses: actions/setup-node@v4
         with:

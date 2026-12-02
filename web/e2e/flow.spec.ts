@@ -209,3 +209,62 @@ test("reduced motion: timeline is fully visible without animation", async ({ bro
   await expect(page.locator("#story-section .timeline li.event").last()).toHaveClass(/\bin\b/);
   await ctx.close();
 });
+
+const EXPLORE = {
+  updated: "2026-12-02",
+  deezer_ai_share: [
+    { date: "2025-01-24", pct: 10, per_day: 10000, source: "https://example.org/a" },
+    { date: "2026-07-21", pct: 50, per_day: 90000, note: "over 50%", source: "https://example.org/b" },
+  ],
+  playlists: [
+    { id: "37i9dQZF1DWZeKCadgRdKQ", name: "Deep Focus", tracks: 100, matched: 99, ghost_pct: 41, ai_pct: 2, ghost_confirmed: 30, ghost_likely: 11, ai_confirmed: 2, ai_likely: 0 },
+    { id: "37i9dQZF1DX4sWSpwq3LiO", name: "Peaceful Piano", tracks: 100, matched: 100, ghost_pct: 63, ai_pct: 0, ghost_confirmed: 60, ghost_likely: 3, ai_confirmed: 0, ai_likely: 0 },
+  ],
+  ghost: {
+    artists_found: 2, monthly_listeners_total: 1_300_000,
+    top: [{ spotify_id: "AAAAAAAAAAAAAAAAAAAAAA", name: "Ghost <b>A</b>", monthly_listeners: 1_200_000, deezer_fans: 21, evidence: "Released via Overtone Studios", label: "Overtone Studios", playlists: ["Deep Focus"] }],
+    by_label: [{ label: "Overtone Studios", artists: 2 }],
+    releases_by_year: [{ year: "2019", releases: 4 }, { year: "2020", releases: 9 }],
+  },
+  ai: {
+    list_size: 11217, list_source: "https://github.com/CennoxX/spotify-ai-blocker", measured: 3,
+    list_growth: [{ month: "2025-06", artists: 900 }, { month: "2026-11", artists: 11000 }],
+    top: [{ spotify_id: "BBBBBBBBBBBBBBBBBBBBBB", name: "Bot C", monthly_listeners: 2_000_000, evidence: "Bot C is on a community AI-artist list" }],
+    listener_buckets: [{ bucket: "Under 1K", artists: 2 }, { bucket: "1K–10K", artists: 0 }, { bucket: "10K–100K", artists: 0 }, { bucket: "100K–1M", artists: 0 }, { bucket: "1M+", artists: 1 }],
+    debuts: [{ month: "2025-03", new: 2, total: 2 }, { month: "2025-05", new: 1, total: 3 }],
+  },
+  history: { playlist_share: [{ date: "2026-12-02", ghost_pct: 52, ai_pct: 1 }], ghost_listeners: [] },
+};
+
+test("explore: tabs, charts, tooltips and table views", async ({ page }) => {
+  await page.route("**/explore.json", (route) => route.fulfill({ json: EXPLORE }));
+  await page.goto("/");
+  const ex = page.locator("#explore-section");
+  await expect(ex.locator(".explore-updated")).toContainText("last measured 2 Dec 2026");
+  const ghost = ex.locator("#explore-ghost");
+  await expect(ghost.locator(".viz-tiles b").first()).toHaveText("52%+"); // a floor: only identifiable ghosts count
+  await expect(ghost.locator(".viz-hbar-label").first()).toHaveText("Peaceful Piano"); // sorted by share
+  await expect(ghost).toContainText("Ghost <b>A</b>"); // names are text, never HTML
+  await expect(ghost.locator(".viz-pending")).toContainText("Tracking started 2 Dec 2026");
+  await ghost.locator(".viz-hbar-track").first().focus();
+  await expect(page.locator(".viz-tip")).toContainText("60 confirmed + 3 likely of 100 songs");
+  await ghost.locator(".viz-table summary").first().click();
+  await expect(ghost.locator(".viz-table table").first()).toContainText("Deep Focus");
+
+  await expect(ex.locator("#explore-ai")).toBeHidden();
+  await ex.locator('[role=tab][data-panel="ai"]').click();
+  const ai = ex.locator("#explore-ai");
+  await expect(ai).toBeVisible();
+  await expect(ghost).toBeHidden();
+  await expect(ai.locator(".viz-tiles b").first()).toHaveText("over 50%");
+  await expect(ai.locator("svg.viz-svg").first()).toBeVisible();
+  expect(await ai.locator("svg.viz-svg").first().evaluate((s) => s.getBoundingClientRect().width)).toBeGreaterThan(250);
+  await ai.locator("svg.viz-svg").first().focus();
+  await expect(page.locator(".viz-tip")).toContainText("over 50%");
+});
+
+test("explore: missing data degrades to a message", async ({ page }) => {
+  await page.route("**/explore.json", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.goto("/");
+  await expect(page.locator("#explore-section .explore-updated")).toContainText("couldn't be loaded");
+});

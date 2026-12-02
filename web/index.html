@@ -38,6 +38,7 @@
       </label>
       <button id="paste-go" class="primary" disabled>Check</button>
       <p class="next small">Want your whole year? <a href="#year-section">Request your Spotify data →</a>
+        <span class="muted">·</span> <a href="#explore-section">Explore the numbers</a>
         <span class="muted">·</span> <a href="#story-section">Why this exists</a></p>
     </div></section>
 
@@ -75,6 +76,21 @@
         <input id="file" type="file" accept=".zip,.json,application/zip,application/json" multiple hidden>
       </div>
       <p class="muted small">🔒 Your listening history stays in this browser. Only song identifiers are looked up.</p>
+    </div></section>
+
+    <section class="neutral explore" id="explore-section"><div class="card wide">
+      <p class="kicker">Explore</p>
+      <h2>Ghosts and machines, by the numbers</h2>
+      <p class="muted">Who's on Spotify's mood playlists, how many people listen to them, and how fast AI music is growing.
+        Ghost artists and AI music grow on very different scales, so each has its own charts.</p>
+      <p class="explore-updated muted small">Loading the weekly numbers…</p>
+      <div class="tabs" role="tablist" aria-label="Explore">
+        <button type="button" role="tab" data-panel="ghost" aria-selected="true" aria-controls="explore-ghost" class="c-ghosts">Ghost artists</button>
+        <button type="button" role="tab" data-panel="ai" aria-selected="false" aria-controls="explore-ai" class="c-ai">AI music</button>
+      </div>
+      <div id="explore-ghost" role="tabpanel"></div>
+      <div id="explore-ai" role="tabpanel" hidden></div>
+      <p class="muted small">Ghost artists are flagged by the same sourced evidence as the rest of the site (curated aliases and the labels on their releases); AI artists by community-maintained lists. Being flagged is not proof, and lists can be wrong. Monthly listeners come from Spotify's public artist pages; fans and release dates from Deezer.</p>
     </div></section>
 
     <section class="neutral story" id="story-section"><div class="card">
