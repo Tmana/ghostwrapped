@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { type Cache, Enricher, Upstream, validate } from "../../server/supabase/functions/_shared/enrich";
+import { type Cache, Enricher, noCache, Upstream, validate } from "../../server/core/enrich";
 
 const memCache = (): Cache & { m: Map<string, unknown> } => {
   const m = new Map<string, unknown>();
@@ -94,6 +94,14 @@ describe("enrich core", () => {
     const { f } = mockFetch({ ...DZ, "/artist/2": () => (n++ === 0 ? { error: { code: 4, message: "Quota limit exceeded" } } : { nb_fan: 21, nb_album: 6 }) });
     const info = await new Enricher(memCache(), up(f), null, f).enrichOne({ key: "k", artist: "Maya Åström", title: "Delight", track_id: null });
     expect(info.deezer_artist_fans).toBe(21);
+  });
+
+  test("call budget: unfinished items are deferred, not cached or errored", async () => {
+    const { f } = mockFetch(DZ);
+    const e = new Enricher(noCache, up(f), null, f, 2); // search + album, then out of budget
+    const res = await e.enrichMany([{ key: "k", artist: "Maya Åström", title: "Delight", track_id: null }], 1);
+    expect(res.deferred).toEqual(["k"]);
+    expect(res.tracks).toEqual({});
   });
 
   test("validate refuses listening-history fields", () => {

@@ -1,0 +1,14 @@
+name = "ghostwrapped-enrich"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://tmana.github.io"
+CALL_BUDGET = "45"       # free plan: 50 outbound calls per request; raise on the paid plan
+CACHE_TTL_DAYS = "30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ghostwrapped-cache"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+migrations_dir = "migrations"

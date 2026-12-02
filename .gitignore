@@ -17,3 +17,4 @@ web/src/generated/
 e2e/out/
 test-results/
 playwright-report/
+.wrangler/

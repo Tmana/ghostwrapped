@@ -22,7 +22,8 @@ golden fixtures in `data/fixtures/`.
 data/            curated detection data + rules + fixtures (shared)
 py/              Python package + CLI: analysis, curation, local enrichment server
 web/             Vite + TypeScript static site (analysis runs in a Web Worker)
-server/supabase/ Edge Function `enrich` (public enrichment API) + cache table migration
+server/core/     enrichment core (TS port of py enrich, runtime-agnostic)
+server/cloudflare/ Cloudflare Worker `enrich` (public lookup API) + D1 cache
 ```
 
 ## Quick start (CLI)
@@ -47,19 +48,31 @@ uv run ghostwrapped serve &                  # local enrichment API on :8787
 cd ../web && npm install && npm run dev
 ```
 
-Production builds read the enrichment endpoint from `VITE_ENRICH_URL`; without one, the app falls back
-to name-list matching and says so on the methodology card.
+Production builds read the enrichment endpoint from `VITE_ENRICH_URL` (the `ENRICH_URL` repo variable in
+CI); without one, the app falls back to name-list matching and says so on the methodology card.
 
-## Enrichment server (Supabase)
+Live site: https://tmana.github.io/ghostwrapped/ (deployed by `.github/workflows/pages.yml` on every push
+to master, and weekly to pick up new AI-list entries).
 
-`server/supabase/functions/enrich` uses the same core as the tests (`_shared/enrich.ts`). To deploy:
+## Enrichment server (Cloudflare Worker)
+
+`server/cloudflare` wraps `server/core/enrich.ts` (unit-tested in `web/src/enrich-core.test.ts`).
+Finished lookups are cached per track in D1 (one read query + one batched write per request). The free
+plan allows ~50 outbound calls per request, so each request spends at most `CALL_BUDGET` calls and
+returns unfinished keys as `deferred`; the web app re-sends them.
 
 ```sh
-supabase link --project-ref <ref>
-supabase db push                                   # creates enrich_cache
-supabase secrets set ALLOWED_ORIGINS=https://<site> SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=...
-supabase functions deploy enrich --no-verify-jwt
+cd server/cloudflare && npm install
+npx wrangler login
+npx wrangler d1 create ghostwrapped-cache          # put the id into wrangler.toml
+npx wrangler d1 migrations apply ghostwrapped-cache --remote
+npx wrangler deploy
+gh variable set ENRICH_URL --body https://ghostwrapped-enrich.<account>.workers.dev/enrich
+gh workflow run pages.yml                           # rebuild the site with lookups on
 ```
+
+Local: `npx wrangler d1 migrations apply ghostwrapped-cache --local && npx wrangler dev --port 8788`.
+Optional secrets: `npx wrangler secret put SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`.
 
 ## Curating detection data
 

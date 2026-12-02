@@ -47,6 +47,10 @@ jobs:
           VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: npm ci && npm test && npm run build
 
+      - name: Worker typecheck
+        working-directory: server/cloudflare
+        run: npm ci && npm run typecheck
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

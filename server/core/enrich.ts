@@ -1,6 +1,6 @@
 /**
- * Catalog enrichment core: TS port of py/ghostwrapped/enrich.py, runtime-agnostic (Deno edge
- * function in production, Node in tests). Only catalog identifiers are handled here.
+ * Catalog enrichment core: TS port of py/ghostwrapped/enrich.py, runtime-agnostic (Cloudflare
+ * Worker in production, Node in tests). Only catalog identifiers are handled here.
  */
 
 export interface TrackInfo {
@@ -20,6 +20,11 @@ const SPOTIFY = "https://api.spotify.com/v1";
 export const MAX_ITEMS = 50;
 const ALLOWED = new Set(["key", "artist", "title", "track_id"]);
 const TRACK_ID_RE = /^[A-Za-z0-9]{22}$/;
+
+/** Thrown when a request has spent its outbound-call budget (Workers free plan: ~50 per request). */
+export class BudgetExceeded extends Error {
+  name = "BudgetExceeded";
+}
 
 export function norm(s: string): string {
   const ascii = s.normalize("NFKD").replace(/[^\x00-\x7f]/g, "");
@@ -42,6 +47,11 @@ export function validate(body: any): Item[] {
   });
 }
 
+/** Server-side cache key derived from validated fields (never trust the client's `key`). */
+export function itemCacheKey(it: Item): string {
+  return it.track_id ? `sp:${it.track_id}` : `nm:${norm(it.artist ?? "")}\x1f${norm(it.title ?? "")}`;
+}
+
 function emptyInfo(key: string, title: string | null, artist: string | null): TrackInfo {
   return {
     key, title, artists: artist ? [artist] : [], spotify_artist_ids: [], isrc: null, label: null, p_lines: [],
@@ -51,9 +61,12 @@ function emptyInfo(key: string, title: string | null, artist: string | null): Tr
 }
 
 /** Sliding-window limiter + retry. One instance per upstream per invocation. */
+/** Late-bound global fetch: Workers throws "Illegal invocation" if `fetch` is stored and called as a method. */
+const globalFetch: typeof fetch = (input, init) => fetch(input, init);
+
 export class Upstream {
   private stamps: number[] = [];
-  constructor(private n: number, private perMs: number, private fetchFn: typeof fetch = fetch,
+  constructor(private n: number, private perMs: number, private fetchFn: typeof fetch = globalFetch,
               private sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))) {}
 
   private async slot() {
@@ -69,7 +82,11 @@ export class Upstream {
     for (let a = 0; a < tries; a++) {
       await this.slot();
       let r: Response;
-      try { r = await this.fetchFn(url, { headers }); } catch { await this.sleep(500 * 2 ** a); continue; }
+      try { r = await this.fetchFn(url, { headers }); } catch (e) {
+        console.warn(`upstream ${new URL(url).host}: ${(e as Error).message}`); // host only: paths hold track names
+        await this.sleep(500 * 2 ** a);
+        continue;
+      }
       if (r.status === 429) { await this.sleep((Number(r.headers.get("Retry-After")) || 2 ** a) * 1000 + 250); continue; }
       if (r.status >= 500) { await this.sleep(500 * 2 ** a); continue; }
       if (r.status === 404 || !r.ok) return null;
@@ -85,16 +102,27 @@ export class Upstream {
   }
 }
 
+/** A cache that only remembers within one request (used when results are cached a level up). */
+export const noCache: Cache = { async getMany() { return new Map(); }, async put() {} };
+
 export class Enricher {
   private memo = new Map<string, Promise<any>>();
   private spotifyToken: { token: string; exp: number } | null = null;
+  /** Outbound calls made so far by this Enricher. */
+  calls = 0;
 
   constructor(
     private cache: Cache,
     private deezer: Upstream,
     private spotify: { up: Upstream; id: string; secret: string } | null,
-    private fetchFn: typeof fetch = fetch,
+    private fetchFn: typeof fetch = globalFetch,
+    private budget = Infinity,
   ) {}
+
+  private spend() {
+    if (this.calls >= this.budget) throw new BudgetExceeded();
+    this.calls++;
+  }
 
   /** Cached GET; concurrent identical calls share one request. Misses are cached as {}. */
   private cached(ns: string, k: string, load: () => Promise<any>): Promise<any> {
@@ -113,7 +141,8 @@ export class Enricher {
     return p;
   }
 
-  private dz = (ns: string, k: string, path: string) => this.cached(ns, k, () => this.deezer.json(`${DEEZER}${path}`));
+  private dz = (ns: string, k: string, path: string) =>
+    this.cached(ns, k, () => { this.spend(); return this.deezer.json(`${DEEZER}${path}`); });
 
   async search(artist: string, title: string) {
     const k = `${norm(artist)}\x1f${norm(title)}`;
@@ -141,20 +170,25 @@ export class Enricher {
   private async spotifyAuth(): Promise<Record<string, string>> {
     const s = this.spotify!;
     if (!this.spotifyToken || Date.now() > this.spotifyToken.exp - 60_000) {
+      this.spend();
       const r = await this.fetchFn("https://accounts.spotify.com/api/token", {
         method: "POST",
         headers: { Authorization: `Basic ${btoa(`${s.id}:${s.secret}`)}`, "Content-Type": "application/x-www-form-urlencoded" },
         body: "grant_type=client_credentials",
       });
       if (!r.ok) throw new Error(`spotify token ${r.status}`);
-      const j = await r.json();
+      const j = (await r.json()) as { access_token: string; expires_in: number };
       this.spotifyToken = { token: j.access_token, exp: Date.now() + j.expires_in * 1000 };
     }
     return { Authorization: `Bearer ${this.spotifyToken.token}` };
   }
 
   private sp = (ns: string, k: string, path: string) =>
-    this.cached(ns, k, async () => this.spotify!.up.json(`${SPOTIFY}${path}`, await this.spotifyAuth()));
+    this.cached(ns, k, async () => {
+      const auth = await this.spotifyAuth();
+      this.spend();
+      return this.spotify!.up.json(`${SPOTIFY}${path}`, auth);
+    });
 
   async enrichOne(it: Item): Promise<TrackInfo> {
     const info = emptyInfo(it.key, it.title, it.artist);
@@ -220,17 +254,22 @@ export class Enricher {
     info.artist_labels = labels;
   }
 
-  async enrichMany(items: Item[], concurrency = 6): Promise<Record<string, TrackInfo>> {
-    const out: Record<string, TrackInfo> = {};
+  /** Enrich items; ones that ran out of budget come back in `deferred` (not cached) for a retry. */
+  async enrichMany(items: Item[], concurrency = 6): Promise<{ tracks: Record<string, TrackInfo>; deferred: string[] }> {
+    const tracks: Record<string, TrackInfo> = {};
+    const deferred: string[] = [];
     let i = 0;
     const worker = async () => {
       while (i < items.length) {
         const it = items[i++];
-        try { out[it.key] = await this.enrichOne(it); }
-        catch (e) { out[it.key] = { ...emptyInfo(it.key, it.title, it.artist), sources: [`error:${(e as Error).name}`] }; }
+        try { tracks[it.key] = await this.enrichOne(it); }
+        catch (e) {
+          if (e instanceof BudgetExceeded) deferred.push(it.key);
+          else tracks[it.key] = { ...emptyInfo(it.key, it.title, it.artist), sources: [`error:${(e as Error).name}`] };
+        }
       }
     };
     await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
-    return out;
+    return { tracks, deferred };
   }
 }

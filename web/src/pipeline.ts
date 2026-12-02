@@ -15,18 +15,30 @@ const PARALLEL = 3;
 export const COVERAGE_TARGET = 0.97;
 export const MAX_LOOKUPS = 4000;
 
-/** POST batches to the enrichment API. Returns what it could get; never throws for network errors. */
+/**
+ * POST batches to the enrichment API. Keys the server `deferred` (it ran out of its per-request
+ * lookup budget) are queued again, up to MAX_TRIES. Never throws for network errors.
+ */
+export const MAX_TRIES = 4;
+
 export async function enrichRemote(
   url: string, items: EnrichItem[], onProgress: (done: number) => void,
+  fetchFn: typeof fetch = fetch,
 ): Promise<{ infos: Map<string, TrackInfo>; error: string | null }> {
   const infos = new Map<string, TrackInfo>();
+  const byKey = new Map(items.map((it) => [it.key, it]));
+  const tries = new Map<string, number>();
+  const queue = [...items];
   let error: string | null = null;
-  let next = 0, done = 0;
+  let inFlight = 0;
   const worker = async () => {
-    while (next < items.length && !error) {
-      const batch = items.slice(next, (next += BATCH));
+    // keep going while work is queued, or other workers may still requeue deferred keys
+    while (!error && (queue.length || inFlight)) {
+      if (!queue.length) { await new Promise((r) => setTimeout(r, 50)); continue; }
+      const batch = queue.splice(0, BATCH);
+      inFlight++;
       try {
-        const r = await fetch(url, {
+        const r = await fetchFn(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ items: batch }),
@@ -34,10 +46,17 @@ export async function enrichRemote(
         if (!r.ok) throw new Error(`enrichment service returned ${r.status}`);
         const j = await r.json();
         for (const [k, v] of Object.entries(j.tracks ?? {})) infos.set(k, normalizeInfo(v as TrackInfo));
+        for (const k of (j.deferred ?? []) as string[]) {
+          const n = (tries.get(k) ?? 0) + 1;
+          tries.set(k, n);
+          if (n < MAX_TRIES && byKey.has(k)) queue.push(byKey.get(k)!);
+        }
       } catch (e) {
         error = e instanceof Error ? e.message : String(e); // service down: carry on with name-only matching
+      } finally {
+        inFlight--;
       }
-      onProgress((done += batch.length));
+      onProgress(Math.min(infos.size, items.length));
     }
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
