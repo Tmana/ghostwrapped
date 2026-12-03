@@ -139,9 +139,29 @@ def cmd_explore(a) -> int:
             print("Set --url or ENRICH_URL", file=sys.stderr)
             return 2
         print(explore.crawl(url, max_candidates=a.max_candidates))
+    elif a.action == "verify-musicbrainz":
+        url = a.url or os.environ.get("ENRICH_URL")
+        if not url:
+            print("Set --url or ENRICH_URL", file=sys.stderr)
+            return 2
+        print(explore.verify_musicbrainz(url))
     else:
         out = Path(a.out) if a.out else Path(__file__).resolve().parents[2] / "web/public/explore.json"
         print(explore.build(out))
+    return 0
+
+
+def cmd_curate_discogs(a) -> int:
+    from .curate import discogs
+
+    print(discogs.build(Path(a.releases), Path(a.artists) if a.artists else None))
+    return 0
+
+
+def cmd_curate_musicbrainz(a) -> int:
+    from .curate import musicbrainz
+
+    print(musicbrainz.build())
     return 0
 
 
@@ -185,12 +205,20 @@ def main(argv=None) -> int:
     wm.set_defaults(fn=cmd_warm)
 
     ex = sub.add_parser("explore", help="weekly ghost/AI artist stats for the site's Explore section")
-    ex.add_argument("action", choices=["collect", "build", "crawl"])
+    ex.add_argument("action", choices=["collect", "build", "crawl", "verify-musicbrainz"])
     ex.add_argument("--max-candidates", type=int, default=1500)
     ex.add_argument("--url", help="enrichment endpoint for collect (default: $ENRICH_URL)")
     ex.add_argument("--ai-sample", type=int, default=250)
     ex.add_argument("--out", help="build output (default: web/public/explore.json)")
     ex.set_defaults(fn=cmd_explore)
+
+    cd = sub.add_parser("curate-discogs", help="artists on supplier labels from Discogs data dumps (CC0)")
+    cd.add_argument("--releases", required=True, help="discogs_YYYYMMDD_releases.xml.gz")
+    cd.add_argument("--artists", help="discogs_YYYYMMDD_artists.xml.gz (adds real names and aliases)")
+    cd.set_defaults(fn=cmd_curate_discogs)
+
+    cm = sub.add_parser("curate-musicbrainz", help="artists on supplier labels from MusicBrainz (CC0), with Spotify links")
+    cm.set_defaults(fn=cmd_curate_musicbrainz)
 
     sv = sub.add_parser("serve", help="run the enrichment API used by the web app")
     sv.add_argument("--host", default="127.0.0.1")

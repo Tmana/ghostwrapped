@@ -4,10 +4,13 @@
 #   confidence: high   -> named as a PFC / fake-artist supplier in reporting (match = Confirmed)
 #               medium -> indirect: rights entity behind alleged fake artists (match = Likely)
 # Do not add bare generic patterns that collide with unrelated labels (see Hush Hush note).
-# Checked 2026-12-02.
+# Checked 2026-12-02. discogs_label_ids / musicbrainz_label_ids: catalogue ids used by
+# `ghostwrapped curate discogs` (CC0 dumps) to list artists released on these labels.
 
 - id: epidemic-sound
   name: Epidemic Sound
+  discogs_label_ids: [1577902]
+  musicbrainz_label_ids: [ef84771c-0ab9-41f9-a176-11181b0efaa8]
   patterns: ["Epidemic Sound"]
   confidence: high
   note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists. It also owns Overtone Studios.
@@ -17,6 +20,8 @@
 
 - id: overtone-studios
   name: Overtone Studios
+  discogs_label_ids: [1468042, 1431838]
+  musicbrainz_label_ids: [37221b0d-fe93-45ce-a080-560c5e95a9a7, fc4bed0a-2f4a-47c9-8d7d-868fdb71f0cf]
   patterns: ["Overtone Studios", "A-P Records"]
   confidence: high
   note: Epidemic Sound's mood-music label (called A-P Records until 2023). Composer Johan Röhr's music under hundreds of invented names is released here.
@@ -34,6 +39,8 @@
 
 - id: firefly-entertainment
   name: Firefly Entertainment
+  discogs_label_ids: [1717128, 1420992]
+  musicbrainz_label_ids: [ed8f2426-7245-42c7-85d8-a669d0445e3f]
   patterns: ["Firefly Entertainment"]
   confidence: high
   note: A Swedish label that the newspaper Dagens Nyheter linked in 2022 to about 830 invented artist names, and that Liz Pelly's reporting names as a supplier of stock music for Spotify's playlists.
@@ -43,6 +50,7 @@
 
 - id: chillmi
   name: Chillmi
+  musicbrainz_label_ids: [e53cb0e1-9f77-42cd-903d-27fed619ab85]
   patterns: ["Chillmi"]
   confidence: high
   note: A chill-out label reported to have released tracks under invented artist names for Spotify's playlists since 2015.
@@ -61,6 +69,8 @@
 
 - id: catfarm-music
   name: Catfarm Music
+  discogs_label_ids: [1691402]
+  musicbrainz_label_ids: [ac904d7b-ca4a-47d8-b177-30d980aa6cdd]
   patterns: ["Catfarm Music"]
   confidence: high
   note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.
@@ -69,6 +79,7 @@
 
 - id: queenstreet-content
   name: Queenstreet Content
+  musicbrainz_label_ids: [ca94e353-b44a-4a5a-a100-ddb8a6a5377d]
   patterns: ["Queenstreet Content"]
   confidence: high
   note: Named in internal Spotify messages, reported by Liz Pelly in Harper's (2025), as a supplier of the cheap stock music Spotify places in its mood playlists.

@@ -105,6 +105,12 @@ Spotify's "fans also like" links out from the known ones and checking each candi
 with the same evidence rules; results and everything already checked live in
 `data/explore/discovered.json`.
 
+Label catalogues: `ghostwrapped curate-musicbrainz` lists artists with releases on the supplier labels
+(MusicBrainz, CC0; label ids in `data/pfc_labels.yaml`) with their Spotify links, and
+`explore verify-musicbrainz` checks them the same way (monthly in CI).
+`ghostwrapped curate-discogs` does the same from the Discogs data dumps (CC0), but Discogs catalogues
+few digital-only stock releases (348 of 19.7M releases in Dec 2026), so it isn't used on the site.
+
 ## Curating detection data
 
 * `data/pfc_labels.yaml`: labels / P-line holders, with `confidence: high|medium` and sources.

@@ -27,6 +27,8 @@ class LabelEntry:
     note: str = ""
     isrc_prefixes: list[str] = field(default_factory=list)  # e.g. "SE5Q5" (country + registrant)
     sources: list[str] = field(default_factory=list)
+    discogs_label_ids: list[int] = field(default_factory=list)
+    musicbrainz_label_ids: list[str] = field(default_factory=list)
 
 
 @dataclass

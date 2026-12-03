@@ -236,7 +236,7 @@ def collect(enrich_url: str, today: date | None = None, ai_sample: int = AI_SAMP
     for sid, a in _load_discovered().get("artists", {}).items():  # ghost artists found by `explore crawl`
         if sid not in artists["ghost"]:
             artists["ghost"][sid] = {k: a.get(k) for k in ("spotify_id", "name", "tier", "evidence", "source", "label")} | {
-                "playlists": [], "tracks": 0, "found_via": "related artists"}
+                "playlists": [], "tracks": 0, "found_via": a.get("found_via") or "related artists"}
     log(f"measuring {len(artists['ghost'])} ghost and {len(artists['ai'])} AI artists")
     for cat in ("ghost", "ai"):
         for i, a in enumerate(artists[cat].values(), 1):
@@ -303,7 +303,6 @@ def crawl(enrich_url: str, max_candidates: int = 1500, rounds: int = 2, log=prin
     known: dict[str, str] = {a["spotify_id"]: a["name"] for a in json.loads((explore_dir() / "latest.json").read_text())["ghost_artists"]}
     known |= {k: v["name"] for k, v in disc["artists"].items()}
     seeds = list(known)
-    expand_url = enrich_url.rsplit("/enrich", 1)[0] + "/expand"
     budget = max_candidates
     for rnd in range(1, rounds + 1):
         # 1) who does Spotify show next to the seeds?
@@ -320,38 +319,64 @@ def crawl(enrich_url: str, max_candidates: int = 1500, rounds: int = 2, log=prin
         cands = [rid for rid, _ in votes.most_common(budget)]
         budget -= len(cands)
         log(f"round {rnd}: checking {len(cands)} candidates")
-        # 2) their top tracks, checked like any pasted song
-        tracks: dict[str, list[str]] = {}
-        for rid in cands:
-            res = _post_quiet(session, expand_url, {"links": [{"kind": "artist", "id": rid}]})
-            lst = (res or {}).get("lists") or []
-            tracks[rid] = [t["id"] for t in (lst[0]["tracks"] if lst else [])[:2]]
-        items = [{"key": f"spotify:{t}", "track_id": t} for ts in tracks.values() for t in ts]
-        infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, log=lambda *_: None).items()}
-        found = []
-        for rid in cands:
-            best = None
-            for t in tracks[rid]:
-                info = infos.get(f"spotify:{t}")
-                if not info or rid not in info.spotify_artist_ids:
-                    continue
-                v = score_track(info, dd).pfc
-                if v.tier in HIT and (best is None or v.tier == "confirmed"):
-                    best = (v, info)
-            disc["checked"][rid] = bool(best)
-            if best:
-                v, info = best
-                detail, source = _first_reason(v)
-                disc["artists"][rid] = {"spotify_id": rid, "name": names[rid], "tier": v.tier, "evidence": detail,
-                                        "source": source, "label": info.label, "related_votes": votes[rid], "round": rnd}
-                known[rid] = names[rid]
-                found.append(rid)
+        found = _check_candidates(session, enrich_url, dd, {rid: names[rid] for rid in cands}, disc,
+                                  {"round": rnd, "found_via": "related artists"}, votes)
+        known.update({rid: names[rid] for rid in found})
         log(f"round {rnd}: {len(found)} new ghost artists out of {len(cands)} checked")
         (explore_dir() / "discovered.json").write_text(json.dumps(disc, ensure_ascii=False, indent=1))
         seeds = found
         if not seeds or budget <= 0:
             break
     return {"discovered": len(disc["artists"]), "checked": len(disc["checked"])}
+
+
+def _check_candidates(session, enrich_url, dd, cands: dict[str, str], disc: dict, meta: dict,
+                      votes: Counter | None = None) -> list[str]:
+    """Check each candidate artist's top Spotify tracks with the site's own evidence rules; keep the
+    ones with real evidence. Updates `disc` (found artists + everything checked) in place."""
+    expand_url = enrich_url.rsplit("/enrich", 1)[0] + "/expand"
+    tracks: dict[str, list[str]] = {}
+    for rid in cands:
+        res = _post_quiet(session, expand_url, {"links": [{"kind": "artist", "id": rid}]})
+        lst = (res or {}).get("lists") or []
+        tracks[rid] = [t["id"] for t in (lst[0]["tracks"] if lst else [])[:2]]
+    items = [{"key": f"spotify:{t}", "track_id": t} for ts in tracks.values() for t in ts]
+    infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, log=lambda *_: None).items()}
+    found = []
+    for rid, name in cands.items():
+        best = None
+        for t in tracks[rid]:
+            info = infos.get(f"spotify:{t}")
+            if not info or rid not in info.spotify_artist_ids:
+                continue
+            v = score_track(info, dd).pfc
+            if v.tier in HIT and (best is None or v.tier == "confirmed"):
+                best = (v, info)
+        disc["checked"][rid] = bool(best)
+        if best:
+            v, info = best
+            detail, source = _first_reason(v)
+            disc["artists"][rid] = {"spotify_id": rid, "name": name, "tier": v.tier, "evidence": detail,
+                                    "source": source, "label": info.label,
+                                    "related_votes": votes[rid] if votes else 0, **meta}
+            found.append(rid)
+    (explore_dir() / "discovered.json").write_text(json.dumps(disc, ensure_ascii=False, indent=1))
+    return found
+
+
+def verify_musicbrainz(enrich_url: str, log=print) -> dict:
+    """Check MusicBrainz's supplier-label artists (with Spotify links) like crawl candidates."""
+    dd = detect_data.load()
+    session = session_for()
+    disc = _load_discovered()
+    known = {a["spotify_id"] for a in json.loads((explore_dir() / "latest.json").read_text())["ghost_artists"]} | set(disc["artists"])
+    mb = json.loads((explore_dir() / "musicbrainz_suppliers.json").read_text())["artists"]
+    cands = {a["spotify_id"]: a["name"] for a in mb if a.get("spotify_id") and a["spotify_id"] not in known
+             and a["spotify_id"] not in disc["checked"]}
+    log(f"checking {len(cands)} MusicBrainz supplier-label artists")
+    found = _check_candidates(session, enrich_url, dd, cands, disc, {"found_via": "MusicBrainz label catalogue"})
+    log(f"{len(found)} confirmed by their Spotify releases")
+    return {"checked": len(cands), "found": len(found), "discovered": len(disc["artists"])}
 
 
 def _post_quiet(session, url, body):
@@ -416,6 +441,8 @@ def build(out: Path) -> dict:
                 "top": [_public_artist(a) for a in sorted(ghosts, key=lambda a: -a["monthly_listeners"])[:20]],
                 "by_label": [{"label": k, "artists": v} for k, v in Counter(
                     company_of(a.get("evidence")) for a in latest["ghost_artists"]).most_common(8)],
+                "found_via": [{"source": k, "artists": v} for k, v in Counter(
+                    a.get("found_via") or "Spotify mood playlists" for a in latest["ghost_artists"]).most_common()],
                 "releases_by_year": [{"year": y, "releases": years[y], "partial": y == latest["date"][:4]}
                                      for y in sorted(years) if y >= "2010"],
             },

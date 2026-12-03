@@ -19,3 +19,4 @@ test-results/
 playwright-report/
 .wrangler/
 web/public/explore.json
+data/explore/discogs_suppliers.json

@@ -40,6 +40,10 @@ jobs:
           ENRICH_URL: ${{ vars.ENRICH_URL }}
         run: |
           uv run ghostwrapped explore crawl --max-candidates 300
+          # first run of the month: refresh MusicBrainz label catalogues and check new artists
+          if [ "$(date -u +%d)" -le 7 ]; then
+            uv run ghostwrapped curate-musicbrainz && uv run ghostwrapped explore verify-musicbrainz
+          fi
           uv run ghostwrapped explore collect
           cd ..
           git config user.name "ghostwrapped-bot"

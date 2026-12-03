@@ -110,6 +110,15 @@ function renderGhost(panel: HTMLElement, d: any) {
   })), { colors: FAMILY_COLORS, legend: familyLegend(top.map((a: any) => a.fam)), headers: ["Artist", "Monthly listeners"],
     label: "Most-listened stock-music artists" });
 
+  if (g.found_via?.length > 1) {
+    hbarChart(chart(panel, "How we found them",
+      "Every artist here has evidence of its own (a supplier's label on its Spotify releases, or a sourced alias). We find candidates by scanning Spotify's mood playlists, following Spotify's \"fans also like\" links from known stock-music artists, and checking label catalogues on MusicBrainz."),
+    g.found_via.map((f: any) => ({
+      label: f.source.charAt(0).toUpperCase() + f.source.slice(1), value: f.artists, display: num(f.artists),
+      tip: { value: `${num(f.artists)} artists`, label: f.source },
+    })), { color: GHOST, headers: ["Found through", "Artists"], label: "Stock-music artists by how we found them" });
+  }
+
   if (g.by_label?.length) {
     const fams = new Map<string, number>();
     for (const l of g.by_label) fams.set(family(l.label), (fams.get(family(l.label)) ?? 0) + l.artists);
