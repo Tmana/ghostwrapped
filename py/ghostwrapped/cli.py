@@ -145,6 +145,12 @@ def cmd_explore(a) -> int:
             print("Set --url or ENRICH_URL", file=sys.stderr)
             return 2
         print(explore.verify_musicbrainz(url))
+    elif a.action == "survey":
+        url = a.url or os.environ.get("ENRICH_URL")
+        if not url:
+            print("Set --url or ENRICH_URL", file=sys.stderr)
+            return 2
+        print(explore.survey(url))
     else:
         out = Path(a.out) if a.out else Path(__file__).resolve().parents[2] / "web/public/explore.json"
         print(explore.build(out))
@@ -205,7 +211,7 @@ def main(argv=None) -> int:
     wm.set_defaults(fn=cmd_warm)
 
     ex = sub.add_parser("explore", help="weekly ghost/AI artist stats for the site's Explore section")
-    ex.add_argument("action", choices=["collect", "build", "crawl", "verify-musicbrainz"])
+    ex.add_argument("action", choices=["collect", "build", "crawl", "verify-musicbrainz", "survey"])
     ex.add_argument("--max-candidates", type=int, default=1500)
     ex.add_argument("--url", help="enrichment endpoint for collect (default: $ENRICH_URL)")
     ex.add_argument("--ai-sample", type=int, default=250)

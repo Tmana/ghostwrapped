@@ -5,6 +5,7 @@ import { columns, compact, hbarChart, line, type LinePoint } from "./charts";
 // >= 3:1); the lighter brand tints stay for text accents only.
 const GHOST = "#9a7ce6";
 const AI = "#27a87d";
+const PLAYLIST_ONLY = "#bf8a25"; // "playlist-only audience" segment, validated as a pair with GHOST
 
 // Company colours: the dataviz reference categorical slots 1–3 (validated all-pairs on the dark
 // surface), assigned by company identity, never by rank. Everything else folds into neutral "Other".
@@ -95,6 +96,32 @@ function renderGhost(panel: HTMLElement, d: any) {
     tip: { value: `${p.ghost_pct}%`, label: p.name,
       lines: [`${p.ghost_confirmed} confirmed + ${p.ghost_likely} likely of ${p.tracks} songs`, `${p.matched} songs identified`] },
   })), { color: GHOST, headers: ["Playlist", "Ghost share"], label: "Stock-music share by playlist", xMax: 100, xFmt: (v) => `${v}%` });
+
+  const sv = d.survey;
+  if (sv?.worst?.length) {
+    hbarChart(chart(panel, "The worst offenders",
+      `We named all ${num(sv.editorial)} of Spotify's editorial playlists from its public sitemap, picked the ${num(sv.mood_named)} with mood or background names, `
+      + `and checked the first 100 songs of each (${num(sv.checked)} playlists). Purple counts songs from stock-music suppliers named in reporting. `
+      + `Amber counts songs whose artist has an audience that seems to come only from playlists: little or no presence on Deezer (under ${num(sv.outside_fans)} fans), `
+      + `and at least ${num(sv.listener_ratio)} monthly listeners on Spotify for every follower. On playlists of real independent and mainstream artists `
+      + "(Fresh Finds, Lorem, RapCaviar, Classical Essentials) the same test flags 0–1% of songs, and 4% on a small-label jazz playlist. "
+      + "It's the pattern reported for invented artists, not proof that any one name is invented. "
+      + `${num(sv.over_50)} playlists are at least half purple and amber combined.`),
+    sv.worst.map((p: any) => {
+      const both = Math.round((p.stock_pct + p.playlist_only_pct) * 10) / 10;
+      return {
+        label: p.name, value: both, display: `${Math.round(both)}%`,
+        segments: [{ value: p.stock_pct, color: GHOST }, { value: p.playlist_only_pct, color: PLAYLIST_ONLY }],
+        cells: [`${p.stock_pct}%`, `${p.playlist_only_pct}%`],
+        href: `https://open.spotify.com/playlist/${p.id}`,
+        tip: { value: `${Math.round(both)}% of songs`, label: p.name,
+          lines: [`${p.stock_pct}% from known stock-music suppliers`, `${p.playlist_only_pct}% by artists with a playlist-only audience`,
+            `${p.matched} of ${p.tracks} songs identified`] },
+      };
+    }), { headers: ["Playlist", "Known suppliers", "Playlist-only audience"], label: "Editorial playlists with the most stock music",
+      legend: [{ name: "Known stock-music supplier", color: GHOST }, { name: "Playlist-only audience (pattern)", color: PLAYLIST_ONLY }],
+      xMax: 100, xFmt: (v) => `${v}%` });
+  }
 
   const top = g.top.map((a: any) => ({ ...a, fam: family(a.company) }));
   hbarChart(chart(panel, "The most-listened stock-music artists",

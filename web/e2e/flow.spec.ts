@@ -261,6 +261,10 @@ const EXPLORE = {
     debuts: [{ month: "2025-03", new: 2, total: 2 }, { month: "2025-05", new: 1, total: 3 }],
   },
   history: { playlist_share: [{ date: "2026-12-02", ghost_pct: 52, ai_pct: 1 }], ghost_listeners: [] },
+  survey: {
+    editorial: 12328, mood_named: 672, read: 672, checked: 575, outside_fans: 100, listener_ratio: 200, over_50: 1,
+    worst: [{ id: "37i9dQZF1DWUZBIhSC4FGF", name: "Peaceful Rhythms", tracks: 100, matched: 100, stock_pct: 43, playlist_only_pct: 40, ai_pct: 0 }],
+  },
 };
 
 test("explore: tabs, charts, tooltips and table views", async ({ page }) => {
@@ -271,13 +275,19 @@ test("explore: tabs, charts, tooltips and table views", async ({ page }) => {
   const ghost = ex.locator("#explore-ghost");
   await expect(ghost.locator(".viz-tiles b").first()).toHaveText("52%+"); // a floor: only identifiable ghosts count
   await expect(ghost.locator(".viz-label").first()).toHaveText("Peaceful Piano"); // sorted by share
-  await expect(ghost.locator(".viz-legend").first()).toContainText("Overtone Studios"); // coloured by company, with a legend
+  await expect(ghost.locator(".viz-legend").nth(1)).toContainText("Overtone Studios"); // coloured by company, with a legend
   await expect(ghost).toContainText("Ghost <b>A</b>"); // names are text, never HTML
   await expect(ghost.locator(".viz-pending")).toContainText("Tracking started 2 Dec 2026");
   await ghost.locator(".viz-row").first().focus();
   await expect(page.locator(".viz-tip")).toContainText("60 confirmed + 3 likely of 100 songs");
   await ghost.locator(".viz-table summary").first().click();
   await expect(ghost.locator(".viz-table table").first()).toContainText("Deep Focus");
+  // worst offenders: stacked known-supplier + playlist-only-audience bars, both named in the legend and table
+  const worst = ghost.locator(".viz-svg").nth(1);
+  await expect(worst.locator("path")).toHaveCount(2);
+  await expect(ghost.locator(".viz-legend").first()).toContainText("Playlist-only audience (pattern)");
+  await worst.locator(".viz-row").first().focus();
+  await expect(page.locator(".viz-tip")).toContainText("40% by artists with a playlist-only audience");
 
   await expect(ex.locator("#explore-ai")).toBeHidden();
   await ex.locator('[role=tab][data-panel="ai"]').click();

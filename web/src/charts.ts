@@ -80,7 +80,11 @@ function table(headers: string[], rows: (string | number)[][]): HTMLDetailsEleme
 
 // ---- compact horizontal bar chart (rankings): SVG with a label axis, colour by series ----
 
-export interface HRow { label: string; value: number; display: string; series?: string; href?: string; tip: Tip }
+export interface HRow {
+  label: string; value: number; display: string; series?: string; href?: string; tip: Tip;
+  segments?: { value: number; color: string }[]; // stacked parts, left to right (value = their sum)
+  cells?: string[]; // table-view cells after the label (default: [display])
+}
 
 let measureCtx: CanvasRenderingContext2D | null = null;
 /** Truncate to fit `max` px at the chart's 12px label font (labels are never clipped by their mark). */
@@ -95,7 +99,7 @@ function fit(text: string, max: number): string {
 }
 
 export function hbarChart(root: HTMLElement, rows: HRow[], opts: {
-  label: string; headers: [string, string]; color?: string; colors?: Record<string, string>;
+  label: string; headers: string[]; color?: string; colors?: Record<string, string>;
   legend?: { name: string; color: string }[]; xMax?: number; xFmt?: (v: number) => string;
 }) {
   const xFmt = opts.xFmt ?? compact;
@@ -161,20 +165,31 @@ export function hbarChart(root: HTMLElement, rows: HRow[], opts: {
         a.append(label);
         labelNode = a;
       }
-      const bw = Math.max(1, X(Math.min(r.value, xMax)) - pad.l);
-      const by = y + (rowH - bar) / 2, bx = pad.l, rad = Math.min(4, bw / 2);
-      const p = document.createElementNS(NS, "path"); // 4px rounded data-end, square at the baseline
-      p.setAttribute("d", `M${bx},${by}H${bx + bw - rad}Q${bx + bw},${by} ${bx + bw},${by + rad}V${by + bar - rad}Q${bx + bw},${by + bar} ${bx + bw - rad},${by + bar}H${bx}Z`);
-      p.setAttribute("fill", colorOf(r));
+      const by = y + (rowH - bar) / 2;
+      const parts = (r.segments ?? [{ value: r.value, color: colorOf(r) }]).filter((s) => s.value > 0);
+      const marks: Element[] = [];
+      let x0 = pad.l, acc = 0;
+      parts.forEach((s, j) => {
+        acc += s.value;
+        const last = j === parts.length - 1;
+        const x1 = X(Math.min(acc, xMax)) - (last ? 0 : 2); // 2px surface gap between stacked parts
+        const bw = Math.max(1, x1 - x0), rad = last ? Math.min(4, bw / 2) : 0;
+        const p = document.createElementNS(NS, "path"); // 4px rounded data-end, square at the baseline
+        p.setAttribute("d", `M${x0},${by}H${x0 + bw - rad}Q${x0 + bw},${by} ${x0 + bw},${by + rad}V${by + bar - rad}Q${x0 + bw},${by + bar} ${x0 + bw - rad},${by + bar}H${x0}Z`);
+        p.setAttribute("fill", s.color);
+        marks.push(p);
+        x0 = x1 + (last ? 0 : 2);
+      });
+      const end = parts.length ? x0 : pad.l + 1;
       const val = document.createElementNS(NS, "text");
-      Object.entries({ x: bx + bw + 6, y: y + rowH / 2 + 4 }).forEach(([k, v]) => val.setAttribute(k, String(v)));
+      Object.entries({ x: end + 6, y: y + rowH / 2 + 4 }).forEach(([k, v]) => val.setAttribute(k, String(v)));
       val.setAttribute("class", "viz-tick");
       val.textContent = r.display;
-      g.append(hit, labelNode, p, val);
+      g.append(hit, labelNode, ...marks, val);
       interactive(g, r.tip);
       svg.append(g);
     });
-    root.append(svg, table(opts.headers, rows.map((r) => [r.label + (r.series ? ` (${r.series})` : ""), r.display])));
+    root.append(svg, table(opts.headers, rows.map((r) => [r.label + (r.series ? ` (${r.series})` : ""), ...(r.cells ?? [r.display])])));
   };
   draw();
   watchWidth(root, draw);

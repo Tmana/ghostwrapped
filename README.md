@@ -111,6 +111,15 @@ Label catalogues: `ghostwrapped curate-musicbrainz` lists artists with releases 
 `ghostwrapped curate-discogs` does the same from the Discogs data dumps (CC0), but Discogs catalogues
 few digital-only stock releases (348 of 19.7M releases in Dec 2026), so it isn't used on the site.
 
+Worst offenders: `ghostwrapped explore survey` (run by hand; resumable) lists Spotify's editorial
+playlists from its public curated-playlists sitemap (skipping "This Is" playlists), names them via
+oEmbed, keeps the mood/background ones, and checks the first 100 songs of each. Per playlist it
+records the known-supplier share (the site's own evidence rules) and, separately, the share of songs
+whose artist has a playlist-only audience: little or no presence on Deezer (under 100 fans) and at
+least 200 Spotify monthly listeners per follower (real small artists on Fresh Finds and Lorem median
+about 20). That's the pattern reported for invented artists, not proof. Results
+live in `data/explore/playlist_survey.json`; the 20 worst are re-measured weekly by `explore collect`.
+
 ## Curating detection data
 
 * `data/pfc_labels.yaml`: labels / P-line holders, with `confidence: high|medium` and sources.

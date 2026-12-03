@@ -127,6 +127,8 @@ def _first_reason(verdict) -> tuple[str, str | None]:
 def _scan_playlists(session, enrich_url, dd, log):
     """Look up and score every track of the mood playlists; return per-playlist shares and flagged artists."""
     lists = yaml.safe_load((detect_data.data_dir() / "warm.yaml").read_text())["playlists"]
+    seen = {pl["id"] for pl in lists}
+    lists += [{"id": p["id"], "name": p["name"]} for p in survey_worst(SURVEY_TRACK) if p["id"] not in seen]
     tracks_by_pl: dict[str, list[dict]] = {}
     for pl in lists:
         tracks_by_pl[pl["id"]] = expand_playlist(session, enrich_url, pl["id"], log)
@@ -457,10 +459,29 @@ def build(out: Path) -> dict:
                 "debuts": months,
             },
             "history": _history(d),
+            "survey": _survey_summary(),
         })
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return {"updated": result["updated"], "bytes": out.stat().st_size}
+
+
+def _survey_summary() -> dict | None:
+    path = _survey_path()
+    if not path.exists():
+        return None
+    sv = json.loads(path.read_text())
+    checked = [p for p in sv.get("playlists", {}).values() if "playlist_only_pct" in p and p.get("matched", 0) >= 10]
+    return {
+        "editorial": len(sv.get("ids", [])),
+        "mood_named": sum(1 for n in sv.get("names", {}).values() if n and MOOD_RE.search(n)),
+        "read": len(sv.get("playlists", {})),
+        "checked": len(checked),
+        "outside_fans": OUTSIDE_FANS, "listener_ratio": LISTENER_RATIO,
+        "over_50": sum(_combined(p) >= 50 for p in checked),
+        "worst": [{k: p.get(k, 0.0) for k in ("id", "name", "tracks", "matched", "stock_pct", "playlist_only_pct", "ai_pct")}
+                  for p in survey_worst(25)],
+    }
 
 
 def _history(d: Path) -> dict:
@@ -485,3 +506,189 @@ def _history(d: Path) -> dict:
                             "ai_pct": round(sum(a for _, a in v) / len(v), 1)} for k, v in ((k, shares[k]) for k in by_date)],
         "ghost_listeners": [{"date": k, "total": v} for k, v in sorted(listeners["ghost"].items())],
     }
+
+
+# ---- survey: which of Spotify's editorial playlists carry the most stock music? ---------------------
+
+SURVEY_TRACK = 20  # worst offenders re-measured every week alongside data/warm.yaml
+
+
+def survey_worst(n: int) -> list[dict]:
+    path = _survey_path()
+    if not path.exists():
+        return []
+    sv = json.loads(path.read_text())
+    done = [p for p in sv.get("playlists", {}).values() if "playlist_only_pct" in p and p.get("matched", 0) >= 10]
+    return sorted(done, key=lambda p: -_combined(p))[:n]
+
+
+def _combined(p: dict) -> float:
+    """Known-supplier share plus the playlist-only-audience share (the worst-offenders ranking)."""
+    return p["stock_pct"] + p.get("playlist_only_pct", 0.0)
+
+MOOD_RE = re.compile(
+    r"\b(sleep|focus|study|studying|piano|ambient|chill|relax|relaxing|calm|peaceful|meditat|lo-?fi|jazz|"
+    r"spa|yoga|rain|nature|instrumental|background|dinner|coffee|reading|concentrat|zen|soothing|lullab|"
+    r"acoustic|guitar|classical|bossa|lounge|mindful|wellness|stress|deep|cozy|cosy|evening|morning|"
+    r"brain|work|coding|noise|white noise|ocean|forest|sounds?)\b", re.I)
+
+
+def _survey_path() -> Path:
+    return explore_dir() / "playlist_survey.json"
+
+
+CHECK_V = 3
+# "Playlist-only audience" (a pattern, not proof): the artist isn't on Deezer or has under OUTSIDE_FANS
+# fans there, and has at least LISTENER_RATIO monthly listeners on Spotify per follower. Calibrated in
+# Dec 2026 on Fresh Finds, Lorem and Coffee Table Jazz (real, small artists: median ratio 20-71, none
+# above 175) against Deep Sleep, Peaceful Piano and Deep Focus (medians 194-1,545).
+OUTSIDE_FANS = 100
+LISTENER_RATIO = 200
+MIN_LISTENERS = 10_000
+
+
+def survey(enrich_url: str, full_top: int | None = None, max_profiles: int = 12_000, log=print) -> dict:
+    """Find the editorial playlists with the most stock music.
+
+    1. Editorial playlist ids from Spotify's published curated-playlists sitemap (skipping the
+       auto-generated "This Is <artist>" ones), named via Spotify's oEmbed endpoint.
+    2. Mood/background names only; their track lists via the public embed page.
+    3. Quick pre-score: share of songs by the stock-music artists we already know.
+    4. Full check of every one (the site's own evidence rules).
+    5. For the remaining songs whose artist has no audience off Spotify, the artist's public page:
+       the share with a playlist-only audience (see LISTENER_RATIO).
+    Resumable: progress is saved to data/explore/playlist_survey.json.
+    """
+    session = session_for()
+    path = _survey_path()
+    sv = json.loads(path.read_text()) if path.exists() else {"names": {}, "playlists": {}}
+    # 1) ids + names
+    if "ids" not in sv:
+        idx = session.get("https://open.spotify.com/sitemaps/en/curated-playlists/curated-playlists-sitemap.xml", timeout=60).text
+        ids: set[str] = set()
+        for u in re.findall(r"<loc>([^<]+\.xml)</loc>", idx):
+            ids.update(re.findall(r"/playlist/([A-Za-z0-9]{22})", session.get(u, timeout=60).text))
+            time.sleep(0.5)
+        sv["ids"] = sorted(i for i in ids if i.startswith("37i9dQZF1D") and not i.startswith("37i9dQZF1DZ0"))
+        log(f"{len(sv['ids'])} editorial playlists in the sitemap")
+    todo = [i for i in sv["ids"] if i not in sv["names"]]
+
+    def name_of(pid: str) -> tuple[str, str | None]:
+        time.sleep(0.4)  # 4 workers: a few small requests a second to Spotify's official oEmbed endpoint
+        try:
+            r = session.get("https://open.spotify.com/oembed", params={"url": f"https://open.spotify.com/playlist/{pid}"}, timeout=30)
+            return pid, (r.json().get("title") if r.ok else None)
+        except (requests.RequestException, ValueError):
+            return pid, None
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as pool:
+        for n, (pid, name) in enumerate(pool.map(name_of, todo), 1):
+            sv["names"][pid] = name
+            if n % 500 == 0:
+                path.write_text(json.dumps(sv, ensure_ascii=False))
+                log(f"  named {n}/{len(todo)}")
+    path.write_text(json.dumps(sv, ensure_ascii=False))
+    mood = [pid for pid, name in sv["names"].items() if name and MOOD_RE.search(name)]
+    log(f"{len(mood)} mood/background playlists by name")
+    # 2-3) track lists + quick pre-score against known stock-music artists
+    latest = json.loads((explore_dir() / "latest.json").read_text())
+    known = {norm(a["name"]) for a in latest["ghost_artists"]} | {norm(a["name"]) for a in _load_discovered()["artists"].values()}
+    for n, pid in enumerate([p for p in mood if p not in sv["playlists"]], 1):
+        try:
+            html = session.get(f"https://open.spotify.com/embed/playlist/{pid}", timeout=30).text
+        except requests.RequestException:
+            continue
+        e = parse_embed_py(html)
+        time.sleep(0.5)
+        if not e:
+            continue
+        tracks = e["tracks"]
+        hits = sum(1 for t in tracks if norm(t["artist"].split(", ")[0]) in known)
+        sv["playlists"][pid] = {"id": pid, "name": sv["names"][pid], "tracks": len(tracks),
+                                "known_pct": round(100 * hits / len(tracks), 1) if tracks else 0.0,
+                                "track_ids": [t["id"] for t in tracks]}
+        if n % 100 == 0:
+            path.write_text(json.dumps(sv, ensure_ascii=False))
+            log(f"  read {n} playlists")
+    path.write_text(json.dumps(sv, ensure_ascii=False))
+    # 4) full check with the site's own evidence rules; note unflagged songs whose artist has no
+    #    audience off Spotify (not on Deezer, or under OUTSIDE_FANS fans there)
+    dd = detect_data.load()
+    ranked = sorted((p for p in sv["playlists"].values() if p["tracks"] >= 10), key=lambda p: -p["known_pct"])[:full_top]
+    for n, p in enumerate(ranked, 1):
+        if p.get("check_v") == CHECK_V:
+            continue
+        items = [{"key": f"spotify:{t}", "track_id": t, "fans": True} for t in p["track_ids"]]
+        infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, parallel=4, log=lambda *_: None).items()}
+        c, labels, cands = Counter(), Counter(), []
+        for it in items:
+            info = infos.get(it["key"])
+            if not info or not info.artists:
+                c["unmatched"] += 1
+                continue
+            sc = score_track(info, dd)
+            stock, ai = sc.pfc.tier in ("confirmed", "likely"), sc.ai.tier in ("confirmed", "likely")
+            c["stock"] += stock
+            c["ai"] += ai
+            fans = info.deezer_artist_fans
+            if not stock and not ai and info.spotify_artist_ids and (fans is None or fans < OUTSIDE_FANS):
+                cands.append(info.spotify_artist_ids[0])
+                labels[info.label or "?"] += 1
+        tot = len(items)
+        p.update({"check_v": CHECK_V, "matched": tot - c["unmatched"], "stock_pct": _share(c["stock"], tot),
+                  "ai_pct": _share(c["ai"], tot), "cands": cands, "cand_labels": dict(labels.most_common(8))})
+        p.pop("untraceable_pct", None)
+        p.pop("untraceable_labels", None)
+        if n % 10 == 0:
+            path.write_text(json.dumps(sv, ensure_ascii=False))
+            log(f"  fully checked {n}/{len(ranked)}")
+    path.write_text(json.dumps(sv, ensure_ascii=False))
+    # 5) those artists' public pages: a playlist-only audience means many listeners, almost no followers
+    profiles = sv.setdefault("profiles", {})
+    pages = SpotifyPages(session)
+    todo = []
+    for p in sorted((p for p in sv["playlists"].values() if p.get("check_v") == CHECK_V), key=lambda p: -len(p["cands"])):
+        todo += [a for a in dict.fromkeys(p["cands"]) if a not in profiles and a not in todo]
+    todo = todo[:max_profiles]
+    log(f"{len(todo)} artist pages to read")
+    for n, aid in enumerate(todo, 1):
+        pr = pages.profile(aid)
+        profiles[aid] = [pr.get("monthly_listeners") or 0, pr.get("followers") or 0] if pr else None
+        if n % 200 == 0:
+            path.write_text(json.dumps(sv, ensure_ascii=False))
+            log(f"  read {n}/{len(todo)} artist pages")
+    for p in sv["playlists"].values():
+        if p.get("check_v") == CHECK_V and all(a in profiles for a in p["cands"]):
+            p["playlist_only_pct"] = _share(sum(_playlist_only(profiles[a]) for a in p["cands"]), len(p["track_ids"]))
+    path.write_text(json.dumps(sv, ensure_ascii=False))
+    worst = survey_worst(10)
+    return {"mood_playlists": len(mood), "read": len(sv["playlists"]),
+            "fully_checked": sum(p.get("check_v") == CHECK_V for p in sv["playlists"].values()),
+            "worst": [(p["name"], p["stock_pct"], p.get("playlist_only_pct")) for p in worst]}
+
+
+def _share(n: int, tot: int) -> float:
+    return round(100 * n / tot, 1) if tot else 0.0
+
+
+def _playlist_only(profile: list | None) -> bool:
+    """Many monthly listeners but almost no followers: an audience that comes from playlists alone."""
+    if not profile:
+        return False
+    listeners, followers = profile
+    return listeners >= MIN_LISTENERS and listeners >= LISTENER_RATIO * max(followers, 1)
+
+
+def parse_embed_py(html: str) -> dict | None:
+    """Python twin of core/enrich.ts parseEmbed (playlist track lists)."""
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    try:
+        e = json.loads(m.group(1))["props"]["pageProps"]["state"]["data"]["entity"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    return {"name": e.get("name") or e.get("title"),
+            "tracks": [{"id": t["uri"].rsplit(":", 1)[-1], "title": t.get("title", ""), "artist": t.get("subtitle", "")}
+                       for t in e.get("trackList") or [] if str(t.get("uri", "")).startswith("spotify:track:")]}
