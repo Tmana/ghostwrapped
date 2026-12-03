@@ -61,7 +61,7 @@
 
 {% for cat, label, blurb in [
   ("ai", "AI-generated", "of your listening was music listed or flagged as AI-generated."),
-  ("pfc", "Ghost artists", "of your listening came from stock-music producers releasing under invented artist names (“Perfect Fit Content”).")
+  ("pfc", "Ghost & stock music", "of your listening came from stock-music suppliers (“Perfect Fit Content”), often released under invented artist names.")
 ] %}
 {% set c = s[cat] %}
 <section class="{{ cat }}"><div class="card">
@@ -85,7 +85,7 @@
 {% if c.top_tracks %}
 <section class="{{ cat }}"><div class="card">
   <p class="kicker">{{ label }} · your top tracks</p>
-  <h2>{% if cat == "ai" %}The machines you played most{% else %}Your most-played ghosts{% endif %}</h2>
+  <h2>{% if cat == "ai" %}The machines you played most{% else %}Your most-played stock &amp; ghost tracks{% endif %}</h2>
   <ol>
   {% for r in c.top_tracks %}
     <li><span><span class="t">{{ r.track }}</span><span class="pill {{ r.tier }}">{{ r.tier }}</span><br><span class="a">{{ r.artist }}</span></span>
@@ -108,7 +108,7 @@
 </div></section>
 {% endif %}
 
-{% for cat, label in [("pfc", "Ghost artists"), ("ai", "AI-generated")] %}
+{% for cat, label in [("pfc", "Ghost & stock music"), ("ai", "AI-generated")] %}
 {% set c = s[cat] %}
 {% if c.tracks_flagged and c.peak_hour %}
 <section class="{{ cat }}"><div class="card">
@@ -136,7 +136,7 @@
 <section class="neutral"><div class="card">
   <p class="kicker">How they got in</p>
   <h2>Did you choose them?</h2>
-  {% for cat, label in [("pfc", "Ghost tracks"), ("ai", "AI tracks")] %}{% if s[cat].reason_start %}
+  {% for cat, label in [("pfc", "Stock & ghost tracks"), ("ai", "AI tracks")] %}{% if s[cat].reason_start %}
   <p class="kicker" style="margin-top:20px">{{ label }} started because…</p>
   <ol>{% for r, v in s[cat].reason_start.items() %}
     <li><span class="t">{{ r | reason }}</span><span class="mins">{{ v.flagged_pct }}%</span><span class="why">vs {{ v.overall_pct }}% of all your listening</span></li>

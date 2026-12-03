@@ -34,7 +34,7 @@ test("drop export -> story cards, and history never leaves the browser", async (
   await page.locator("#file").setInputFiles({ name: "my_spotify_data.zip", mimeType: "application/zip", buffer: await fixtureZip() });
 
   await expect(page.locator("#story")).toBeVisible();
-  await expect(page.locator("#cards")).toContainText("Your most-played ghosts");
+  await expect(page.locator("#cards")).toContainText("Your most-played stock & ghost tracks");
   await expect(page.locator("#cards")).toContainText("Fjordlight Ensemble");
   await expect(page.locator("#cards")).toContainText("Released by Overtone Studios");
   await expect(page.locator("#cards")).toContainText("Released by Ameritz Music");
@@ -141,6 +141,22 @@ test("reminder links point at the right day", async ({ page }) => {
   expect(await href()).toContain(`dates=${day(30)}`);
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#remind-ics")]);
   expect(dl.suggestedFilename()).toBe("spotify-data-reminder.ics");
+});
+
+test("a supplier's label alone is tagged stock music, not ghost artist", async ({ page }) => {
+  await page.route("**/enrich", async (route) => {
+    const body = JSON.parse(route.request().postData() ?? "{}");
+    const tracks: Record<string, object> = {};
+    for (const it of body.items) tracks[it.key] = { key: it.key, title: it.title, artists: [it.artist], label: "Overtone Studios", sources: ["deezer"] };
+    await route.fulfill({ json: { tracks, deferred: [] } });
+  });
+  await page.goto("/");
+  await page.locator("#paste").fill("Real Composer – Calm Piece\nMaya Åström – Delight");
+  await page.click("#paste-go");
+  const cards = page.locator("#cards");
+  await expect(cards.locator(".flag", { hasText: "Real Composer" }).locator(".tag")).toHaveText(/Stock music · Confirmed/);
+  await expect(cards.locator(".flag", { hasText: "Real Composer" })).toContainText("doesn't by itself mean the artist name is invented");
+  await expect(cards.locator(".flag", { hasText: "Maya Åström" }).locator(".tag")).toHaveText(/Ghost artist · Confirmed/);
 });
 
 test("pasting a playlist link reads its songs; Liked Songs links explain the workaround", async ({ page }) => {

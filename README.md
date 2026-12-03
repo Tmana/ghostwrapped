@@ -100,6 +100,11 @@ public Spotify page, ~1 request/second), adds Deezer fans and release dates, and
 from its git history. `ghostwrapped explore build` turns that into `web/public/explore.json` on every
 deploy. Ghost-share numbers are floors: only artists tied to a known supplier count.
 
+`ghostwrapped explore crawl` (weekly, up to 300 new candidates) finds more ghost artists by following
+Spotify's "fans also like" links out from the known ones and checking each candidate's top tracks
+with the same evidence rules; results and everything already checked live in
+`data/explore/discovered.json`.
+
 ## Curating detection data
 
 * `data/pfc_labels.yaml`: labels / P-line holders, with `confidence: high|medium` and sources.

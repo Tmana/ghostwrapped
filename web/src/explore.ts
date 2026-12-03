@@ -82,23 +82,23 @@ function renderGhost(panel: HTMLElement, d: any) {
   const pls = [...d.playlists].sort((a: any, b: any) => b.ghost_pct - a.ghost_pct);
   const avg = pls.reduce((s: number, p: any) => s + p.ghost_pct, 0) / Math.max(1, pls.length);
   tiles(panel, [
-    [`${avg.toFixed(0)}%+`, `of the songs on ${pls.length} Spotify playlists are by ghost artists we can identify (average; the real share is likely higher)`],
-    [num(g.artists_found), "ghost artists found on those playlists"],
+    [`${avg.toFixed(0)}%+`, `of the songs on ${pls.length} Spotify playlists come from stock-music suppliers we can identify (average; the real share is likely higher)`],
+    [num(g.artists_found), "stock-music artists found so far (on the playlists and through related artists)"],
     [compact(g.monthly_listeners_total), "combined monthly listeners on Spotify"],
   ]);
 
-  hbarChart(chart(panel, "How much of each mood playlist is ghost music",
-    "Share of each playlist's songs flagged Confirmed or Likely, using the same checks as the rest of this site (first 100 songs of each). These are minimums: only ghost artists we can tie to a known supplier are counted. Brain Food, a hip-hop playlist, is included for comparison."),
+  hbarChart(chart(panel, "How much of each mood playlist is stock music",
+    "Share of each playlist's songs flagged Confirmed or Likely, using the same checks as the rest of this site (first 100 songs of each). These are minimums: only artists we can tie to a known stock-music supplier are counted. Brain Food, a hip-hop playlist, is included for comparison."),
   pls.map((p: any) => ({
     label: p.name, value: p.ghost_pct, display: `${p.ghost_pct}%+`,
     href: `https://open.spotify.com/playlist/${p.id}`,
     tip: { value: `${p.ghost_pct}%`, label: p.name,
       lines: [`${p.ghost_confirmed} confirmed + ${p.ghost_likely} likely of ${p.tracks} songs`, `${p.matched} songs identified`] },
-  })), { color: GHOST, headers: ["Playlist", "Ghost share"], label: "Ghost share by playlist", xMax: 100, xFmt: (v) => `${v}%` });
+  })), { color: GHOST, headers: ["Playlist", "Ghost share"], label: "Stock-music share by playlist", xMax: 100, xFmt: (v) => `${v}%` });
 
   const top = g.top.map((a: any) => ({ ...a, fam: family(a.company) }));
-  hbarChart(chart(panel, "The most-listened ghost artists",
-    "Monthly listeners on each artist's public Spotify page, coloured by the company the evidence points to. Hover or focus a bar for the evidence."),
+  hbarChart(chart(panel, "The most-listened stock-music artists",
+    "Monthly listeners on each artist's public Spotify page, coloured by the company the evidence points to. Releasing through a stock-music supplier doesn't mean a name is invented; many are real composers. Hover or focus a bar for the evidence."),
   top.map((a: any) => ({
     label: a.name, value: a.monthly_listeners, display: compact(a.monthly_listeners), series: a.fam,
     href: `https://open.spotify.com/artist/${a.spotify_id}`,
@@ -108,29 +108,29 @@ function renderGhost(panel: HTMLElement, d: any) {
         a.deezer_fans != null ? `${num(a.deezer_fans)} fans on Deezer` : "",
         a.playlists?.length ? `On: ${a.playlists.join(", ")}` : ""].filter(Boolean) },
   })), { colors: FAMILY_COLORS, legend: familyLegend(top.map((a: any) => a.fam)), headers: ["Artist", "Monthly listeners"],
-    label: "Most-listened ghost artists" });
+    label: "Most-listened stock-music artists" });
 
   if (g.by_label?.length) {
     const fams = new Map<string, number>();
     for (const l of g.by_label) fams.set(family(l.label), (fams.get(family(l.label)) ?? 0) + l.artists);
     const rows = [...fams].sort((a, b) => b[1] - a[1]);
     hbarChart(chart(panel, "Who releases them",
-      "The ghost artists we found, grouped by the company the evidence points to."),
+      "The stock-music artists we found, grouped by the company the evidence points to."),
     rows.map(([f, n]) => ({
       label: f, value: n, display: num(n), series: f,
       tip: { value: `${n} artists`, label: f },
-    })), { colors: FAMILY_COLORS, headers: ["Company", "Artists"], label: "Ghost artists by company" });
+    })), { colors: FAMILY_COLORS, headers: ["Company", "Artists"], label: "Stock-music artists by company" });
   }
 
-  columns(chart(panel, "Releases by these ghost artists, per year",
-    "Albums and singles on Deezer by the ghost artists found on the playlists, by release year. This year is still in progress."),
+  columns(chart(panel, "Releases by these artists, per year",
+    "Albums and singles on Deezer by the stock-music artists we found, by release year. This year is still in progress."),
   g.releases_by_year.map((r: any) => ({
     label: `'${r.year.slice(2)}`, value: r.releases,
     tip: { value: `${num(r.releases)} releases`, label: r.partial ? `${r.year} (so far)` : r.year },
-  })), { color: GHOST, headers: ["Year", "Releases"], label: "Releases by ghost artists per year" });
+  })), { color: GHOST, headers: ["Year", "Releases"], label: "Releases by stock-music artists per year" });
 
   const hist = d.history.playlist_share;
-  const body = chart(panel, "Ghost share of the mood playlists, week by week",
+  const body = chart(panel, "Stock-music share of the mood playlists, week by week",
     "Average across the playlists above, re-measured every week.");
   if (hist.length < 2) pending(body, `Tracking started ${dayFmt(ts(hist[0]?.date ?? d.updated))}. This chart fills in as weekly measurements arrive.`);
   else line(body, hist.map((h: any): LinePoint => ({ t: ts(h.date), y: h.ghost_pct, tip: { value: `${h.ghost_pct}%`, label: dayFmt(ts(h.date)) } })),

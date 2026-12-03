@@ -39,6 +39,7 @@ jobs:
         env:
           ENRICH_URL: ${{ vars.ENRICH_URL }}
         run: |
+          uv run ghostwrapped explore crawl --max-candidates 300
           uv run ghostwrapped explore collect
           cd ..
           git config user.name "ghostwrapped-bot"

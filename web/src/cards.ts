@@ -61,7 +61,7 @@ export function renderStory(s: any): string {
 
   const cats: [string, string, string][] = [
     ["ai", "AI-generated", "of your listening was music listed or flagged as AI-generated."],
-    ["pfc", "Ghost artists", "of your listening came from stock-music producers releasing under invented artist names (“Perfect Fit Content”)."],
+    ["pfc", "Ghost & stock music", "of your listening came from stock-music suppliers (\u201cPerfect Fit Content\u201d), often released under invented artist names."],
   ];
   for (const [cat, label, blurb] of cats) {
     const c = s[cat];
@@ -79,7 +79,7 @@ export function renderStory(s: any): string {
         ${cat === "ai" ? `<p class="small muted" style="margin-top:16px">For scale: ${esc(s.benchmarks.ai_stream_share.text)} (<a href="${safeUrl(s.benchmarks.ai_stream_share.source)}" target="_blank" rel="noopener">source</a>).</p>` : ""}`));
       out.push(card(cat, `
         <p class="kicker">${label} · your top tracks</p>
-        <h2>${cat === "ai" ? "The machines you played most" : "Your most-played ghosts"}</h2>
+        <h2>${cat === "ai" ? "The machines you played most" : "Your most-played stock & ghost tracks"}</h2>
         ${topTracks(c.top_tracks)}`));
     } else {
       out.push(card(cat, `<p class="kicker">${label}</p><div class="big">0%</div>
@@ -98,7 +98,7 @@ export function renderStory(s: any): string {
       ${top.sources?.[0] ? `<p class="small muted"><a href="${safeUrl(top.sources[0])}" target="_blank" rel="noopener">Source</a></p>` : ""}`));
   }
 
-  for (const [cat, label] of [["pfc", "Ghost artists"], ["ai", "AI-generated"]]) {
+  for (const [cat, label] of [["pfc", "Ghost & stock music"], ["ai", "AI-generated"]]) {
     const c = s[cat];
     if (!c.tracks_flagged || !c.peak_hour) continue;
     out.push(card(cat, `
@@ -139,7 +139,7 @@ function methodology(s: any, coverageText: string): string {
     ${offline}
     <p class="muted small">Other free tools (AI only): <a href="https://www.deezer.com/explore/en-us/ai-music-detector/" target="_blank" rel="noopener">Deezer AI Music Detector</a> (your whole library, one percentage),
       <a href="https://sloptracker.org" target="_blank" rel="noopener">SlopTracker</a> (single tracks),
-      <a href="https://soullessmusic.com" target="_blank" rel="noopener">SoullessMusic</a> (AI artist database). We know of no other tool or public list for ghost artists.</p>
+      <a href="https://soullessmusic.com" target="_blank" rel="noopener">SoullessMusic</a> (AI artist database). We know of no other tool or public list for ghost or stock-music artists.</p>
     <p class="muted small">AI-artist lists: ${(s.attribution ?? []).map((a: any) => `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(", ")}.</p>`);
 }
 
@@ -176,11 +176,16 @@ function songsLine(songs: string[]) {
   return `<p class="flag-songs">On this list: ${shown.join(", ")}${more ? ` and ${more} more` : ""}</p>`;
 }
 
+/** "Ghost artist" only for reported pseudonyms; a supplier's label alone means stock music,
+ *  which is often but not always released under an invented name. */
+const pfcKind = (reasons: any[]) =>
+  reasons.some((r) => r.signal === "alias" || r.signal === "alias_medium") ? "Ghost artist" : "Stock music";
+
 function flagBlock(a: any): string {
   const name = a.spotify_id
     ? `<a href="https://open.spotify.com/artist/${esc(a.spotify_id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
     : esc(a.name);
-  const tags = [a.pfc && tag("pfc", "Ghost artist", a.pfc.tier), a.ai && tag("ai", "AI-generated", a.ai.tier)].filter(Boolean).join("");
+  const tags = [a.pfc && tag("pfc", pfcKind(a.pfc.reasons), a.pfc.tier), a.ai && tag("ai", "AI-generated", a.ai.tier)].filter(Boolean).join("");
   const reasons = [...(a.pfc ? explainAll(a.pfc.reasons) : []), ...(a.ai ? explainAll(a.ai.reasons) : [])];
   return `<article class="flag">
     <div class="flag-head"><h3>${name}</h3><div class="tags">${tags}</div></div>

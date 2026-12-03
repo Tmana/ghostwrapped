@@ -63,10 +63,12 @@ function one(r: Reason, all: Reason[]): Explanation | null {
       const ai = r.signal === "label";
       const fallback = ai ? `${f.company} has been reported as a major source of AI-generated releases.`
         : `${f.company} has been reported to supply stock music released under invented artist names.`;
+      const aliasToo = all.some((x) => x.signal === "alias" || x.signal === "alias_medium");
       return {
         headline: head,
         body: `${(f.note as string) || fallback}${f.via === "artist" ? " (This song's own release lists a different label.)" : ""}`
-          + `${r.signal === "label_medium" ? " This is indirect evidence." : ""}`,
+          + `${r.signal === "label_medium" ? " This is indirect evidence." : ""}`
+          + `${!ai && !aliasToo ? " That makes it stock music; it doesn't by itself mean the artist name is invented, as many are real composers." : ""}`,
         source: src(r), strong: r.strong,
       };
     }

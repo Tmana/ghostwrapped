@@ -31,7 +31,8 @@ export async function summaryPng(s: any): Promise<Blob> {
     text(String(flagged.length), X, 800, 190, "#c9a7ff", 800);
     let yy = 940;
     for (const a of flagged.slice(0, 6)) {
-      const kind = [a.pfc && "ghost", a.ai && "AI"].filter(Boolean).join(" + ");
+      const ghost = a.pfc?.reasons.some((r: any) => r.signal === "alias" || r.signal === "alias_medium");
+      const kind = [a.pfc && (ghost ? "ghost" : "stock"), a.ai && "AI"].filter(Boolean).join(" + ");
       text(fit(`${a.name}`, W - 2 * X - 160, 50, 700), X, yy, 50, "#f4f1ff", 700);
       text(kind, W - X - 150, yy, 34, a.ai && !a.pfc ? "#7cf2c8" : "#c9a7ff", 600);
       yy += 92;
@@ -42,7 +43,7 @@ export async function summaryPng(s: any): Promise<Blob> {
   }
   text("AI-GENERATED", X, 620, 34, "#a59fc0");
   text(range(s.ai.pct), X, 790, 170, "#7cf2c8", 800);
-  text("GHOST ARTISTS", X, 960, 34, "#a59fc0");
+  text("GHOST & STOCK MUSIC", X, 960, 34, "#a59fc0");
   text(range(s.pfc.pct), X, 1130, 170, "#c9a7ff", 800);
 
   let y = 1290;

@@ -1,448 +1,1232 @@
-date,category,spotify_id,name,monthly_listeners,deezer_fans
-2026-12-02,ghost,0ONdCbjGiaB27gxgkVIXOA,Cherries & Daydreams,618600,11
-2026-12-02,ghost,2Ff5fskK03fTHwGrVLsgum,Rymdklostret,438000,0
-2026-12-02,ghost,0HPh00ISxiQekmxr2HlXzR,Nómis,494100,429
-2026-12-02,ghost,31pLNmCY9ScYFahS0Qa448,Tranquil Oasis,504200,11
-2026-12-02,ghost,2ZgkqMJtaEzlPnzjbCDCmD,Eden,385400,49974
-2026-12-02,ghost,4blTYEYufm69zg2U7ruiDm,Perseus,317400,2820
-2026-12-02,ghost,5R94UWYAFjIr63RarbNjoV,The Still Hour,812500,6
-2026-12-02,ghost,4WPCpYGEKs5yshn2wETIDB,Josef Briem,267100,12
-2026-12-02,ghost,3qlgqxDHj9GWSJdehvjdvn,Chuncano Echoes,69500,0
-2026-12-02,ghost,022cJbaCBNtsSCnEAVyvGG,leony,482800,56743
-2026-12-02,ghost,7rDI2DTZpZryRfJoZiI4WG,Under The Zodiac,220900,4
-2026-12-02,ghost,2HyEvRdpjC6Ek9cLlLof0X,Imber Sun,243600,32
-2026-12-02,ghost,5GXKQgbYHVdRFSznRp5trz,Gargantis,118700,0
-2026-12-02,ghost,5JyFRzPQGznfw306BwrIQ3,Nocturnal Wave,202800,9
-2026-12-02,ghost,2VW2Q3lQuVRFjgjf1mXytU,AtmoLife,156000,0
-2026-12-02,ghost,1q8BMvpVO3pN4Ade7BWFaj,Cijon,55400,4
-2026-12-02,ghost,6eYxiT77eQd7oXo4pSfrHg,Lush Hush,187700,1
-2026-12-02,ghost,5D2aedk5p3rkUVfU4c72uR,Theo Ember,457700,0
-2026-12-02,ghost,3ZfzatnOpZk7jV2TeN76if,Far & Beyond,206700,22
-2026-12-02,ghost,3TWTiNgImxMkxL8gHtFTwk,Foster Zeta,141400,0
-2026-12-02,ghost,1QdVMaHym56IirhxqEVUFT,Aurora Bloom,150600,12
-2026-12-02,ghost,0oVZk6gliDbT4nxhOA3tuJ,Deep Club,139200,7
-2026-12-02,ghost,0pcVy4l3REi7JxDbLrZ37L,Roots and Recognition,207900,99
-2026-12-02,ghost,4E2EFjXVHxVxOZBe2rd7Xl,City Whisper,125400,1
-2026-12-02,ghost,6KnknNIJOqJZzBiooVpN3R,Andrei Mizi,652100,0
-2026-12-02,ghost,4UvYi8W3Tfi1FOeLN6rHZ7,Blake Hollow,522500,3
-2026-12-02,ghost,7nseZgS00tkLotjF6GbGrt,Eigil Leuc,864700,2
-2026-12-02,ghost,6pYzoU8lYhRzfHPGAJkVe6,Elio Esyro,494700,0
-2026-12-02,ghost,1xefND4JiYjKNKPGc7ng1I,Jan Holdsworth,442700,0
-2026-12-02,ghost,1aFyYtWuM93IdxGavrItde,Alfred Either,355600,0
-2026-12-02,ghost,4elUDNmdnkDoBslirNXZf5,Aubrey Lo,477800,4
-2026-12-02,ghost,0RVOnkqRPANxZjA0PWhY6t,Sander Von,400800,0
-2026-12-02,ghost,6JeXMlnFz7QX1JMYomiXuU,Joel Moin,280400,5
-2026-12-02,ghost,2HITDeV1KHvOpkWy95Rv9t,Felix Brightwood,972700,12
-2026-12-02,ghost,4mcRi26s1KUkHVFcD3opEY,Carl Kaleo,408300,0
-2026-12-02,ghost,3DkwuBQlbF81WFD2hhmkPR,M. Ljungström,474900,13
-2026-12-02,ghost,06N3WADuJNqKvKeX0XQgoW,Slow Journey,759000,16
-2026-12-02,ghost,3YPvZWXdCmGaEVkMoCFYML,Forsintha,231700,3
-2026-12-02,ghost,6PCsXNlCd3Nvo6zzGr5aEm,Joel Holm,357000,0
-2026-12-02,ghost,5riJ5eF94qvL94CjaGCfB5,Casmo Rivers,130600,0
-2026-12-02,ghost,0Kr5kE9OFqjufb7gRkDBz0,Jon Hailey,495500,20
-2026-12-02,ghost,0ujRZGpEtaJmcwBS1DRybq,Ethereon,743200,32
-2026-12-02,ghost,7yYEiQ59ecj1ZaKyse42Tc,Lunabae,362200,0
-2026-12-02,ghost,2w475xthfIP9cwGqBUqfSG,Pitouu,156700,5
-2026-12-02,ghost,3eeSa3zp3YbPqRhpq39eCh,Ljusvara,481200,0
-2026-12-02,ghost,3crlQoae3kpZFKLtSCxrnM,Crystal Fragments,189100,42
-2026-12-02,ghost,5cfE9JeRgAvl4pj2PY60hF,A Place Of Solace,184100,47
-2026-12-02,ghost,3s1vSYK2eb5fflFHezIbUh,Valante,403500,363
-2026-12-02,ghost,1nWniKVaY64039kcA7kfRj,Luminary Night,1500000,4
-2026-12-02,ghost,5Q3USAuNC7NpbhO9JqN2uK,The Nightgate,563000,0
-2026-12-02,ghost,2SdRLr197dzDytBbZe5RZA,Crystalsong,211300,19
-2026-12-02,ghost,3RRjbAYUzANb74qkNyT7vF,Ookean,1800000,80
-2026-12-02,ghost,5YvhcITTw5wtc05jMTFCoR,Novera Rae,1000000,3
-2026-12-02,ghost,7velK5j4c1vTfJLItteMBm,Author S,641700,2
-2026-12-02,ghost,3ho5RtJG5r5HUTsUC7ZLSN,Olivier Lupin,1100000,17
-2026-12-02,ghost,2JG4r9snKhqze9RGKeGEvh,Nova Issue,1200000,9
-2026-12-02,ghost,4KeiTFOQUfYZW2T741yGFt,Chalka,978400,4
-2026-12-02,ghost,4X7C94aG7ctqFboeUcc1Q1,Benjin Blund,1500000,37
-2026-12-02,ghost,6kprss883ebiMmbGqz4ZMe,Ljusnan,2000000,6
-2026-12-02,ghost,6kXZd2PVpbPLWi6P0QQeQ8,Noah Moon,1100000,7
-2026-12-02,ghost,2FJo0qMTC1O0a3ggZGg43q,Meleira,658100,0
-2026-12-02,ghost,2HSVcnAqGg1ex9LpptPSuS,Subaura,900700,0
-2026-12-02,ghost,7tVx3YEKyoSaM7CcmlneBc,Joseph Sai,1100000,49
-2026-12-02,ghost,0Il8fx16KHOeF6EdGdCgE6,Sleep Advisor,1200000,11
-2026-12-02,ghost,4UwrBrYrSp2qXLwXWGc57Q,Hazel Day,1000000,4
-2026-12-02,ghost,30MbBEUSCsD7Na1UHEXTge,Nocturne Sky,534100,0
-2026-12-02,ghost,1i1prvKQoU8d7eTrRHIMtO,Andreas Gidlund,940800,25
-2026-12-02,ghost,53xh7BAl56yKW1LrqaLqdq,Nouvelle Marée,732400,8
-2026-12-02,ghost,4jCJXUMoxVJn5ZVYMxLwnV,Marc & Friends,379300,12
-2026-12-02,ghost,6dLMos1sm6vC0KWbloaCXb,Chris Memento,670600,11
-2026-12-02,ghost,7b5QwOkTlJ9LVWJfofwAWV,The Southern Belle,533600,31
-2026-12-02,ghost,1BCVRgDP3dwqtZYOeyfc9O,Atlantis Noir,237700,0
-2026-12-02,ghost,3K1jFkuCruS7nx1GbWvH8E,Joe Wilson Trio,565400,4
-2026-12-02,ghost,5bL2hXMTtmocrHU3BqsZ4U,Gabriel Gonzalez,1300000,146
-2026-12-02,ghost,3k192xFg0O2XEadJQZJ10N,Shay Walsh,603100,11
-2026-12-02,ghost,4dSiNMDfIlI3qwNuAlk4dZ,Old Town Trio,459500,11
-2026-12-02,ghost,6tFpLOLeaW3EmB3r8VEMok,Tim Franks Trio,520100,20
-2026-12-02,ghost,6BLANsh44CPzD19TF0X0Et,More than Jazz,279100,33
-2026-12-02,ghost,1lfkgC6uwLGN8qsvoaRgzT,The Bob Davis Group,333200,12
-2026-12-02,ghost,04m8qKALJROziTgfvAI2RY,Yax Keyon,402200,8
-2026-12-02,ghost,1JTy0YhsNLQmQZlvWSHsCg,burdee,171800,0
-2026-12-02,ghost,19CFTUceuR05zEVPmMa1Ld,general groove,398300,20
-2026-12-02,ghost,72Gb3H2siajreDrN35NFW9,Samuraj,272500,66
-2026-12-02,ghost,2Rk61CyoOspxmquOokKRNI,mr. regular,396100,4
-2026-12-02,ghost,4i29Lf2vHDzbCPrkdP3uoM,Nostalgique,316800,58
-2026-12-02,ghost,7K52AJqMzOyGW6ImM0w9yQ,88keys,264000,6
-2026-12-02,ghost,4tNyN7hR3q6ESP7sM8ZzQf,Elpida,132700,58
-2026-12-02,ghost,0GrYGtQAFpelrSk5bBQ7Dg,Mark Rich,132000,7
-2026-12-02,ghost,7tsp47BEDJSjYQB0YaDV52,Hi Hat Henry,275000,23
-2026-12-02,ghost,4V0Cgq9L5jRSOTcDVZgABQ,d'Addario,224500,83
-2026-12-02,ghost,0gOMLuuQAYeuZZxFsS6AcO,kdj_77,227600,0
-2026-12-02,ghost,3dRsGVKzOLszqIM2I9Xhtf,Gooee,363800,25
-2026-12-02,ghost,2tUWdnMothLxACGOxca5Nz,Trish Lupin,263600,7
-2026-12-02,ghost,6XiXz5Vit02rmpr0M9SzMG,Cmd q,403400,43
-2026-12-02,ghost,6quCxsPM8fOxowmqOx5j93,Dylan Sitts,326200,1185
-2026-12-02,ghost,1DDkZGlHuj5FFsrieyvsHW,dozeoff,92000,6
-2026-12-02,ghost,26Dtv4a7haiHQI10e0mDJg,Thomas Scheller,200100,2
-2026-12-02,ghost,6FlnhTAnvtLGV8mEZLGkBX,Faelt,126000,5
-2026-12-02,ghost,2ExlksqshO8Lce70P62KN1,Charlie Oakfield,117500,0
-2026-12-02,ghost,3qUyntPn9GxNrskcMrDaaQ,Joey Michels,199900,0
-2026-12-02,ghost,3aUAZMBL4zv77IVgM3rMmv,Jasper Lynx,207600,0
-2026-12-02,ghost,5HZyj5PKGDHT6iGBQDSTDC,Sam With Friends,112000,2
-2026-12-02,ghost,1FxVcJX21nISmUFSvaE9fh,In Stars Above,127800,10
-2026-12-02,ghost,3WH05EEkQ0VsQQ5rvn1shY,Fabian Lombardi,208600,5
-2026-12-02,ghost,7B5DgVnyn7BhJ3gWxIWCYJ,Marino Calle,185900,4
-2026-12-02,ghost,76JjyD3D3gmVw6h9Do2T2C,Lucian Byrne,308400,5
-2026-12-02,ghost,46yZrE3PvsXkGFY6lE0EJ9,Milan Heyes,119000,0
-2026-12-02,ghost,17pyV0hn7BcEd4esh9GvHX,Brennan Lynch,344100,7
-2026-12-02,ghost,4VWgOACHzlk7bMcAeVpcmK,LarryLand,124600,4
-2026-12-02,ghost,3qlVZpNlhxCVf5xIuDd7kL,Amsonia Star,660300,0
-2026-12-02,ghost,1CiKilOYR8hGycGa1yxU53,Trenti,499400,2
-2026-12-02,ghost,6nD5OttvcqKRwZCo91p0lR,Hawaii Rain,135500,6
-2026-12-02,ghost,6JYtJJDafQm9bjAm5zRxbz,Mind & Body,110300,1
-2026-12-02,ghost,2Y7k2YqDWE9s1eSuQlaWNi,Accuweather,112800,329
-2026-12-02,ghost,3nGR9SAynFBCiRqx1NiU67,Pinetree Way,173800,17
-2026-12-02,ghost,1FhDUTdr5dsdGbOIKiVmkD,Yùhé 愈合,96100,14
-2026-12-02,ghost,0aW02sXtwKH8TEaJDPvg9N,Swedish Forest Birds,62400,5
-2026-12-02,ghost,4w6WFLprJAqxXhKCWfxnHN,MKG Sound Library,128400,7
-2026-12-02,ghost,3lPRLDLxH0H7EhjakuDNgP,When Doves Cry (FX),99900,9
-2026-12-02,ghost,0c854X9smbUIbXTJLLdya3,Natural Awakening,42200,3
-2026-12-02,ghost,2OSqVGR0G4PUJkOskabGEX,El Naturel,50300,0
-2026-12-02,ghost,4aV5OhaaDktvyVsYUXUWsQ,The Land Seven,121800,5
-2026-12-02,ghost,3bbyEDM22FIFzuaCTYFonZ,Drakir Nature,221200,1
-2026-12-02,ghost,3hbAGbjrJ4esXMyjnzODz7,Nano Sounds,98300,6
-2026-12-02,ghost,7cAoFd2D0GjQOI14qyK3xB,Aire Vega,75900,2
-2026-12-02,ghost,0PJ6I5TXDRK4pmLuSfh33T,Wonderful Escape,147500,67
-2026-12-02,ghost,6wwfROG3fnqz3jyGV3ngPQ,Creatress,559100,5
-2026-12-02,ghost,6bKBTQOaODtyaHOJCnXMSd,Solis Occasum,32000,1
-2026-12-02,ghost,6onIiLSkWuZJipFErBA0dk,Beyond North,444100,7
-2026-12-02,ghost,50x44UHcyqCmA1INB7LcLI,Hinterländer,36900,1
-2026-12-02,ghost,44wFi6rFvY5u6U69UNnwSr,Relaxing The Mind,54600,1
-2026-12-02,ghost,0cNkXhcvWBfK1vKVAUC7Ye,Stellar Serenity,1200000,16
-2026-12-02,ghost,3EBKbV8vGkaVfjF21qCb4g,Arlo Leclerc,546400,9
-2026-12-02,ghost,35kdbaWQLDJudwBytHuiyW,Zephyrical,1500000,27
-2026-12-02,ghost,4jmJxpfH7oYor0jsLOIAE8,Eumaios,395800,1
-2026-12-02,ghost,3WIjOR36QpKStT6hfxguh5,Rannar Sillard,1600000,148
-2026-12-02,ghost,3lLrkEwsCiOO1ON2vt7nNy,Calmia,367500,1
-2026-12-02,ghost,1zNZgpcWzRGBIxYh815Mim,Orchestrate the Universe,2600000,25
-2026-12-02,ghost,0dxuNGL2sY3z2qXzZ69ki2,Digitalis,522100,96
-2026-12-02,ghost,4SveGWyOHZ04gIYWm5baRC,Lucent Fields,508700,0
-2026-12-02,ghost,5Aac4kbP69VaMEt67lEiKD,Opaline Monarque,192600,0
-2026-12-02,ghost,6LwcYWG1molG0KW2xwnPd2,Ever So Blue,460900,308
-2026-12-02,ghost,5gHFFsg1nxyuK4dwL7eEpY,Universal Embrace,248600,3
-2026-12-02,ghost,6T31mMEmlR4YDtVTQtpPyc,Antologie,252200,154
-2026-12-02,ghost,3oRIhCYM75fKWEx2IQUPB0,Howling Winds,237300,15
-2026-12-02,ghost,0aCbxLi0ypSIj30oAT4T3o,Johann Eder,806600,60
-2026-12-02,ghost,1nYzeNQ4ub0ut3Zq4V88Yl,Silentro,204800,1
-2026-12-02,ghost,34GCwt10cx3SKWmWbTgUC2,Hanna Lindgren,285300,59
-2026-12-02,ghost,3GgQUiR9rcJjnnColZJFTz,La Luce,275200,3
-2026-12-02,ghost,42o9XvYCWagpauD2sbHOPY,Nathaniel Rembrandt,342000,6
-2026-12-02,ghost,3oBTUfwSCOhxSuhdXeN1c4,Awake or Asleep,307200,6
-2026-12-02,ghost,0CAwGUfZRUjr3HZHOpqSkz,Calm Lecce,173700,7
-2026-12-02,ghost,2FZAnYg9alDc7hUebvR9Ph,Sleepwear,150300,3
-2026-12-02,ghost,3qRLSlgESj4F0kaMUOhpjh,Louis Everen,36900,0
-2026-12-02,ghost,6Ei452Lp70QGEgTKGcAqUw,Adrián Úlfur,539100,15
-2026-12-02,ghost,0KQn5sR0L1mcSUicDjMtiK,Alto Fernando,413200,13
-2026-12-02,ghost,4CJJY9yn3HJK7nmGNWVQnb,Carl Bom,144600,7
-2026-12-02,ghost,3bulcOxlxNQf6IsdtkZZ0R,Morlya,819800,3
-2026-12-02,ghost,0WtC6Sw0FEuccTgMXoYQPm,Ambrosiae,239400,18
-2026-12-02,ghost,0iwtwRDn1bcb5lbOsFfoFc,Atmosferion,137400,2
-2026-12-02,ghost,6wbtOyum4TJ4XUJ6y6yTbe,Leo Dey,597600,14
-2026-12-02,ghost,49Ud04JNy9nYa5qAd7Ulld,Vela Moss,102900,0
-2026-12-02,ghost,7AmkawHusvlrAoWr90PZPP,Armango Bay,36500,2
-2026-12-02,ghost,7nvOsk2E0bUlBJ0R4sakht,Ilumina,304900,20
-2026-12-02,ghost,2VZTNKYLnhbnV3FwGJlp3K,Jakob Ahlbom,384800,481
-2026-12-02,ghost,3AujDNtDjZiC9J72r13E3t,Zoeli,97600,2
-2026-12-02,ghost,7KPMTEva2Ul6kWl0ddz7kT,IntoVerted,45700,2
-2026-12-02,ghost,3qtgkLExW6jtJ0UeGTevy3,Deep Vibrations,78400,11
-2026-12-02,ghost,26zGB9qZrnUkREvqTaddnd,Waves of Life,221900,29
-2026-12-02,ghost,5zL5lmsaGzjnU7dn85w2bz,Evolving Stream,170700,9
-2026-12-02,ghost,33e4XNrceV0ftUpzWWJWqS,Elijah Edwards,1700000,5
-2026-12-02,ghost,1mgIUV85EI2dT8HQLhbecL,Elvossa,139900,0
-2026-12-02,ghost,492hHpujOt6WZGWFSy2712,Mina Rojas,31900,6
-2026-12-02,ghost,49HNtFHbhsCh56YvciuMVE,Lusunzi,200900,1
-2026-12-02,ghost,5bYzD2YaRwu1jMrnao3Yxv,Mahyar,507000,551
-2026-12-02,ghost,0vTq6p4BHWx0EQnecyGugw,Gentle Leap,559900,0
-2026-12-02,ghost,4TmYC9ChYdsrhNwEKkKs2z,Sydney Woods,181400,7
-2026-12-02,ghost,3ac7SLoq4Rbms8XZE0rdkA,Megan Wofford,872100,240
-2026-12-02,ghost,3XcViLMjxgKWbdC7bBvHQd,Molnen,527700,2
-2026-12-02,ghost,7dX6e3802RRNyF51kPwraU,Alice Cecilia,39000,1
-2026-12-02,ghost,3CBEpst0ojgj2ZBmzDighK,Tooslo,394200,20
-2026-12-02,ghost,3RdPsxA98stLNIsTZlfywe,captain dreams,278700,0
-2026-12-02,ghost,10P2mhlgatKCJ8ddf15AO1,midnight swim,339400,111
-2026-12-02,ghost,4v7X4rc6JkRwGOH6yvlANt,sweatsuit,204200,0
-2026-12-02,ghost,6GEIDtnyP7xMniyDMGGDGk,Vague Memoir,192000,0
-2026-12-02,ghost,77peTL3rXZCTebbHNcM3e2,Faded Amber,198200,4
-2026-12-02,ghost,3We2SFbH59mXg6D42TPhWJ,Lama House,166100,705
-2026-12-02,ghost,47AYObaLEm9QiTcfz3u7M9,Alida Sørby,23400,20
-2026-12-02,ghost,5YNgVaI5vgMjBLel7QShBe,LUCHS,246400,393
-2026-12-02,ghost,34hmgPKKRJX6fvkosRxDO7,August Wilhelmsson,91000,619
-2026-12-02,ghost,6Jkxik23CyCBIj3rKlflPn,Hushed,66800,
-2026-12-02,ghost,5dDn2NkprqEkypmRzyAtPt,Martin Gauffin,36700,91
-2026-12-02,ghost,74m92HtAJpU0X1B8h54RIr,Luwaks,50300,453
-2026-12-02,ghost,0cXv4l0iCzhQrRljsAQyQW,Twelwe,24300,86
-2026-12-02,ai,297mB3xOXz7lxYcIY6Ur5E,Henry Flower,981600,21
-2026-12-02,ai,2CPIZDGSe0zORQADHqFIAY,Dozy Duzzn,487100,12
-2026-12-02,ai,3vzJueN7TkCtYpz1myVmDU,Dontcry,1200000,1777
-2026-12-02,ai,6G1DuBWZgQr5KZQaMf6pTK,Yohan Allen,6900,5
-2026-12-02,ai,54QJEyinWyUHt4oyeYhnGZ,Der Laufende Meter,14,0
-2026-12-02,ai,2HnzHLy6N3v8egi2chpYmN,De Santtis,6700,
-2026-12-02,ai,6lkRrftBwcTxN0zczxKyoR,HRSCH,12,0
-2026-12-02,ai,6cTh9I5sOkOV5bgNzwXf5t,Infinite Lake,2000,2
-2026-12-02,ai,7hfc4eBpLg4RmJ5GRTaoS8,NeonNateElectronicGroove,526,0
-2026-12-02,ai,6IN2FdUb7jpxSlOyx7D9Wk,Olivia Grey,3900,97
-2026-12-02,ai,2bquevuMEG6O6uO4pYjZNA,GRAND MANITOU,31,3
-2026-12-02,ai,5kmvF1pZSniB1dh3IWPLgy,Devyn Cole,1800,8
-2026-12-02,ai,2yeVyQ1cRzbHvMlnhPa5mA,Velour Static,0,0
-2026-12-02,ai,04KukyCGwGzV7OphBeN5qa,J Bumi,4200,13
-2026-12-02,ai,2ZBwVxwxKAuft5pHp2p1GH,Indira,46600,1487
-2026-12-02,ai,5S6A3m3ZGiYmcJnolX2pXA,Aish Wave,2800,12
-2026-12-02,ai,4MJwA5qIA8G1G2ImlMjUm6,Cynoxx,324,1
-2026-12-02,ai,04NpeCZAa5pR7ciShcQFGS,Jacek Aiowski,0,
-2026-12-02,ai,2ne3yYZIkMXR87IyjToAG6,Echo80s,6800,25
-2026-12-02,ai,2d9XVOWp1qrKQcPcL0TuVe,Stemloos,1500,4
-2026-12-02,ai,1TykEctW4oMQNrn9mpXH2s,Samoawave94,6900,
-2026-12-02,ai,5OGgqs2jGmgFOf5TdozBGO,Ervero,1700,6
-2026-12-02,ai,6cn214noneALN1zE8FMxvT,Valarian Odinson,51,0
-2026-12-02,ai,368WfT2s7BtyBatpmoLUSY,Melody of Wings,7400,10
-2026-12-02,ai,7rl1B6zl98m2YdgRS3QV22,David Pomeroy,38,1
-2026-12-02,ai,03BMToLQ0lxzP5DKVqYKLB,River James Wolfe,1800,
-2026-12-02,ai,6mJ0pkJFu12Z36buqfULJB,Jay Billings,24,0
-2026-12-02,ai,638hui3ZAFgaxuEz5rgm0D,Ichygo,1700,7
-2026-12-02,ai,1VNIUoSZr2rs8gNPjU0r2N,Christian Clifford,2,
-2026-12-02,ai,1ntIh12RSrTKUyIXDDKqh6,Dreist&Frech,41400,130
-2026-12-02,ai,2A561LkjmIx6P5noiWc0EI,Saré Noir,483,0
-2026-12-02,ai,4E159wjlHQZ1zYXdWrJgxj,Dj Spidey,5,1
-2026-12-02,ai,56XqTQzZbLurDaKIR5u15y,The Universal Frequency,1600,3
-2026-12-02,ai,2uT7w5Vj4z6WKhb20d4wB8,not that dad,8,0
-2026-12-02,ai,3pld6E5WCuXMwJ3ggdhYDL,Lilo Sky,207900,48
-2026-12-02,ai,2vHRrCTyH0DTd7STtG97rj,Senâ Miran,617,1
-2026-12-02,ai,6Ywi2M2xS11x5wCj4c0Vmd,COLLECTIVI SUMUS,1300,1
-2026-12-02,ai,4KFa6709WO2U0SagLdraVx,Nord Raze,2000,14
-2026-12-02,ai,6H3veYGEHLsgp9IcCtziJU,NOVA RAY,315,0
-2026-12-02,ai,4l81nfcc2x7vjH2RtK3xlo,Aion Voice,3,3
-2026-12-02,ai,6tYCbRtpuchAzsD1pQFzCW,Ola Gospel,12200,4
-2026-12-02,ai,7EYTEaBpeF9dgwhD0ANYvp,The AI Country Station,3300,12
-2026-12-02,ai,0aQIDTPcriuloM2dTbkqOE,Grace Unveiled Music,1000,52
-2026-12-02,ai,3FSoBo6WhcxPRd9YyukA93,Echo Outpost 11,11,0
-2026-12-02,ai,1zV38ouhyBDW46QqgAj0Wf,WarthogSCL,8,0
-2026-12-02,ai,23StYTzTSerExnVfLBYq0a,Cosmic Science,3,0
-2026-12-02,ai,4AjX2Mn3l5k6GJvuaIW85D,Jason J.Rivers,4100,5
-2026-12-02,ai,1VrnounLJTKWGVml6ZZ3v1,Jonathan miskelly,7,0
-2026-12-02,ai,0tuO2DDZTKEQ6t6RT47WKH,JERRY'S SOUND ROOM,651300,2357
-2026-12-02,ai,2AGXIcikgWNBA4VZu0jdST,Wave Arrival,0,1
-2026-12-02,ai,6dj6ebz0NaMbzb200vqArw,YVSK,0,0
-2026-12-02,ai,11zuRCYlTs2SdmYFTZVqQc,Albert Klee,73,1
-2026-12-02,ai,44OrH69WLBP5QNT8oE0apD,LISTNN,11,0
-2026-12-02,ai,65pTyNcelOJjhO01QxeUbO,An Errant Bullet,0,0
-2026-12-02,ai,4zrAUqBMBaklE4KlsC9yuM,KunuRex,7,0
-2026-12-02,ai,6oUMNHGrSiCvHQn1DdH70u,Housenatic,149300,414
-2026-12-02,ai,6bCeONg9k0wB4U8VDoPcBE,Kaliopeta Raul,0,
-2026-12-02,ai,1Er0IBib2tAGgVmNL1Gsvd,Sekret,13000,643
-2026-12-02,ai,6CSNYl0d6XcPiq2J1P7JYI,DJ Synthromancer,562,0
-2026-12-02,ai,1dpfJJ7kUFNtxRSOUJvXZw,Artem Bojko,16800,8
-2026-12-02,ai,667ao7i0OV9CIddsucAVnG,Decayed Souls,1600,255
-2026-12-02,ai,32P9ahs9MsdPNyjLCmZD5q,Kavina Ladean,8,1
-2026-12-02,ai,2ctHzjppLqhUsw3PP86Uyz,Savage rizz society,4200,1
-2026-12-02,ai,5hpQ8Zn2TvQbf5c5TI6Msb,Marlon Bennet,44300,5
-2026-12-02,ai,3lfa03Ri2hq4oLj8tNxw22,BlessedBulls,11,0
-2026-12-02,ai,3v84ZN58majMkV1adnQJkn,Duane Scuttlebutt & The Fog-Town Five,8600,5
-2026-12-02,ai,0JROCTt8nQa3AD2P0vlX5r,Larek James,15500,10
-2026-12-02,ai,6P9lwcytwCDZyR4kInKYS3,Padraig Greene,28,2
-2026-12-02,ai,6v4OQX2920ZKeJ0aYieHuS,Frezee Grand,359,6
-2026-12-02,ai,0wTyyWm2jmPMxs0j52gXtR,Anadolu Rock Official,2200,11
-2026-12-02,ai,1I2Ngw6clUqLmd0JBijjf6,Pomipomi,1500,22
-2026-12-02,ai,2xtaXPOGItA0zpY5Eht3wK,Silk Groove,1600,0
-2026-12-02,ai,7HMWwvzyFYCIl2KkwGFQR6,Steelix NEW,1100000,27
-2026-12-02,ai,7pir7W98JXhv4I7zYLUaSr,Aria Byte,24700,80
-2026-12-02,ai,0nXYxiS5VC7eoz5YR986oS,A Shrine to Failure,5600,
-2026-12-02,ai,6JfrichEI3wkI5CDClsTjr,Velvet Meridian,0,0
-2026-12-02,ai,7C0nWAPqKEnjoaeZt55SnY,Crescent City Collective,86400,0
-2026-12-02,ai,6A8qm0PPLu3zPL2w7ZF8gB,Runtime Studios,167,4
-2026-12-02,ai,7tNnlYhxJeZv04CKkJhLLV,DjTexx,54300,38
-2026-12-02,ai,28J2NLFuDmTpkAZM8ExH2Z,Kid Icarus,37100,109
-2026-12-02,ai,1L80ayVstvMih3nnJv9fmp,Can Bulut,0,2
-2026-12-02,ai,3i3OHf6ud0045HcTrcDqhM,Calixta Melissa,0,4
-2026-12-02,ai,74ueqajp2YJD3I5aH1RIKw,Tambayan,1700,3
-2026-12-02,ai,6cXplueiAqW1xyBlv8qyOC,Reverstorm,1700,6
-2026-12-02,ai,1MAPg6VDGvEiXLas1QmF8L,Coco Azul,228900,12
-2026-12-02,ai,6qoxMWK7ilpcyLCkC3YLm7,Кабак на двоих,808,0
-2026-12-02,ai,6eg6gaL4UIUCRwcBe09Gxh,TJ^2,437,0
-2026-12-02,ai,44zsVhmhrC1CcckYWtedO0,Eufonia,2600,138
-2026-12-02,ai,6hXyRBVjBZ6PaBwsa1k82E,Nebula Breeze,4200,130
-2026-12-02,ai,3kPLfJqiTu6KZUlJOBBkXf,Barış & Damlalar,68000,14
-2026-12-02,ai,2odpj9TVts9E3YqdPFfuIr,DANIEL PAZ,1000,3
-2026-12-02,ai,4n5hTHNjQqt6Qn4itGJVaH,Disco Fala,66300,14
-2026-12-02,ai,6KXbhWzMaPrD82QIp6kQTm,John Lindasson,110,0
-2026-12-02,ai,6bmHwapdVkl8LMts4cKBms,Velvet Rebellion,6100,45
-2026-12-02,ai,6Y0zaYeELi4vbutta3NlWt,Damion Seraglio Bond,4500,
-2026-12-02,ai,0NxNwtVjq68neXy7m8VHdy,Golden Riot,2100,2
-2026-12-02,ai,26ZIXI3pJFMxL8jTaeioJS,Mojo Stratos,33,0
-2026-12-02,ai,0JsH4LbYe3HPDyXZXjINO4,Dominick Leclerc,23,1
-2026-12-02,ai,3FQLu7BMryxg6WbxR9OiD7,Crimsoneyes,244,0
-2026-12-02,ai,3GAufKQEtbrhQq90vuPD1b,Remington Taylor,1500,3
-2026-12-02,ai,37gzdsaJmKYkvl7Z7Ye6MB,Cain Walker,29,2510
-2026-12-02,ai,0pkYrNCx4j2Qk0t73cG42k,Teddy x,265,0
-2026-12-02,ai,66iRXtLQbPVHOMlCVEoM7c,Kingslove,96,1
-2026-12-02,ai,6H7ZKwzsMm0OJDWLBbTJT1,MILOFLOW,17,0
-2026-12-02,ai,1LEmR8siZ8xTb6Zc6KrlLa,ALIVE GROUP,556,1
-2026-12-02,ai,3LJXhfbIqt6QoLdiDdYoj2,Nayom,1800,0
-2026-12-02,ai,6U7bHX2WqXIbUEYjv6ckcQ,Greg Paul,2900,17
-2026-12-02,ai,7GDOoEVUe0ErzRBNc0jCOW,Jason Heinen,163,1
-2026-12-02,ai,3MmqE0HQ44YwN3p40JUPnF,萧屿,16200,0
-2026-12-02,ai,3E75hcRWYiDfmttZAFUlVz,DocꓘerTroИ,0,0
-2026-12-02,ai,2SSVhKCweV4C7ZImHtmNBM,Naiya Solé,25800,89
-2026-12-02,ai,3rwFIh7UXSxwCGpSNbtRi5,BurnerBoo,638,1
-2026-12-02,ai,2BO3d3fj17uFCVHYwn97w4,RIPRHYMES,8800,12
-2026-12-02,ai,4FN3aJtUnaMP07UVuyHmuP,Andrea Scarsi,10,0
-2026-12-02,ai,5T8Vnxk7AfvfmZwmjoyI0H,one thing,2,8
-2026-12-02,ai,0MXTbSvmj5W2OfKIsZDM6A,IR1S,147,7
-2026-12-02,ai,0Z5JBhcvO0NjfYk89lkVTg,Cris piac,2,0
-2026-12-02,ai,3lEGBkNp6scKHXFvTt9yWi,Cimmeris,10800,44
-2026-12-02,ai,2b6YamU0Q8DWxsoG2PiO9H,wlfbby,582,0
-2026-12-02,ai,5bskfv59d094EATqK9qSBi,Nuvia Lofi,1,4
-2026-12-02,ai,5gima7bKIpVKUEZa8MsJmv,Vaelissed,19500,76
-2026-12-02,ai,6mCfdOPuYcMn5amYJ107HH,A Song and a Pint,10900,43
-2026-12-02,ai,5nSke9sjkRl7R6CN1covVO,Olga Belau,187,0
-2026-12-02,ai,24dhr6CmLP4XvRM9VQlucL,Dayana Zviarovich,7200,8
-2026-12-02,ai,1XJakVFeFd535FkP36qCSg,Panda Strike,1900,8
-2026-12-02,ai,4W7hRFCoOvGNQtpWzHpt9q,Nala9,1,0
-2026-12-02,ai,4fRxXIL0VVKweGmmaPPLIH,CJ Antz,61800,16
-2026-12-02,ai,3aqrx4kAkdwGG2AIytYurA,Djyonimusic,1,1
-2026-12-02,ai,1ScCNrJGUS94wD3aWuimtl,Liam Horse,456,0
-2026-12-02,ai,0WjHyNjqj3Cqjk4IOvo7iJ,Jens Hesse,113,1
-2026-12-02,ai,6rTITSJuZSPR9bD72KA62U,AI Massive,6,0
-2026-12-02,ai,6RXLAUd8srIKrF6Ep2VgMm,Slwcnz music,29800,2
-2026-12-02,ai,38W6uaXoCjG3CV28qJLfJd,Everflyte,72,0
-2026-12-02,ai,2M1D1zbKZxWcAkaTTe63Vy,DJ Monster,139,274
-2026-12-02,ai,4LySvkKfCnM5YkAX1F5zpf,The Silver Sound,13700,37
-2026-12-02,ai,7GLs2Jp9WuJlGbj5KYYrhr,Zary Dream Creations™,4000,0
-2026-12-02,ai,3rhDDMPryjo51z54FRGMzv,Leonard Davis,0,5
-2026-12-02,ai,2gGOdZmD6SgS5NYvtkwnOk,Unbothered Cameo,90,1
-2026-12-02,ai,4gBwQAa8yLoP8JmNOGZz40,James Gauge,8,
-2026-12-02,ai,1oy6ZRUDP9X5Tm3ez5XIUV,Kang AI,88,1
-2026-12-02,ai,3IIqu8tNUDqtmAGiJ4BfaP,Sax Street Jazz,0,
-2026-12-02,ai,3xHUyxYpGd8HIUvCoSvlxp,The Unc's,1000,
-2026-12-02,ai,39LxgrSn62v904tVEc0pD4,Thyla,16200,257
-2026-12-02,ai,4IwaFuqya1j1llAMLS9j9y,elloyello,12,1
-2026-12-02,ai,2EpOm6fDui9t1X4oXv5IY8,Riviera 303,48,0
-2026-12-02,ai,3j3914S5I8qNF7oAuat1KS,Nova Solé,98100,130
-2026-12-02,ai,1shHLRM69G8KydUMzQwkZM,Kyto,15,16
-2026-12-02,ai,2aoMCW2VySEft8UediKi3Q,Jazz Nouveau Project,43200,3
-2026-12-02,ai,3hBNTafzQv14lZaoCOa5nI,NAYA ZYÁ,5100,13
-2026-12-02,ai,0R8vFaxIObSIGv7WtormTS,Flashfall,3500,4
-2026-12-02,ai,5Zs0l7mjX90hUVWiO08j3E,Keith Reid,994,22
-2026-12-02,ai,2kzYxRlizKl4XKk2piAsWA,@melissageurts,5200,9
-2026-12-02,ai,44rp4PYq9plvCWWN75Frlo,PHNYX,149,8
-2026-12-02,ai,2JYzymC2T0AG4RaPAiZ5Ea,Hirdens Ed,7400,10
-2026-12-02,ai,170gw62qvsEXZlzQqE1PZa,ChillCoast,11,2
-2026-12-02,ai,3rseAF8xxKb3O8hxQI0qpt,O'NXXLL,48,0
-2026-12-02,ai,5oYdom3dS1BpToit14B9GT,Velvala,1900,24
-2026-12-02,ai,7EWzLATBPbjU4PHpHo1NzP,CITRON8,7,38
-2026-12-02,ai,3D9ym4jzPHqxEFQSwqxCxu,StrangeMinds,10,0
-2026-12-02,ai,4yGnyrNBVwKanOaT2eSPaa,Cengiz karakaya,5100,3
-2026-12-02,ai,2mRFOetRJL9maxhyEKbqRW,Nova Rae,1,2
-2026-12-02,ai,5MlG9IL96nYF58A8jsYu9D,Puppet Spider,3500,18
-2026-12-02,ai,0IlJu9H8qlLd0czPaMDiwJ,Xavi Rivera,308,0
-2026-12-02,ai,2oXqrUuU2YrhJ2FVQ1LcXs,Xaras VII,3,1
-2026-12-02,ai,5ujf9Socwvhq3JQISy3SuH,ILL SOUND COLLECTIVE RECORDS,229,0
-2026-12-02,ai,1I3whUpIkMLTIDkEaETcHe,abscond,7100,15
-2026-12-02,ai,2IVISkdUAXvYDofkRRKRbS,RODOS DEEP,1200,
-2026-12-02,ai,7a46np2BYbFVqMi3EqicKs,Praise Panda,10200,12
-2026-12-02,ai,0dAhjZyuighqTYTo9RYaK3,Angelical Voices,9900,11
-2026-12-02,ai,1cFZHTJNLCTD6onjMtDR4O,FINESSE,0,1315
-2026-12-02,ai,7ruHjYqhIwhuE61M8AweG8,The Softest Tones,2500,11
-2026-12-02,ai,3VxmfdymRTc9GQwiJVBTqB,KAMALDEEP SSANDHU,65,0
-2026-12-02,ai,0IsffihTqu6j6NHcpMbkhB,Lapudas,25600,29
-2026-12-02,ai,4boG3w9z8jByjn0nMlF0q7,Boone Carter,1100,17
-2026-12-02,ai,6VD2EFuZAvLCIRx8N3sKaE,Eugenio Ferrara,4300,13
-2026-12-02,ai,0WRdR5OBXWtkOHZrOsf5Zq,МАЯК X,134700,35
-2026-12-02,ai,20Y9X4BO7Xv2vhPNTftDht,Midnight Groove Ensemble,214700,5
-2026-12-02,ai,4cwQ5zvSv1Qgy0oYqPjMeR,Jack Sax Czadu,1000,0
-2026-12-02,ai,60SaZG6XmjoEHPNuzVkZ3a,Archive 7,0,0
-2026-12-02,ai,1FJlepTxHmPA5QVEwoFplL,Echospace,2000,209
-2026-12-02,ai,5AQjd17jJVi7hN1JGAps0b,Faunara,477,2
-2026-12-02,ai,7BbmxrdbrwnMTbXUHzdAs6,Madison,1,2629
-2026-12-02,ai,6dxwUjsPKiBz2m9HPbezTp,modululu,1900,8
-2026-12-02,ai,0JBUbLn6R9jygRWEobFc06,FreqAttack,0,
-2026-12-02,ai,5Vm9qohZIFSMqSktitEhhW,Kas06,9900,6
-2026-12-02,ai,7ivGYHduxGR6xYQPQjcH27,CODI,1500,47
-2026-12-02,ai,6x9EOnNUNiFFCpAkbj1TOP,FJAREN,419,8
-2026-12-02,ai,3Z9Ul0347DLZhunS1lUF3T,Isabella White,16,0
-2026-12-02,ai,3Xdk1lyRi6jHSKBRBglSWP,NatelectroGroove,524,0
-2026-12-02,ai,373GP8hYwmGpqxueVxw0u3,RiffRod RocManiac,555,0
-2026-12-02,ai,5dWfeq28VVYWhpQuhQT70S,Liras Crimson,2100,180
-2026-12-02,ai,4CWfLkPlBt7sx04o3Em1qJ,Adelia Rucci IV,18800,164
-2026-12-02,ai,4IUcGMBmx8ExtTdJAcQpeH,Revolution Films Music,76,0
-2026-12-02,ai,5XT6ilHUxcFMcJixieW8HN,Adrian Sky,13800,26
-2026-12-02,ai,4t6QGHe2mfGsBMNx6gdBD1,Midnite Foxx,1,0
-2026-12-02,ai,0450gNkdnNXSfrOpOSJ2Zu,LUFS,6600,5
-2026-12-02,ai,1e4DnGa0OGM8ossDovAcr5,LO PUEDO TODO TODITO,24600,1
-2026-12-02,ai,3mBHdVz4ZS4zW6mGTNiv77,Nursery Rhymes for Kids,357,1
-2026-12-02,ai,4x5P2z0sqOvhjpYkH1noNI,Popi CK,2,0
-2026-12-02,ai,5MyWq3EOcjhXvPhixO9h3a,Independentmusicart,12100,84
-2026-12-02,ai,2LQa7ZcSsmG2aGgAMJ0i7x,MYSTIC PILöT,5,1
-2026-12-02,ai,5GEYhzlAD9cGmqChh3LL5w,pepo.,27,1451
-2026-12-02,ai,2Tg3afx0SQNjHlGf03GKa4,杨一一,15,0
-2026-12-02,ai,0ZHM1itNJyOZWENkb40aHd,Olivia Luna,166200,28
-2026-12-02,ai,2JrU6MLcdRRr6CLIvLqsyp,Tanty,939,3
-2026-12-02,ai,1MOgdiIHntCD2rALhco7zo,Rhett Blood,186900,9
-2026-12-02,ai,3zsLk1qxp2m5WKee25RaJo,NAXY CHILL,0,
-2026-12-02,ai,3vwyzblDC2zTyZvd5FNUda,Trudi Herr,21,1
-2026-12-02,ai,4Cj3hwwUnl5f0pt9aI0NWc,Hallowed Icon,409,265
-2026-12-02,ai,1NeXhlq6kXzroDv3bvwZ8J,Vailedmoon music,90400,144
-2026-12-02,ai,48kzARY8hOfsPseG9ayGnL,When Night Ends,6,0
-2026-12-02,ai,7idOABF84gBH37gAgxff1R,LyricDreamPulse,347,1
-2026-12-02,ai,118r9o3ADRJ1IH3HmDYXHj,Savage & Sensitive,307,6
-2026-12-02,ai,1JnW6Up0V8KvD0D956mHQ7,Josefina Pacheco,13,1
-2026-12-02,ai,4gE6x4bdqTr6hkLHvDokLE,Mike Babineau,45,0
-2026-12-02,ai,2pq09iwmfVQDOok22Cubdk,Western Plains Radio,19800,28
-2026-12-02,ai,2aOA5eiiw3Et3JlRt27T0G,Living Dxxd,26000,45
-2026-12-02,ai,6fuL2MO1psFbnuKWygJAKj,Ryan Rox,2800,3
-2026-12-02,ai,3J4ShygknDU2z3rV5uX3SG,İsmail Kaçan,201800,32
-2026-12-02,ai,1ZQcHgnFZybewb8NncivQI,Eli Rudd,7400,25
-2026-12-02,ai,6BrXZmPuHwQAuR5Hmx4n8I,Gladiator,20,6558
-2026-12-02,ai,2ZTZy5gInIqs66SEEy0ptE,Fart Orchestra,188,0
-2026-12-02,ai,72d1oBNyOh8leRyWRLpyMk,Hot Chicks & Cowboys,367,3
-2026-12-02,ai,41frQ8CUx23xEOABFQ3hDA,cory larson,3200,25
-2026-12-02,ai,3cdX6r3uN3nutYgwl9SMUc,THATGUYBANX,0,
-2026-12-02,ai,1M7dsxMrxfOPJq3SrARqam,Ai_Grogg-Janne,0,
-2026-12-02,ai,1OtaRRk0YDp3RMQAuKTqsY,CHUN LIANG THAI,0,
-2026-12-02,ai,0WI4eqlA4Fb0b4WCtEwDg9,Jaws of the lion,9400,14
-2026-12-02,ai,5kRUsMo8M0LSzp2Oi3cApF,crispity,30,1
-2026-12-02,ai,1MumkDTggWynLx1tGpP2UH,Mizo AI Covers,62,0
-2026-12-02,ai,0oD2FQkf9jXhv81j3TxZG4,Ambitiøs,25700,14
-2026-12-02,ai,3iIwxJMRS0DslXytzDnYe9,Inuba,1100,1
-2026-12-02,ai,5GrIyG4pa9G5UcP9cYp0Vl,GLOWTIDE,29400,4
-2026-12-02,ai,2izgSLm0zWUYIK4K2ZBE1w,DJ L'Rythm,3,0
-2026-12-02,ai,2yAr7ijLDeLTase5fC8xGl,Voice of the Holy Fire,72,0
-2026-12-02,ai,2qWVEzcvhmti7t7muMWKS0,Mile Alus,1500,0
-2026-12-02,ai,2riQmDxLL2coVv2VNGb3wu,Paisley Rayne,904,0
-2026-12-02,ai,71Q2VsfCKFQPPhA1TsHXg4,RedFactor,2,0
-2026-12-02,ai,27oneELA1cTFA8ZMN6poyZ,NXTNGen,3100,7
-2026-12-02,ai,2CmXOGzIxK1vAlwgacgiwB,Cheap Whisky Therapy,2000,0
-2026-12-02,ai,2yzM1TuqN6Cf2MwpLgfZTi,Rafael Monteiro,7100,16
-2026-12-02,ai,3IsFqrE3Ju0UKZ9xTTqHbJ,Beats By Alice,8200,3
-2026-12-02,ai,7czThvgOrHtfEHwbw88Vbt,1960 SoulClub,24500,40
-2026-12-02,ai,3Txx4F7d9gzJOfelCcndIZ,Ezekiel Rise,38700,9
-2026-12-02,ai,13IRJjrp0nvuXEDCUcaGbG,La dolce vintage,3800,11
-2026-12-02,ai,3FTJvF4btcEybE5OVJYp5f,Jens Teupel,0,
-2026-12-02,ai,70OO5cfhhcLLhkQbFn7fig,PASINO BAND,755,58
-2026-12-02,ai,4TZlXFHUGnGA1dKmkWmPjs,Amber Glove,5,0
-2026-12-02,ai,7yRdtlCqseHctBZLoRiQbm,Lab do Groove,54300,135
-2026-12-02,ai,50KVmtoEOE8SclhYFF089A,thatneverhappened,13,0
-2026-12-02,ai,36FRaHKzS6hTCyvJQkdlj5,Risen Sons,13500,46
-2026-12-02,ai,0zGGq91Hn0y009IrQ2XddK,deyvi promocion,215,0
-2026-12-02,ai,588g5sLmXxcJr9enpJLHgB,Patra Trapp The Writer,5500,11
+date,category,spotify_id,name,monthly_listeners,followers,deezer_fans
+2026-12-02,ghost,0ONdCbjGiaB27gxgkVIXOA,Cherries & Daydreams,618600,,11
+2026-12-02,ghost,2Ff5fskK03fTHwGrVLsgum,Rymdklostret,438000,,0
+2026-12-02,ghost,0HPh00ISxiQekmxr2HlXzR,Nómis,494100,,429
+2026-12-02,ghost,31pLNmCY9ScYFahS0Qa448,Tranquil Oasis,504200,,11
+2026-12-02,ghost,2ZgkqMJtaEzlPnzjbCDCmD,Eden,385400,,49974
+2026-12-02,ghost,4blTYEYufm69zg2U7ruiDm,Perseus,317400,,2820
+2026-12-02,ghost,5R94UWYAFjIr63RarbNjoV,The Still Hour,812500,,6
+2026-12-02,ghost,4WPCpYGEKs5yshn2wETIDB,Josef Briem,267100,,12
+2026-12-02,ghost,3qlgqxDHj9GWSJdehvjdvn,Chuncano Echoes,69500,,0
+2026-12-02,ghost,022cJbaCBNtsSCnEAVyvGG,leony,482800,,56743
+2026-12-02,ghost,7rDI2DTZpZryRfJoZiI4WG,Under The Zodiac,220900,,4
+2026-12-02,ghost,2HyEvRdpjC6Ek9cLlLof0X,Imber Sun,243600,,32
+2026-12-02,ghost,5GXKQgbYHVdRFSznRp5trz,Gargantis,118700,,0
+2026-12-02,ghost,5JyFRzPQGznfw306BwrIQ3,Nocturnal Wave,202800,,9
+2026-12-02,ghost,2VW2Q3lQuVRFjgjf1mXytU,AtmoLife,156000,,0
+2026-12-02,ghost,1q8BMvpVO3pN4Ade7BWFaj,Cijon,55400,,4
+2026-12-02,ghost,6eYxiT77eQd7oXo4pSfrHg,Lush Hush,187700,,1
+2026-12-02,ghost,5D2aedk5p3rkUVfU4c72uR,Theo Ember,457700,,0
+2026-12-02,ghost,3ZfzatnOpZk7jV2TeN76if,Far & Beyond,206700,,22
+2026-12-02,ghost,3TWTiNgImxMkxL8gHtFTwk,Foster Zeta,141400,,0
+2026-12-02,ghost,1QdVMaHym56IirhxqEVUFT,Aurora Bloom,150600,,12
+2026-12-02,ghost,0oVZk6gliDbT4nxhOA3tuJ,Deep Club,139200,,7
+2026-12-02,ghost,0pcVy4l3REi7JxDbLrZ37L,Roots and Recognition,207900,,99
+2026-12-02,ghost,4E2EFjXVHxVxOZBe2rd7Xl,City Whisper,125400,,1
+2026-12-02,ghost,6KnknNIJOqJZzBiooVpN3R,Andrei Mizi,652100,,0
+2026-12-02,ghost,4UvYi8W3Tfi1FOeLN6rHZ7,Blake Hollow,522500,,3
+2026-12-02,ghost,7nseZgS00tkLotjF6GbGrt,Eigil Leuc,864700,,2
+2026-12-02,ghost,6pYzoU8lYhRzfHPGAJkVe6,Elio Esyro,494700,,0
+2026-12-02,ghost,1xefND4JiYjKNKPGc7ng1I,Jan Holdsworth,442700,,0
+2026-12-02,ghost,1aFyYtWuM93IdxGavrItde,Alfred Either,355600,,0
+2026-12-02,ghost,4elUDNmdnkDoBslirNXZf5,Aubrey Lo,477800,,4
+2026-12-02,ghost,0RVOnkqRPANxZjA0PWhY6t,Sander Von,400800,,0
+2026-12-02,ghost,6JeXMlnFz7QX1JMYomiXuU,Joel Moin,280400,,5
+2026-12-02,ghost,2HITDeV1KHvOpkWy95Rv9t,Felix Brightwood,972700,,12
+2026-12-02,ghost,4mcRi26s1KUkHVFcD3opEY,Carl Kaleo,408300,,0
+2026-12-02,ghost,3DkwuBQlbF81WFD2hhmkPR,M. Ljungström,474900,,13
+2026-12-02,ghost,06N3WADuJNqKvKeX0XQgoW,Slow Journey,759000,,16
+2026-12-02,ghost,3YPvZWXdCmGaEVkMoCFYML,Forsintha,231700,,3
+2026-12-02,ghost,6PCsXNlCd3Nvo6zzGr5aEm,Joel Holm,357000,,0
+2026-12-02,ghost,5riJ5eF94qvL94CjaGCfB5,Casmo Rivers,130600,,0
+2026-12-02,ghost,0Kr5kE9OFqjufb7gRkDBz0,Jon Hailey,495500,,20
+2026-12-02,ghost,0ujRZGpEtaJmcwBS1DRybq,Ethereon,743200,,32
+2026-12-02,ghost,7yYEiQ59ecj1ZaKyse42Tc,Lunabae,362200,,0
+2026-12-02,ghost,2w475xthfIP9cwGqBUqfSG,Pitouu,156700,,5
+2026-12-02,ghost,3eeSa3zp3YbPqRhpq39eCh,Ljusvara,481200,,0
+2026-12-02,ghost,3crlQoae3kpZFKLtSCxrnM,Crystal Fragments,189100,,42
+2026-12-02,ghost,5cfE9JeRgAvl4pj2PY60hF,A Place Of Solace,184100,,47
+2026-12-02,ghost,3s1vSYK2eb5fflFHezIbUh,Valante,403500,,363
+2026-12-02,ghost,1nWniKVaY64039kcA7kfRj,Luminary Night,1500000,,4
+2026-12-02,ghost,5Q3USAuNC7NpbhO9JqN2uK,The Nightgate,563000,,0
+2026-12-02,ghost,2SdRLr197dzDytBbZe5RZA,Crystalsong,211300,,19
+2026-12-02,ghost,3RRjbAYUzANb74qkNyT7vF,Ookean,1800000,,80
+2026-12-02,ghost,5YvhcITTw5wtc05jMTFCoR,Novera Rae,1000000,,3
+2026-12-02,ghost,7velK5j4c1vTfJLItteMBm,Author S,641700,,2
+2026-12-02,ghost,3ho5RtJG5r5HUTsUC7ZLSN,Olivier Lupin,1100000,,17
+2026-12-02,ghost,2JG4r9snKhqze9RGKeGEvh,Nova Issue,1200000,,9
+2026-12-02,ghost,4KeiTFOQUfYZW2T741yGFt,Chalka,978400,,4
+2026-12-02,ghost,4X7C94aG7ctqFboeUcc1Q1,Benjin Blund,1500000,,37
+2026-12-02,ghost,6kprss883ebiMmbGqz4ZMe,Ljusnan,2000000,,6
+2026-12-02,ghost,6kXZd2PVpbPLWi6P0QQeQ8,Noah Moon,1100000,,7
+2026-12-02,ghost,2FJo0qMTC1O0a3ggZGg43q,Meleira,658100,,0
+2026-12-02,ghost,2HSVcnAqGg1ex9LpptPSuS,Subaura,900700,,0
+2026-12-02,ghost,7tVx3YEKyoSaM7CcmlneBc,Joseph Sai,1100000,,49
+2026-12-02,ghost,0Il8fx16KHOeF6EdGdCgE6,Sleep Advisor,1200000,,11
+2026-12-02,ghost,4UwrBrYrSp2qXLwXWGc57Q,Hazel Day,1000000,,4
+2026-12-02,ghost,30MbBEUSCsD7Na1UHEXTge,Nocturne Sky,534100,,0
+2026-12-02,ghost,1i1prvKQoU8d7eTrRHIMtO,Andreas Gidlund,940800,,25
+2026-12-02,ghost,53xh7BAl56yKW1LrqaLqdq,Nouvelle Marée,732400,,8
+2026-12-02,ghost,4jCJXUMoxVJn5ZVYMxLwnV,Marc & Friends,379300,,12
+2026-12-02,ghost,6dLMos1sm6vC0KWbloaCXb,Chris Memento,670600,,11
+2026-12-02,ghost,7b5QwOkTlJ9LVWJfofwAWV,The Southern Belle,533600,,31
+2026-12-02,ghost,1BCVRgDP3dwqtZYOeyfc9O,Atlantis Noir,237700,,0
+2026-12-02,ghost,3K1jFkuCruS7nx1GbWvH8E,Joe Wilson Trio,565400,,4
+2026-12-02,ghost,5bL2hXMTtmocrHU3BqsZ4U,Gabriel Gonzalez,1300000,,146
+2026-12-02,ghost,3k192xFg0O2XEadJQZJ10N,Shay Walsh,603100,,11
+2026-12-02,ghost,4dSiNMDfIlI3qwNuAlk4dZ,Old Town Trio,459500,,11
+2026-12-02,ghost,6tFpLOLeaW3EmB3r8VEMok,Tim Franks Trio,520100,,20
+2026-12-02,ghost,6BLANsh44CPzD19TF0X0Et,More than Jazz,279100,,33
+2026-12-02,ghost,1lfkgC6uwLGN8qsvoaRgzT,The Bob Davis Group,333200,,12
+2026-12-02,ghost,04m8qKALJROziTgfvAI2RY,Yax Keyon,402200,,8
+2026-12-02,ghost,1JTy0YhsNLQmQZlvWSHsCg,burdee,171800,,0
+2026-12-02,ghost,19CFTUceuR05zEVPmMa1Ld,general groove,398300,,20
+2026-12-02,ghost,72Gb3H2siajreDrN35NFW9,Samuraj,272500,,66
+2026-12-02,ghost,2Rk61CyoOspxmquOokKRNI,mr. regular,396100,,4
+2026-12-02,ghost,4i29Lf2vHDzbCPrkdP3uoM,Nostalgique,316800,,58
+2026-12-02,ghost,7K52AJqMzOyGW6ImM0w9yQ,88keys,264000,,6
+2026-12-02,ghost,4tNyN7hR3q6ESP7sM8ZzQf,Elpida,132700,,58
+2026-12-02,ghost,0GrYGtQAFpelrSk5bBQ7Dg,Mark Rich,132000,,7
+2026-12-02,ghost,7tsp47BEDJSjYQB0YaDV52,Hi Hat Henry,275000,,23
+2026-12-02,ghost,4V0Cgq9L5jRSOTcDVZgABQ,d'Addario,224500,,83
+2026-12-02,ghost,0gOMLuuQAYeuZZxFsS6AcO,kdj_77,227600,,0
+2026-12-02,ghost,3dRsGVKzOLszqIM2I9Xhtf,Gooee,363800,,25
+2026-12-02,ghost,2tUWdnMothLxACGOxca5Nz,Trish Lupin,263600,,7
+2026-12-02,ghost,6XiXz5Vit02rmpr0M9SzMG,Cmd q,403400,,43
+2026-12-02,ghost,6quCxsPM8fOxowmqOx5j93,Dylan Sitts,326200,,1185
+2026-12-02,ghost,1DDkZGlHuj5FFsrieyvsHW,dozeoff,92000,,6
+2026-12-02,ghost,26Dtv4a7haiHQI10e0mDJg,Thomas Scheller,200100,,2
+2026-12-02,ghost,6FlnhTAnvtLGV8mEZLGkBX,Faelt,126000,,5
+2026-12-02,ghost,2ExlksqshO8Lce70P62KN1,Charlie Oakfield,117500,,0
+2026-12-02,ghost,3qUyntPn9GxNrskcMrDaaQ,Joey Michels,199900,,0
+2026-12-02,ghost,3aUAZMBL4zv77IVgM3rMmv,Jasper Lynx,207600,,0
+2026-12-02,ghost,5HZyj5PKGDHT6iGBQDSTDC,Sam With Friends,112000,,2
+2026-12-02,ghost,1FxVcJX21nISmUFSvaE9fh,In Stars Above,127800,,10
+2026-12-02,ghost,3WH05EEkQ0VsQQ5rvn1shY,Fabian Lombardi,208600,,5
+2026-12-02,ghost,7B5DgVnyn7BhJ3gWxIWCYJ,Marino Calle,185900,,4
+2026-12-02,ghost,76JjyD3D3gmVw6h9Do2T2C,Lucian Byrne,308400,,5
+2026-12-02,ghost,46yZrE3PvsXkGFY6lE0EJ9,Milan Heyes,119000,,0
+2026-12-02,ghost,17pyV0hn7BcEd4esh9GvHX,Brennan Lynch,344100,,7
+2026-12-02,ghost,4VWgOACHzlk7bMcAeVpcmK,LarryLand,124600,,4
+2026-12-02,ghost,3qlVZpNlhxCVf5xIuDd7kL,Amsonia Star,660300,,0
+2026-12-02,ghost,1CiKilOYR8hGycGa1yxU53,Trenti,499400,,2
+2026-12-02,ghost,6nD5OttvcqKRwZCo91p0lR,Hawaii Rain,135500,,6
+2026-12-02,ghost,6JYtJJDafQm9bjAm5zRxbz,Mind & Body,110300,,1
+2026-12-02,ghost,2Y7k2YqDWE9s1eSuQlaWNi,Accuweather,112800,,329
+2026-12-02,ghost,3nGR9SAynFBCiRqx1NiU67,Pinetree Way,173800,,17
+2026-12-02,ghost,1FhDUTdr5dsdGbOIKiVmkD,Yùhé 愈合,96100,,14
+2026-12-02,ghost,0aW02sXtwKH8TEaJDPvg9N,Swedish Forest Birds,62400,,5
+2026-12-02,ghost,4w6WFLprJAqxXhKCWfxnHN,MKG Sound Library,128400,,7
+2026-12-02,ghost,3lPRLDLxH0H7EhjakuDNgP,When Doves Cry (FX),99900,,9
+2026-12-02,ghost,0c854X9smbUIbXTJLLdya3,Natural Awakening,42200,,3
+2026-12-02,ghost,2OSqVGR0G4PUJkOskabGEX,El Naturel,50300,,0
+2026-12-02,ghost,4aV5OhaaDktvyVsYUXUWsQ,The Land Seven,121800,,5
+2026-12-02,ghost,3bbyEDM22FIFzuaCTYFonZ,Drakir Nature,221200,,1
+2026-12-02,ghost,3hbAGbjrJ4esXMyjnzODz7,Nano Sounds,98300,,6
+2026-12-02,ghost,7cAoFd2D0GjQOI14qyK3xB,Aire Vega,75900,,2
+2026-12-02,ghost,0PJ6I5TXDRK4pmLuSfh33T,Wonderful Escape,147500,,67
+2026-12-02,ghost,6wwfROG3fnqz3jyGV3ngPQ,Creatress,559100,,5
+2026-12-02,ghost,6bKBTQOaODtyaHOJCnXMSd,Solis Occasum,32000,,1
+2026-12-02,ghost,6onIiLSkWuZJipFErBA0dk,Beyond North,444100,,7
+2026-12-02,ghost,50x44UHcyqCmA1INB7LcLI,Hinterländer,36900,,1
+2026-12-02,ghost,44wFi6rFvY5u6U69UNnwSr,Relaxing The Mind,54600,,1
+2026-12-02,ghost,0cNkXhcvWBfK1vKVAUC7Ye,Stellar Serenity,1200000,,16
+2026-12-02,ghost,3EBKbV8vGkaVfjF21qCb4g,Arlo Leclerc,546400,,9
+2026-12-02,ghost,35kdbaWQLDJudwBytHuiyW,Zephyrical,1500000,,27
+2026-12-02,ghost,4jmJxpfH7oYor0jsLOIAE8,Eumaios,395800,,1
+2026-12-02,ghost,3WIjOR36QpKStT6hfxguh5,Rannar Sillard,1600000,,148
+2026-12-02,ghost,3lLrkEwsCiOO1ON2vt7nNy,Calmia,367500,,1
+2026-12-02,ghost,1zNZgpcWzRGBIxYh815Mim,Orchestrate the Universe,2600000,,25
+2026-12-02,ghost,0dxuNGL2sY3z2qXzZ69ki2,Digitalis,522100,,96
+2026-12-02,ghost,4SveGWyOHZ04gIYWm5baRC,Lucent Fields,508700,,0
+2026-12-02,ghost,5Aac4kbP69VaMEt67lEiKD,Opaline Monarque,192600,,0
+2026-12-02,ghost,6LwcYWG1molG0KW2xwnPd2,Ever So Blue,460900,,308
+2026-12-02,ghost,5gHFFsg1nxyuK4dwL7eEpY,Universal Embrace,248600,,3
+2026-12-02,ghost,6T31mMEmlR4YDtVTQtpPyc,Antologie,252200,,154
+2026-12-02,ghost,3oRIhCYM75fKWEx2IQUPB0,Howling Winds,237300,,15
+2026-12-02,ghost,0aCbxLi0ypSIj30oAT4T3o,Johann Eder,806600,,60
+2026-12-02,ghost,1nYzeNQ4ub0ut3Zq4V88Yl,Silentro,204800,,1
+2026-12-02,ghost,34GCwt10cx3SKWmWbTgUC2,Hanna Lindgren,285300,,59
+2026-12-02,ghost,3GgQUiR9rcJjnnColZJFTz,La Luce,275200,,3
+2026-12-02,ghost,42o9XvYCWagpauD2sbHOPY,Nathaniel Rembrandt,342000,,6
+2026-12-02,ghost,3oBTUfwSCOhxSuhdXeN1c4,Awake or Asleep,307200,,6
+2026-12-02,ghost,0CAwGUfZRUjr3HZHOpqSkz,Calm Lecce,173700,,7
+2026-12-02,ghost,2FZAnYg9alDc7hUebvR9Ph,Sleepwear,150300,,3
+2026-12-02,ghost,3qRLSlgESj4F0kaMUOhpjh,Louis Everen,36900,,0
+2026-12-02,ghost,6Ei452Lp70QGEgTKGcAqUw,Adrián Úlfur,539100,,15
+2026-12-02,ghost,0KQn5sR0L1mcSUicDjMtiK,Alto Fernando,413200,,13
+2026-12-02,ghost,4CJJY9yn3HJK7nmGNWVQnb,Carl Bom,144600,,7
+2026-12-02,ghost,3bulcOxlxNQf6IsdtkZZ0R,Morlya,819800,,3
+2026-12-02,ghost,0WtC6Sw0FEuccTgMXoYQPm,Ambrosiae,239400,,18
+2026-12-02,ghost,0iwtwRDn1bcb5lbOsFfoFc,Atmosferion,137400,,2
+2026-12-02,ghost,6wbtOyum4TJ4XUJ6y6yTbe,Leo Dey,597600,,14
+2026-12-02,ghost,49Ud04JNy9nYa5qAd7Ulld,Vela Moss,102900,,0
+2026-12-02,ghost,7AmkawHusvlrAoWr90PZPP,Armango Bay,36500,,2
+2026-12-02,ghost,7nvOsk2E0bUlBJ0R4sakht,Ilumina,304900,,20
+2026-12-02,ghost,2VZTNKYLnhbnV3FwGJlp3K,Jakob Ahlbom,384800,,481
+2026-12-02,ghost,3AujDNtDjZiC9J72r13E3t,Zoeli,97600,,2
+2026-12-02,ghost,7KPMTEva2Ul6kWl0ddz7kT,IntoVerted,45700,,2
+2026-12-02,ghost,3qtgkLExW6jtJ0UeGTevy3,Deep Vibrations,78400,,11
+2026-12-02,ghost,26zGB9qZrnUkREvqTaddnd,Waves of Life,221900,,29
+2026-12-02,ghost,5zL5lmsaGzjnU7dn85w2bz,Evolving Stream,170700,,9
+2026-12-02,ghost,33e4XNrceV0ftUpzWWJWqS,Elijah Edwards,1700000,,5
+2026-12-02,ghost,1mgIUV85EI2dT8HQLhbecL,Elvossa,139900,,0
+2026-12-02,ghost,492hHpujOt6WZGWFSy2712,Mina Rojas,31900,,6
+2026-12-02,ghost,49HNtFHbhsCh56YvciuMVE,Lusunzi,200900,,1
+2026-12-02,ghost,5bYzD2YaRwu1jMrnao3Yxv,Mahyar,507000,,551
+2026-12-02,ghost,0vTq6p4BHWx0EQnecyGugw,Gentle Leap,559900,,0
+2026-12-02,ghost,4TmYC9ChYdsrhNwEKkKs2z,Sydney Woods,181400,,7
+2026-12-02,ghost,3ac7SLoq4Rbms8XZE0rdkA,Megan Wofford,872100,,240
+2026-12-02,ghost,3XcViLMjxgKWbdC7bBvHQd,Molnen,527700,,2
+2026-12-02,ghost,7dX6e3802RRNyF51kPwraU,Alice Cecilia,39000,,1
+2026-12-02,ghost,3CBEpst0ojgj2ZBmzDighK,Tooslo,394200,,20
+2026-12-02,ghost,3RdPsxA98stLNIsTZlfywe,captain dreams,278700,,0
+2026-12-02,ghost,10P2mhlgatKCJ8ddf15AO1,midnight swim,339400,,111
+2026-12-02,ghost,4v7X4rc6JkRwGOH6yvlANt,sweatsuit,204200,,0
+2026-12-02,ghost,6GEIDtnyP7xMniyDMGGDGk,Vague Memoir,192000,,0
+2026-12-02,ghost,77peTL3rXZCTebbHNcM3e2,Faded Amber,198200,,4
+2026-12-02,ghost,3We2SFbH59mXg6D42TPhWJ,Lama House,166100,,705
+2026-12-02,ghost,47AYObaLEm9QiTcfz3u7M9,Alida Sørby,23400,,20
+2026-12-02,ghost,5YNgVaI5vgMjBLel7QShBe,LUCHS,246400,,393
+2026-12-02,ghost,34hmgPKKRJX6fvkosRxDO7,August Wilhelmsson,91000,,619
+2026-12-02,ghost,6Jkxik23CyCBIj3rKlflPn,Hushed,66800,,
+2026-12-02,ghost,5dDn2NkprqEkypmRzyAtPt,Martin Gauffin,36700,,91
+2026-12-02,ghost,74m92HtAJpU0X1B8h54RIr,Luwaks,50300,,453
+2026-12-02,ghost,0cXv4l0iCzhQrRljsAQyQW,Twelwe,24300,,86
+2026-12-02,ai,297mB3xOXz7lxYcIY6Ur5E,Henry Flower,981600,,21
+2026-12-02,ai,2CPIZDGSe0zORQADHqFIAY,Dozy Duzzn,487100,,12
+2026-12-02,ai,3vzJueN7TkCtYpz1myVmDU,Dontcry,1200000,,1777
+2026-12-02,ai,6G1DuBWZgQr5KZQaMf6pTK,Yohan Allen,6900,,5
+2026-12-02,ai,54QJEyinWyUHt4oyeYhnGZ,Der Laufende Meter,14,,0
+2026-12-02,ai,2HnzHLy6N3v8egi2chpYmN,De Santtis,6700,,
+2026-12-02,ai,6lkRrftBwcTxN0zczxKyoR,HRSCH,12,,0
+2026-12-02,ai,6cTh9I5sOkOV5bgNzwXf5t,Infinite Lake,2000,,2
+2026-12-02,ai,7hfc4eBpLg4RmJ5GRTaoS8,NeonNateElectronicGroove,526,,0
+2026-12-02,ai,6IN2FdUb7jpxSlOyx7D9Wk,Olivia Grey,3900,,97
+2026-12-02,ai,2bquevuMEG6O6uO4pYjZNA,GRAND MANITOU,31,,3
+2026-12-02,ai,5kmvF1pZSniB1dh3IWPLgy,Devyn Cole,1800,,8
+2026-12-02,ai,2yeVyQ1cRzbHvMlnhPa5mA,Velour Static,0,,0
+2026-12-02,ai,04KukyCGwGzV7OphBeN5qa,J Bumi,4200,,13
+2026-12-02,ai,2ZBwVxwxKAuft5pHp2p1GH,Indira,46600,,1487
+2026-12-02,ai,5S6A3m3ZGiYmcJnolX2pXA,Aish Wave,2800,,12
+2026-12-02,ai,4MJwA5qIA8G1G2ImlMjUm6,Cynoxx,324,,1
+2026-12-02,ai,04NpeCZAa5pR7ciShcQFGS,Jacek Aiowski,0,,
+2026-12-02,ai,2ne3yYZIkMXR87IyjToAG6,Echo80s,6800,,25
+2026-12-02,ai,2d9XVOWp1qrKQcPcL0TuVe,Stemloos,1500,,4
+2026-12-02,ai,1TykEctW4oMQNrn9mpXH2s,Samoawave94,6900,,
+2026-12-02,ai,5OGgqs2jGmgFOf5TdozBGO,Ervero,1700,,6
+2026-12-02,ai,6cn214noneALN1zE8FMxvT,Valarian Odinson,51,,0
+2026-12-02,ai,368WfT2s7BtyBatpmoLUSY,Melody of Wings,7400,,10
+2026-12-02,ai,7rl1B6zl98m2YdgRS3QV22,David Pomeroy,38,,1
+2026-12-02,ai,03BMToLQ0lxzP5DKVqYKLB,River James Wolfe,1800,,
+2026-12-02,ai,6mJ0pkJFu12Z36buqfULJB,Jay Billings,24,,0
+2026-12-02,ai,638hui3ZAFgaxuEz5rgm0D,Ichygo,1700,,7
+2026-12-02,ai,1VNIUoSZr2rs8gNPjU0r2N,Christian Clifford,2,,
+2026-12-02,ai,1ntIh12RSrTKUyIXDDKqh6,Dreist&Frech,41400,,130
+2026-12-02,ai,2A561LkjmIx6P5noiWc0EI,Saré Noir,483,,0
+2026-12-02,ai,4E159wjlHQZ1zYXdWrJgxj,Dj Spidey,5,,1
+2026-12-02,ai,56XqTQzZbLurDaKIR5u15y,The Universal Frequency,1600,,3
+2026-12-02,ai,2uT7w5Vj4z6WKhb20d4wB8,not that dad,8,,0
+2026-12-02,ai,3pld6E5WCuXMwJ3ggdhYDL,Lilo Sky,207900,,48
+2026-12-02,ai,2vHRrCTyH0DTd7STtG97rj,Senâ Miran,617,,1
+2026-12-02,ai,6Ywi2M2xS11x5wCj4c0Vmd,COLLECTIVI SUMUS,1300,,1
+2026-12-02,ai,4KFa6709WO2U0SagLdraVx,Nord Raze,2000,,14
+2026-12-02,ai,6H3veYGEHLsgp9IcCtziJU,NOVA RAY,315,,0
+2026-12-02,ai,4l81nfcc2x7vjH2RtK3xlo,Aion Voice,3,,3
+2026-12-02,ai,6tYCbRtpuchAzsD1pQFzCW,Ola Gospel,12200,,4
+2026-12-02,ai,7EYTEaBpeF9dgwhD0ANYvp,The AI Country Station,3300,,12
+2026-12-02,ai,0aQIDTPcriuloM2dTbkqOE,Grace Unveiled Music,1000,,52
+2026-12-02,ai,3FSoBo6WhcxPRd9YyukA93,Echo Outpost 11,11,,0
+2026-12-02,ai,1zV38ouhyBDW46QqgAj0Wf,WarthogSCL,8,,0
+2026-12-02,ai,23StYTzTSerExnVfLBYq0a,Cosmic Science,3,,0
+2026-12-02,ai,4AjX2Mn3l5k6GJvuaIW85D,Jason J.Rivers,4100,,5
+2026-12-02,ai,1VrnounLJTKWGVml6ZZ3v1,Jonathan miskelly,7,,0
+2026-12-02,ai,0tuO2DDZTKEQ6t6RT47WKH,JERRY'S SOUND ROOM,651300,,2357
+2026-12-02,ai,2AGXIcikgWNBA4VZu0jdST,Wave Arrival,0,,1
+2026-12-02,ai,6dj6ebz0NaMbzb200vqArw,YVSK,0,,0
+2026-12-02,ai,11zuRCYlTs2SdmYFTZVqQc,Albert Klee,73,,1
+2026-12-02,ai,44OrH69WLBP5QNT8oE0apD,LISTNN,11,,0
+2026-12-02,ai,65pTyNcelOJjhO01QxeUbO,An Errant Bullet,0,,0
+2026-12-02,ai,4zrAUqBMBaklE4KlsC9yuM,KunuRex,7,,0
+2026-12-02,ai,6oUMNHGrSiCvHQn1DdH70u,Housenatic,149300,,414
+2026-12-02,ai,6bCeONg9k0wB4U8VDoPcBE,Kaliopeta Raul,0,,
+2026-12-02,ai,1Er0IBib2tAGgVmNL1Gsvd,Sekret,13000,,643
+2026-12-02,ai,6CSNYl0d6XcPiq2J1P7JYI,DJ Synthromancer,562,,0
+2026-12-02,ai,1dpfJJ7kUFNtxRSOUJvXZw,Artem Bojko,16800,,8
+2026-12-02,ai,667ao7i0OV9CIddsucAVnG,Decayed Souls,1600,,255
+2026-12-02,ai,32P9ahs9MsdPNyjLCmZD5q,Kavina Ladean,8,,1
+2026-12-02,ai,2ctHzjppLqhUsw3PP86Uyz,Savage rizz society,4200,,1
+2026-12-02,ai,5hpQ8Zn2TvQbf5c5TI6Msb,Marlon Bennet,44300,,5
+2026-12-02,ai,3lfa03Ri2hq4oLj8tNxw22,BlessedBulls,11,,0
+2026-12-02,ai,3v84ZN58majMkV1adnQJkn,Duane Scuttlebutt & The Fog-Town Five,8600,,5
+2026-12-02,ai,0JROCTt8nQa3AD2P0vlX5r,Larek James,15500,,10
+2026-12-02,ai,6P9lwcytwCDZyR4kInKYS3,Padraig Greene,28,,2
+2026-12-02,ai,6v4OQX2920ZKeJ0aYieHuS,Frezee Grand,359,,6
+2026-12-02,ai,0wTyyWm2jmPMxs0j52gXtR,Anadolu Rock Official,2200,,11
+2026-12-02,ai,1I2Ngw6clUqLmd0JBijjf6,Pomipomi,1500,,22
+2026-12-02,ai,2xtaXPOGItA0zpY5Eht3wK,Silk Groove,1600,,0
+2026-12-02,ai,7HMWwvzyFYCIl2KkwGFQR6,Steelix NEW,1100000,,27
+2026-12-02,ai,7pir7W98JXhv4I7zYLUaSr,Aria Byte,24700,,80
+2026-12-02,ai,0nXYxiS5VC7eoz5YR986oS,A Shrine to Failure,5600,,
+2026-12-02,ai,6JfrichEI3wkI5CDClsTjr,Velvet Meridian,0,,0
+2026-12-02,ai,7C0nWAPqKEnjoaeZt55SnY,Crescent City Collective,86400,,0
+2026-12-02,ai,6A8qm0PPLu3zPL2w7ZF8gB,Runtime Studios,167,,4
+2026-12-02,ai,7tNnlYhxJeZv04CKkJhLLV,DjTexx,54300,,38
+2026-12-02,ai,28J2NLFuDmTpkAZM8ExH2Z,Kid Icarus,37100,,109
+2026-12-02,ai,1L80ayVstvMih3nnJv9fmp,Can Bulut,0,,2
+2026-12-02,ai,3i3OHf6ud0045HcTrcDqhM,Calixta Melissa,0,,4
+2026-12-02,ai,74ueqajp2YJD3I5aH1RIKw,Tambayan,1700,,3
+2026-12-02,ai,6cXplueiAqW1xyBlv8qyOC,Reverstorm,1700,,6
+2026-12-02,ai,1MAPg6VDGvEiXLas1QmF8L,Coco Azul,228900,,12
+2026-12-02,ai,6qoxMWK7ilpcyLCkC3YLm7,Кабак на двоих,808,,0
+2026-12-02,ai,6eg6gaL4UIUCRwcBe09Gxh,TJ^2,437,,0
+2026-12-02,ai,44zsVhmhrC1CcckYWtedO0,Eufonia,2600,,138
+2026-12-02,ai,6hXyRBVjBZ6PaBwsa1k82E,Nebula Breeze,4200,,130
+2026-12-02,ai,3kPLfJqiTu6KZUlJOBBkXf,Barış & Damlalar,68000,,14
+2026-12-02,ai,2odpj9TVts9E3YqdPFfuIr,DANIEL PAZ,1000,,3
+2026-12-02,ai,4n5hTHNjQqt6Qn4itGJVaH,Disco Fala,66300,,14
+2026-12-02,ai,6KXbhWzMaPrD82QIp6kQTm,John Lindasson,110,,0
+2026-12-02,ai,6bmHwapdVkl8LMts4cKBms,Velvet Rebellion,6100,,45
+2026-12-02,ai,6Y0zaYeELi4vbutta3NlWt,Damion Seraglio Bond,4500,,
+2026-12-02,ai,0NxNwtVjq68neXy7m8VHdy,Golden Riot,2100,,2
+2026-12-02,ai,26ZIXI3pJFMxL8jTaeioJS,Mojo Stratos,33,,0
+2026-12-02,ai,0JsH4LbYe3HPDyXZXjINO4,Dominick Leclerc,23,,1
+2026-12-02,ai,3FQLu7BMryxg6WbxR9OiD7,Crimsoneyes,244,,0
+2026-12-02,ai,3GAufKQEtbrhQq90vuPD1b,Remington Taylor,1500,,3
+2026-12-02,ai,37gzdsaJmKYkvl7Z7Ye6MB,Cain Walker,29,,2510
+2026-12-02,ai,0pkYrNCx4j2Qk0t73cG42k,Teddy x,265,,0
+2026-12-02,ai,66iRXtLQbPVHOMlCVEoM7c,Kingslove,96,,1
+2026-12-02,ai,6H7ZKwzsMm0OJDWLBbTJT1,MILOFLOW,17,,0
+2026-12-02,ai,1LEmR8siZ8xTb6Zc6KrlLa,ALIVE GROUP,556,,1
+2026-12-02,ai,3LJXhfbIqt6QoLdiDdYoj2,Nayom,1800,,0
+2026-12-02,ai,6U7bHX2WqXIbUEYjv6ckcQ,Greg Paul,2900,,17
+2026-12-02,ai,7GDOoEVUe0ErzRBNc0jCOW,Jason Heinen,163,,1
+2026-12-02,ai,3MmqE0HQ44YwN3p40JUPnF,萧屿,16200,,0
+2026-12-02,ai,3E75hcRWYiDfmttZAFUlVz,DocꓘerTroИ,0,,0
+2026-12-02,ai,2SSVhKCweV4C7ZImHtmNBM,Naiya Solé,25800,,89
+2026-12-02,ai,3rwFIh7UXSxwCGpSNbtRi5,BurnerBoo,638,,1
+2026-12-02,ai,2BO3d3fj17uFCVHYwn97w4,RIPRHYMES,8800,,12
+2026-12-02,ai,4FN3aJtUnaMP07UVuyHmuP,Andrea Scarsi,10,,0
+2026-12-02,ai,5T8Vnxk7AfvfmZwmjoyI0H,one thing,2,,8
+2026-12-02,ai,0MXTbSvmj5W2OfKIsZDM6A,IR1S,147,,7
+2026-12-02,ai,0Z5JBhcvO0NjfYk89lkVTg,Cris piac,2,,0
+2026-12-02,ai,3lEGBkNp6scKHXFvTt9yWi,Cimmeris,10800,,44
+2026-12-02,ai,2b6YamU0Q8DWxsoG2PiO9H,wlfbby,582,,0
+2026-12-02,ai,5bskfv59d094EATqK9qSBi,Nuvia Lofi,1,,4
+2026-12-02,ai,5gima7bKIpVKUEZa8MsJmv,Vaelissed,19500,,76
+2026-12-02,ai,6mCfdOPuYcMn5amYJ107HH,A Song and a Pint,10900,,43
+2026-12-02,ai,5nSke9sjkRl7R6CN1covVO,Olga Belau,187,,0
+2026-12-02,ai,24dhr6CmLP4XvRM9VQlucL,Dayana Zviarovich,7200,,8
+2026-12-02,ai,1XJakVFeFd535FkP36qCSg,Panda Strike,1900,,8
+2026-12-02,ai,4W7hRFCoOvGNQtpWzHpt9q,Nala9,1,,0
+2026-12-02,ai,4fRxXIL0VVKweGmmaPPLIH,CJ Antz,61800,,16
+2026-12-02,ai,3aqrx4kAkdwGG2AIytYurA,Djyonimusic,1,,1
+2026-12-02,ai,1ScCNrJGUS94wD3aWuimtl,Liam Horse,456,,0
+2026-12-02,ai,0WjHyNjqj3Cqjk4IOvo7iJ,Jens Hesse,113,,1
+2026-12-02,ai,6rTITSJuZSPR9bD72KA62U,AI Massive,6,,0
+2026-12-02,ai,6RXLAUd8srIKrF6Ep2VgMm,Slwcnz music,29800,,2
+2026-12-02,ai,38W6uaXoCjG3CV28qJLfJd,Everflyte,72,,0
+2026-12-02,ai,2M1D1zbKZxWcAkaTTe63Vy,DJ Monster,139,,274
+2026-12-02,ai,4LySvkKfCnM5YkAX1F5zpf,The Silver Sound,13700,,37
+2026-12-02,ai,7GLs2Jp9WuJlGbj5KYYrhr,Zary Dream Creations™,4000,,0
+2026-12-02,ai,3rhDDMPryjo51z54FRGMzv,Leonard Davis,0,,5
+2026-12-02,ai,2gGOdZmD6SgS5NYvtkwnOk,Unbothered Cameo,90,,1
+2026-12-02,ai,4gBwQAa8yLoP8JmNOGZz40,James Gauge,8,,
+2026-12-02,ai,1oy6ZRUDP9X5Tm3ez5XIUV,Kang AI,88,,1
+2026-12-02,ai,3IIqu8tNUDqtmAGiJ4BfaP,Sax Street Jazz,0,,
+2026-12-02,ai,3xHUyxYpGd8HIUvCoSvlxp,The Unc's,1000,,
+2026-12-02,ai,39LxgrSn62v904tVEc0pD4,Thyla,16200,,257
+2026-12-02,ai,4IwaFuqya1j1llAMLS9j9y,elloyello,12,,1
+2026-12-02,ai,2EpOm6fDui9t1X4oXv5IY8,Riviera 303,48,,0
+2026-12-02,ai,3j3914S5I8qNF7oAuat1KS,Nova Solé,98100,,130
+2026-12-02,ai,1shHLRM69G8KydUMzQwkZM,Kyto,15,,16
+2026-12-02,ai,2aoMCW2VySEft8UediKi3Q,Jazz Nouveau Project,43200,,3
+2026-12-02,ai,3hBNTafzQv14lZaoCOa5nI,NAYA ZYÁ,5100,,13
+2026-12-02,ai,0R8vFaxIObSIGv7WtormTS,Flashfall,3500,,4
+2026-12-02,ai,5Zs0l7mjX90hUVWiO08j3E,Keith Reid,994,,22
+2026-12-02,ai,2kzYxRlizKl4XKk2piAsWA,@melissageurts,5200,,9
+2026-12-02,ai,44rp4PYq9plvCWWN75Frlo,PHNYX,149,,8
+2026-12-02,ai,2JYzymC2T0AG4RaPAiZ5Ea,Hirdens Ed,7400,,10
+2026-12-02,ai,170gw62qvsEXZlzQqE1PZa,ChillCoast,11,,2
+2026-12-02,ai,3rseAF8xxKb3O8hxQI0qpt,O'NXXLL,48,,0
+2026-12-02,ai,5oYdom3dS1BpToit14B9GT,Velvala,1900,,24
+2026-12-02,ai,7EWzLATBPbjU4PHpHo1NzP,CITRON8,7,,38
+2026-12-02,ai,3D9ym4jzPHqxEFQSwqxCxu,StrangeMinds,10,,0
+2026-12-02,ai,4yGnyrNBVwKanOaT2eSPaa,Cengiz karakaya,5100,,3
+2026-12-02,ai,2mRFOetRJL9maxhyEKbqRW,Nova Rae,1,,2
+2026-12-02,ai,5MlG9IL96nYF58A8jsYu9D,Puppet Spider,3500,,18
+2026-12-02,ai,0IlJu9H8qlLd0czPaMDiwJ,Xavi Rivera,308,,0
+2026-12-02,ai,2oXqrUuU2YrhJ2FVQ1LcXs,Xaras VII,3,,1
+2026-12-02,ai,5ujf9Socwvhq3JQISy3SuH,ILL SOUND COLLECTIVE RECORDS,229,,0
+2026-12-02,ai,1I3whUpIkMLTIDkEaETcHe,abscond,7100,,15
+2026-12-02,ai,2IVISkdUAXvYDofkRRKRbS,RODOS DEEP,1200,,
+2026-12-02,ai,7a46np2BYbFVqMi3EqicKs,Praise Panda,10200,,12
+2026-12-02,ai,0dAhjZyuighqTYTo9RYaK3,Angelical Voices,9900,,11
+2026-12-02,ai,1cFZHTJNLCTD6onjMtDR4O,FINESSE,0,,1315
+2026-12-02,ai,7ruHjYqhIwhuE61M8AweG8,The Softest Tones,2500,,11
+2026-12-02,ai,3VxmfdymRTc9GQwiJVBTqB,KAMALDEEP SSANDHU,65,,0
+2026-12-02,ai,0IsffihTqu6j6NHcpMbkhB,Lapudas,25600,,29
+2026-12-02,ai,4boG3w9z8jByjn0nMlF0q7,Boone Carter,1100,,17
+2026-12-02,ai,6VD2EFuZAvLCIRx8N3sKaE,Eugenio Ferrara,4300,,13
+2026-12-02,ai,0WRdR5OBXWtkOHZrOsf5Zq,МАЯК X,134700,,35
+2026-12-02,ai,20Y9X4BO7Xv2vhPNTftDht,Midnight Groove Ensemble,214700,,5
+2026-12-02,ai,4cwQ5zvSv1Qgy0oYqPjMeR,Jack Sax Czadu,1000,,0
+2026-12-02,ai,60SaZG6XmjoEHPNuzVkZ3a,Archive 7,0,,0
+2026-12-02,ai,1FJlepTxHmPA5QVEwoFplL,Echospace,2000,,209
+2026-12-02,ai,5AQjd17jJVi7hN1JGAps0b,Faunara,477,,2
+2026-12-02,ai,7BbmxrdbrwnMTbXUHzdAs6,Madison,1,,2629
+2026-12-02,ai,6dxwUjsPKiBz2m9HPbezTp,modululu,1900,,8
+2026-12-02,ai,0JBUbLn6R9jygRWEobFc06,FreqAttack,0,,
+2026-12-02,ai,5Vm9qohZIFSMqSktitEhhW,Kas06,9900,,6
+2026-12-02,ai,7ivGYHduxGR6xYQPQjcH27,CODI,1500,,47
+2026-12-02,ai,6x9EOnNUNiFFCpAkbj1TOP,FJAREN,419,,8
+2026-12-02,ai,3Z9Ul0347DLZhunS1lUF3T,Isabella White,16,,0
+2026-12-02,ai,3Xdk1lyRi6jHSKBRBglSWP,NatelectroGroove,524,,0
+2026-12-02,ai,373GP8hYwmGpqxueVxw0u3,RiffRod RocManiac,555,,0
+2026-12-02,ai,5dWfeq28VVYWhpQuhQT70S,Liras Crimson,2100,,180
+2026-12-02,ai,4CWfLkPlBt7sx04o3Em1qJ,Adelia Rucci IV,18800,,164
+2026-12-02,ai,4IUcGMBmx8ExtTdJAcQpeH,Revolution Films Music,76,,0
+2026-12-02,ai,5XT6ilHUxcFMcJixieW8HN,Adrian Sky,13800,,26
+2026-12-02,ai,4t6QGHe2mfGsBMNx6gdBD1,Midnite Foxx,1,,0
+2026-12-02,ai,0450gNkdnNXSfrOpOSJ2Zu,LUFS,6600,,5
+2026-12-02,ai,1e4DnGa0OGM8ossDovAcr5,LO PUEDO TODO TODITO,24600,,1
+2026-12-02,ai,3mBHdVz4ZS4zW6mGTNiv77,Nursery Rhymes for Kids,357,,1
+2026-12-02,ai,4x5P2z0sqOvhjpYkH1noNI,Popi CK,2,,0
+2026-12-02,ai,5MyWq3EOcjhXvPhixO9h3a,Independentmusicart,12100,,84
+2026-12-02,ai,2LQa7ZcSsmG2aGgAMJ0i7x,MYSTIC PILöT,5,,1
+2026-12-02,ai,5GEYhzlAD9cGmqChh3LL5w,pepo.,27,,1451
+2026-12-02,ai,2Tg3afx0SQNjHlGf03GKa4,杨一一,15,,0
+2026-12-02,ai,0ZHM1itNJyOZWENkb40aHd,Olivia Luna,166200,,28
+2026-12-02,ai,2JrU6MLcdRRr6CLIvLqsyp,Tanty,939,,3
+2026-12-02,ai,1MOgdiIHntCD2rALhco7zo,Rhett Blood,186900,,9
+2026-12-02,ai,3zsLk1qxp2m5WKee25RaJo,NAXY CHILL,0,,
+2026-12-02,ai,3vwyzblDC2zTyZvd5FNUda,Trudi Herr,21,,1
+2026-12-02,ai,4Cj3hwwUnl5f0pt9aI0NWc,Hallowed Icon,409,,265
+2026-12-02,ai,1NeXhlq6kXzroDv3bvwZ8J,Vailedmoon music,90400,,144
+2026-12-02,ai,48kzARY8hOfsPseG9ayGnL,When Night Ends,6,,0
+2026-12-02,ai,7idOABF84gBH37gAgxff1R,LyricDreamPulse,347,,1
+2026-12-02,ai,118r9o3ADRJ1IH3HmDYXHj,Savage & Sensitive,307,,6
+2026-12-02,ai,1JnW6Up0V8KvD0D956mHQ7,Josefina Pacheco,13,,1
+2026-12-02,ai,4gE6x4bdqTr6hkLHvDokLE,Mike Babineau,45,,0
+2026-12-02,ai,2pq09iwmfVQDOok22Cubdk,Western Plains Radio,19800,,28
+2026-12-02,ai,2aOA5eiiw3Et3JlRt27T0G,Living Dxxd,26000,,45
+2026-12-02,ai,6fuL2MO1psFbnuKWygJAKj,Ryan Rox,2800,,3
+2026-12-02,ai,3J4ShygknDU2z3rV5uX3SG,İsmail Kaçan,201800,,32
+2026-12-02,ai,1ZQcHgnFZybewb8NncivQI,Eli Rudd,7400,,25
+2026-12-02,ai,6BrXZmPuHwQAuR5Hmx4n8I,Gladiator,20,,6558
+2026-12-02,ai,2ZTZy5gInIqs66SEEy0ptE,Fart Orchestra,188,,0
+2026-12-02,ai,72d1oBNyOh8leRyWRLpyMk,Hot Chicks & Cowboys,367,,3
+2026-12-02,ai,41frQ8CUx23xEOABFQ3hDA,cory larson,3200,,25
+2026-12-02,ai,3cdX6r3uN3nutYgwl9SMUc,THATGUYBANX,0,,
+2026-12-02,ai,1M7dsxMrxfOPJq3SrARqam,Ai_Grogg-Janne,0,,
+2026-12-02,ai,1OtaRRk0YDp3RMQAuKTqsY,CHUN LIANG THAI,0,,
+2026-12-02,ai,0WI4eqlA4Fb0b4WCtEwDg9,Jaws of the lion,9400,,14
+2026-12-02,ai,5kRUsMo8M0LSzp2Oi3cApF,crispity,30,,1
+2026-12-02,ai,1MumkDTggWynLx1tGpP2UH,Mizo AI Covers,62,,0
+2026-12-02,ai,0oD2FQkf9jXhv81j3TxZG4,Ambitiøs,25700,,14
+2026-12-02,ai,3iIwxJMRS0DslXytzDnYe9,Inuba,1100,,1
+2026-12-02,ai,5GrIyG4pa9G5UcP9cYp0Vl,GLOWTIDE,29400,,4
+2026-12-02,ai,2izgSLm0zWUYIK4K2ZBE1w,DJ L'Rythm,3,,0
+2026-12-02,ai,2yAr7ijLDeLTase5fC8xGl,Voice of the Holy Fire,72,,0
+2026-12-02,ai,2qWVEzcvhmti7t7muMWKS0,Mile Alus,1500,,0
+2026-12-02,ai,2riQmDxLL2coVv2VNGb3wu,Paisley Rayne,904,,0
+2026-12-02,ai,71Q2VsfCKFQPPhA1TsHXg4,RedFactor,2,,0
+2026-12-02,ai,27oneELA1cTFA8ZMN6poyZ,NXTNGen,3100,,7
+2026-12-02,ai,2CmXOGzIxK1vAlwgacgiwB,Cheap Whisky Therapy,2000,,0
+2026-12-02,ai,2yzM1TuqN6Cf2MwpLgfZTi,Rafael Monteiro,7100,,16
+2026-12-02,ai,3IsFqrE3Ju0UKZ9xTTqHbJ,Beats By Alice,8200,,3
+2026-12-02,ai,7czThvgOrHtfEHwbw88Vbt,1960 SoulClub,24500,,40
+2026-12-02,ai,3Txx4F7d9gzJOfelCcndIZ,Ezekiel Rise,38700,,9
+2026-12-02,ai,13IRJjrp0nvuXEDCUcaGbG,La dolce vintage,3800,,11
+2026-12-02,ai,3FTJvF4btcEybE5OVJYp5f,Jens Teupel,0,,
+2026-12-02,ai,70OO5cfhhcLLhkQbFn7fig,PASINO BAND,755,,58
+2026-12-02,ai,4TZlXFHUGnGA1dKmkWmPjs,Amber Glove,5,,0
+2026-12-02,ai,7yRdtlCqseHctBZLoRiQbm,Lab do Groove,54300,,135
+2026-12-02,ai,50KVmtoEOE8SclhYFF089A,thatneverhappened,13,,0
+2026-12-02,ai,36FRaHKzS6hTCyvJQkdlj5,Risen Sons,13500,,46
+2026-12-02,ai,0zGGq91Hn0y009IrQ2XddK,deyvi promocion,215,,0
+2026-12-02,ai,588g5sLmXxcJr9enpJLHgB,Patra Trapp The Writer,5500,,11
+2026-12-03,ghost,0ONdCbjGiaB27gxgkVIXOA,Cherries & Daydreams,617125,2834,11
+2026-12-03,ghost,2Ff5fskK03fTHwGrVLsgum,Rymdklostret,436702,885,0
+2026-12-03,ghost,0HPh00ISxiQekmxr2HlXzR,Nómis,492541,945,429
+2026-12-03,ghost,31pLNmCY9ScYFahS0Qa448,Tranquil Oasis,504934,2099,11
+2026-12-03,ghost,2ZgkqMJtaEzlPnzjbCDCmD,Eden,385908,3181,49974
+2026-12-03,ghost,4blTYEYufm69zg2U7ruiDm,Perseus,320531,976,2820
+2026-12-03,ghost,5R94UWYAFjIr63RarbNjoV,The Still Hour,815252,900,6
+2026-12-03,ghost,4WPCpYGEKs5yshn2wETIDB,Josef Briem,269263,1767,12
+2026-12-03,ghost,3qlgqxDHj9GWSJdehvjdvn,Chuncano Echoes,82532,3,0
+2026-12-03,ghost,022cJbaCBNtsSCnEAVyvGG,leony,485514,903,56743
+2026-12-03,ghost,7rDI2DTZpZryRfJoZiI4WG,Under The Zodiac,221159,1379,4
+2026-12-03,ghost,2HyEvRdpjC6Ek9cLlLof0X,Imber Sun,247229,2036,32
+2026-12-03,ghost,5GXKQgbYHVdRFSznRp5trz,Gargantis,124170,154,0
+2026-12-03,ghost,5JyFRzPQGznfw306BwrIQ3,Nocturnal Wave,207261,115,9
+2026-12-03,ghost,2VW2Q3lQuVRFjgjf1mXytU,AtmoLife,155581,859,0
+2026-12-03,ghost,1q8BMvpVO3pN4Ade7BWFaj,Cijon,62290,68,4
+2026-12-03,ghost,6eYxiT77eQd7oXo4pSfrHg,Lush Hush,187168,935,1
+2026-12-03,ghost,5D2aedk5p3rkUVfU4c72uR,Theo Ember,455646,1339,0
+2026-12-03,ghost,3ZfzatnOpZk7jV2TeN76if,Far & Beyond,205123,2275,22
+2026-12-03,ghost,3TWTiNgImxMkxL8gHtFTwk,Foster Zeta,141050,896,0
+2026-12-03,ghost,1QdVMaHym56IirhxqEVUFT,Aurora Bloom,149073,863,12
+2026-12-03,ghost,0oVZk6gliDbT4nxhOA3tuJ,Deep Club,138853,1488,7
+2026-12-03,ghost,0pcVy4l3REi7JxDbLrZ37L,Roots and Recognition,207370,4063,99
+2026-12-03,ghost,4E2EFjXVHxVxOZBe2rd7Xl,City Whisper,125115,1057,1
+2026-12-03,ghost,6KnknNIJOqJZzBiooVpN3R,Andrei Mizi,650220,866,0
+2026-12-03,ghost,4UvYi8W3Tfi1FOeLN6rHZ7,Blake Hollow,545941,262,3
+2026-12-03,ghost,7nseZgS00tkLotjF6GbGrt,Eigil Leuc,861679,2218,2
+2026-12-03,ghost,6pYzoU8lYhRzfHPGAJkVe6,Elio Esyro,493849,877,0
+2026-12-03,ghost,1xefND4JiYjKNKPGc7ng1I,Jan Holdsworth,441831,935,0
+2026-12-03,ghost,1aFyYtWuM93IdxGavrItde,Alfred Either,354500,864,0
+2026-12-03,ghost,4elUDNmdnkDoBslirNXZf5,Aubrey Lo,477103,1635,4
+2026-12-03,ghost,0RVOnkqRPANxZjA0PWhY6t,Sander Von,400298,1733,0
+2026-12-03,ghost,6JeXMlnFz7QX1JMYomiXuU,Joel Moin,279762,1060,5
+2026-12-03,ghost,2HITDeV1KHvOpkWy95Rv9t,Felix Brightwood,969661,1147,12
+2026-12-03,ghost,4mcRi26s1KUkHVFcD3opEY,Carl Kaleo,410658,911,0
+2026-12-03,ghost,3DkwuBQlbF81WFD2hhmkPR,M. Ljungström,473576,1211,13
+2026-12-03,ghost,06N3WADuJNqKvKeX0XQgoW,Slow Journey,725762,1203,16
+2026-12-03,ghost,3YPvZWXdCmGaEVkMoCFYML,Forsintha,230030,300,3
+2026-12-03,ghost,6PCsXNlCd3Nvo6zzGr5aEm,Joel Holm,360661,14,0
+2026-12-03,ghost,5riJ5eF94qvL94CjaGCfB5,Casmo Rivers,131944,28,0
+2026-12-03,ghost,0Kr5kE9OFqjufb7gRkDBz0,Jon Hailey,496316,244,20
+2026-12-03,ghost,0ujRZGpEtaJmcwBS1DRybq,Ethereon,748246,82,32
+2026-12-03,ghost,7yYEiQ59ecj1ZaKyse42Tc,Lunabae,363879,39,0
+2026-12-03,ghost,2w475xthfIP9cwGqBUqfSG,Pitouu,155603,303,5
+2026-12-03,ghost,3eeSa3zp3YbPqRhpq39eCh,Ljusvara,483770,790,0
+2026-12-03,ghost,3crlQoae3kpZFKLtSCxrnM,Crystal Fragments,189148,2735,42
+2026-12-03,ghost,5cfE9JeRgAvl4pj2PY60hF,A Place Of Solace,183882,470,47
+2026-12-03,ghost,3s1vSYK2eb5fflFHezIbUh,Valante,396956,10564,363
+2026-12-03,ghost,1nWniKVaY64039kcA7kfRj,Luminary Night,1520847,658,4
+2026-12-03,ghost,5Q3USAuNC7NpbhO9JqN2uK,The Nightgate,578283,435,0
+2026-12-03,ghost,2SdRLr197dzDytBbZe5RZA,Crystalsong,210413,634,19
+2026-12-03,ghost,3RRjbAYUzANb74qkNyT7vF,Ookean,1806896,6256,80
+2026-12-03,ghost,5YvhcITTw5wtc05jMTFCoR,Novera Rae,1043550,974,3
+2026-12-03,ghost,7velK5j4c1vTfJLItteMBm,Author S,639586,1285,2
+2026-12-03,ghost,3ho5RtJG5r5HUTsUC7ZLSN,Olivier Lupin,1108002,1748,17
+2026-12-03,ghost,2JG4r9snKhqze9RGKeGEvh,Nova Issue,1181989,3831,9
+2026-12-03,ghost,4KeiTFOQUfYZW2T741yGFt,Chalka,970055,1170,4
+2026-12-03,ghost,4X7C94aG7ctqFboeUcc1Q1,Benjin Blund,1514905,3597,37
+2026-12-03,ghost,6kprss883ebiMmbGqz4ZMe,Ljusnan,1981273,2481,6
+2026-12-03,ghost,6kXZd2PVpbPLWi6P0QQeQ8,Noah Moon,1078201,2597,7
+2026-12-03,ghost,2FJo0qMTC1O0a3ggZGg43q,Meleira,656476,847,0
+2026-12-03,ghost,2HSVcnAqGg1ex9LpptPSuS,Subaura,894173,861,0
+2026-12-03,ghost,7tVx3YEKyoSaM7CcmlneBc,Joseph Sai,1076633,1537,49
+2026-12-03,ghost,0Il8fx16KHOeF6EdGdCgE6,Sleep Advisor,1167760,3799,11
+2026-12-03,ghost,4UwrBrYrSp2qXLwXWGc57Q,Hazel Day,1013640,1051,4
+2026-12-03,ghost,30MbBEUSCsD7Na1UHEXTge,Nocturne Sky,533882,842,0
+2026-12-03,ghost,1i1prvKQoU8d7eTrRHIMtO,Andreas Gidlund,957086,1080,25
+2026-12-03,ghost,53xh7BAl56yKW1LrqaLqdq,Nouvelle Marée,727668,677,8
+2026-12-03,ghost,4jCJXUMoxVJn5ZVYMxLwnV,Marc & Friends,392275,992,12
+2026-12-03,ghost,6dLMos1sm6vC0KWbloaCXb,Chris Memento,662784,1182,11
+2026-12-03,ghost,7b5QwOkTlJ9LVWJfofwAWV,The Southern Belle,531540,1422,31
+2026-12-03,ghost,1BCVRgDP3dwqtZYOeyfc9O,Atlantis Noir,236315,28,0
+2026-12-03,ghost,3K1jFkuCruS7nx1GbWvH8E,Joe Wilson Trio,562430,869,4
+2026-12-03,ghost,5bL2hXMTtmocrHU3BqsZ4U,Gabriel Gonzalez,1382116,1260,146
+2026-12-03,ghost,3k192xFg0O2XEadJQZJ10N,Shay Walsh,601203,714,11
+2026-12-03,ghost,4dSiNMDfIlI3qwNuAlk4dZ,Old Town Trio,466264,992,11
+2026-12-03,ghost,6tFpLOLeaW3EmB3r8VEMok,Tim Franks Trio,515344,1555,20
+2026-12-03,ghost,6BLANsh44CPzD19TF0X0Et,More than Jazz,284115,1891,33
+2026-12-03,ghost,1lfkgC6uwLGN8qsvoaRgzT,The Bob Davis Group,343825,896,12
+2026-12-03,ghost,04m8qKALJROziTgfvAI2RY,Yax Keyon,403569,1333,8
+2026-12-03,ghost,1JTy0YhsNLQmQZlvWSHsCg,burdee,186964,8,0
+2026-12-03,ghost,19CFTUceuR05zEVPmMa1Ld,general groove,418955,17,20
+2026-12-03,ghost,72Gb3H2siajreDrN35NFW9,Samuraj,280814,990,66
+2026-12-03,ghost,2Rk61CyoOspxmquOokKRNI,mr. regular,405873,836,4
+2026-12-03,ghost,4i29Lf2vHDzbCPrkdP3uoM,Nostalgique,323951,776,58
+2026-12-03,ghost,7K52AJqMzOyGW6ImM0w9yQ,88keys,263120,979,6
+2026-12-03,ghost,4tNyN7hR3q6ESP7sM8ZzQf,Elpida,132709,836,58
+2026-12-03,ghost,0GrYGtQAFpelrSk5bBQ7Dg,Mark Rich,131949,1206,7
+2026-12-03,ghost,7tsp47BEDJSjYQB0YaDV52,Hi Hat Henry,269859,1154,23
+2026-12-03,ghost,4V0Cgq9L5jRSOTcDVZgABQ,d'Addario,224636,369,83
+2026-12-03,ghost,0gOMLuuQAYeuZZxFsS6AcO,kdj_77,226338,178,0
+2026-12-03,ghost,3dRsGVKzOLszqIM2I9Xhtf,Gooee,360247,943,25
+2026-12-03,ghost,2tUWdnMothLxACGOxca5Nz,Trish Lupin,263317,353,7
+2026-12-03,ghost,6XiXz5Vit02rmpr0M9SzMG,Cmd q,402670,1040,43
+2026-12-03,ghost,6quCxsPM8fOxowmqOx5j93,Dylan Sitts,327619,29662,1185
+2026-12-03,ghost,1DDkZGlHuj5FFsrieyvsHW,dozeoff,92571,219,6
+2026-12-03,ghost,26Dtv4a7haiHQI10e0mDJg,Thomas Scheller,198805,310,2
+2026-12-03,ghost,6FlnhTAnvtLGV8mEZLGkBX,Faelt,129274,447,5
+2026-12-03,ghost,2ExlksqshO8Lce70P62KN1,Charlie Oakfield,119310,162,0
+2026-12-03,ghost,3qUyntPn9GxNrskcMrDaaQ,Joey Michels,197551,195,0
+2026-12-03,ghost,3aUAZMBL4zv77IVgM3rMmv,Jasper Lynx,204753,120,0
+2026-12-03,ghost,5HZyj5PKGDHT6iGBQDSTDC,Sam With Friends,110564,327,2
+2026-12-03,ghost,1FxVcJX21nISmUFSvaE9fh,In Stars Above,126807,240,10
+2026-12-03,ghost,3WH05EEkQ0VsQQ5rvn1shY,Fabian Lombardi,204637,953,5
+2026-12-03,ghost,7B5DgVnyn7BhJ3gWxIWCYJ,Marino Calle,184270,574,4
+2026-12-03,ghost,76JjyD3D3gmVw6h9Do2T2C,Lucian Byrne,312098,633,5
+2026-12-03,ghost,46yZrE3PvsXkGFY6lE0EJ9,Milan Heyes,118201,94,0
+2026-12-03,ghost,17pyV0hn7BcEd4esh9GvHX,Brennan Lynch,342526,494,7
+2026-12-03,ghost,4VWgOACHzlk7bMcAeVpcmK,LarryLand,123355,283,4
+2026-12-03,ghost,3qlVZpNlhxCVf5xIuDd7kL,Amsonia Star,665087,72,0
+2026-12-03,ghost,1CiKilOYR8hGycGa1yxU53,Trenti,500664,408,2
+2026-12-03,ghost,6nD5OttvcqKRwZCo91p0lR,Hawaii Rain,135012,486,6
+2026-12-03,ghost,6JYtJJDafQm9bjAm5zRxbz,Mind & Body,110509,606,1
+2026-12-03,ghost,2Y7k2YqDWE9s1eSuQlaWNi,Accuweather,112917,814,329
+2026-12-03,ghost,3nGR9SAynFBCiRqx1NiU67,Pinetree Way,172332,1674,17
+2026-12-03,ghost,1FhDUTdr5dsdGbOIKiVmkD,Yùhé 愈合,99578,1689,14
+2026-12-03,ghost,0aW02sXtwKH8TEaJDPvg9N,Swedish Forest Birds,62232,582,5
+2026-12-03,ghost,4w6WFLprJAqxXhKCWfxnHN,MKG Sound Library,128289,1178,7
+2026-12-03,ghost,3lPRLDLxH0H7EhjakuDNgP,When Doves Cry (FX),99147,600,9
+2026-12-03,ghost,0c854X9smbUIbXTJLLdya3,Natural Awakening,41954,190,3
+2026-12-03,ghost,2OSqVGR0G4PUJkOskabGEX,El Naturel,50440,1074,0
+2026-12-03,ghost,4aV5OhaaDktvyVsYUXUWsQ,The Land Seven,121686,541,5
+2026-12-03,ghost,3bbyEDM22FIFzuaCTYFonZ,Drakir Nature,222377,567,1
+2026-12-03,ghost,3hbAGbjrJ4esXMyjnzODz7,Nano Sounds,98323,907,6
+2026-12-03,ghost,7cAoFd2D0GjQOI14qyK3xB,Aire Vega,76372,309,2
+2026-12-03,ghost,0PJ6I5TXDRK4pmLuSfh33T,Wonderful Escape,147403,3686,67
+2026-12-03,ghost,6wwfROG3fnqz3jyGV3ngPQ,Creatress,558854,1695,5
+2026-12-03,ghost,6bKBTQOaODtyaHOJCnXMSd,Solis Occasum,31935,107,1
+2026-12-03,ghost,6onIiLSkWuZJipFErBA0dk,Beyond North,441948,930,7
+2026-12-03,ghost,50x44UHcyqCmA1INB7LcLI,Hinterländer,36742,295,1
+2026-12-03,ghost,44wFi6rFvY5u6U69UNnwSr,Relaxing The Mind,54627,292,1
+2026-12-03,ghost,0cNkXhcvWBfK1vKVAUC7Ye,Stellar Serenity,1180248,3737,16
+2026-12-03,ghost,3EBKbV8vGkaVfjF21qCb4g,Arlo Leclerc,543906,578,9
+2026-12-03,ghost,35kdbaWQLDJudwBytHuiyW,Zephyrical,1537435,4196,27
+2026-12-03,ghost,4jmJxpfH7oYor0jsLOIAE8,Eumaios,397274,18,1
+2026-12-03,ghost,3WIjOR36QpKStT6hfxguh5,Rannar Sillard,1586012,6442,148
+2026-12-03,ghost,3lLrkEwsCiOO1ON2vt7nNy,Calmia,374217,15,1
+2026-12-03,ghost,1zNZgpcWzRGBIxYh815Mim,Orchestrate the Universe,2580017,2892,25
+2026-12-03,ghost,0dxuNGL2sY3z2qXzZ69ki2,Digitalis,524355,533,96
+2026-12-03,ghost,4SveGWyOHZ04gIYWm5baRC,Lucent Fields,509205,33,0
+2026-12-03,ghost,5Aac4kbP69VaMEt67lEiKD,Opaline Monarque,198913,12,0
+2026-12-03,ghost,6LwcYWG1molG0KW2xwnPd2,Ever So Blue,466120,14726,308
+2026-12-03,ghost,5gHFFsg1nxyuK4dwL7eEpY,Universal Embrace,247799,280,3
+2026-12-03,ghost,6T31mMEmlR4YDtVTQtpPyc,Antologie,251732,4625,154
+2026-12-03,ghost,3oRIhCYM75fKWEx2IQUPB0,Howling Winds,235422,355,15
+2026-12-03,ghost,0aCbxLi0ypSIj30oAT4T3o,Johann Eder,799807,3199,60
+2026-12-03,ghost,1nYzeNQ4ub0ut3Zq4V88Yl,Silentro,198515,203,1
+2026-12-03,ghost,34GCwt10cx3SKWmWbTgUC2,Hanna Lindgren,287475,2336,59
+2026-12-03,ghost,3GgQUiR9rcJjnnColZJFTz,La Luce,275617,167,3
+2026-12-03,ghost,42o9XvYCWagpauD2sbHOPY,Nathaniel Rembrandt,333173,435,6
+2026-12-03,ghost,3oBTUfwSCOhxSuhdXeN1c4,Awake or Asleep,306375,390,6
+2026-12-03,ghost,0CAwGUfZRUjr3HZHOpqSkz,Calm Lecce,175122,176,7
+2026-12-03,ghost,2FZAnYg9alDc7hUebvR9Ph,Sleepwear,150287,573,3
+2026-12-03,ghost,3qRLSlgESj4F0kaMUOhpjh,Louis Everen,37129,4,0
+2026-12-03,ghost,6Ei452Lp70QGEgTKGcAqUw,Adrián Úlfur,538768,575,15
+2026-12-03,ghost,0KQn5sR0L1mcSUicDjMtiK,Alto Fernando,411527,437,13
+2026-12-03,ghost,4CJJY9yn3HJK7nmGNWVQnb,Carl Bom,147527,19,7
+2026-12-03,ghost,3bulcOxlxNQf6IsdtkZZ0R,Morlya,804347,975,3
+2026-12-03,ghost,0WtC6Sw0FEuccTgMXoYQPm,Ambrosiae,239833,1442,18
+2026-12-03,ghost,0iwtwRDn1bcb5lbOsFfoFc,Atmosferion,138921,187,2
+2026-12-03,ghost,6wbtOyum4TJ4XUJ6y6yTbe,Leo Dey,597545,193,14
+2026-12-03,ghost,49Ud04JNy9nYa5qAd7Ulld,Vela Moss,105023,53,0
+2026-12-03,ghost,7AmkawHusvlrAoWr90PZPP,Armango Bay,36380,193,2
+2026-12-03,ghost,7nvOsk2E0bUlBJ0R4sakht,Ilumina,304633,379,20
+2026-12-03,ghost,2VZTNKYLnhbnV3FwGJlp3K,Jakob Ahlbom,384212,16084,481
+2026-12-03,ghost,3AujDNtDjZiC9J72r13E3t,Zoeli,96447,118,2
+2026-12-03,ghost,7KPMTEva2Ul6kWl0ddz7kT,IntoVerted,45615,121,2
+2026-12-03,ghost,3qtgkLExW6jtJ0UeGTevy3,Deep Vibrations,77943,404,11
+2026-12-03,ghost,26zGB9qZrnUkREvqTaddnd,Waves of Life,221273,583,29
+2026-12-03,ghost,5zL5lmsaGzjnU7dn85w2bz,Evolving Stream,169845,472,9
+2026-12-03,ghost,33e4XNrceV0ftUpzWWJWqS,Elijah Edwards,1718315,1983,5
+2026-12-03,ghost,1mgIUV85EI2dT8HQLhbecL,Elvossa,139357,3,0
+2026-12-03,ghost,492hHpujOt6WZGWFSy2712,Mina Rojas,31770,200,6
+2026-12-03,ghost,49HNtFHbhsCh56YvciuMVE,Lusunzi,200152,292,1
+2026-12-03,ghost,5bYzD2YaRwu1jMrnao3Yxv,Mahyar,503162,647,551
+2026-12-03,ghost,0vTq6p4BHWx0EQnecyGugw,Gentle Leap,559628,162,0
+2026-12-03,ghost,4TmYC9ChYdsrhNwEKkKs2z,Sydney Woods,180815,295,7
+2026-12-03,ghost,3ac7SLoq4Rbms8XZE0rdkA,Megan Wofford,899382,7692,240
+2026-12-03,ghost,3XcViLMjxgKWbdC7bBvHQd,Molnen,526182,86,2
+2026-12-03,ghost,7dX6e3802RRNyF51kPwraU,Alice Cecilia,39059,24,1
+2026-12-03,ghost,3CBEpst0ojgj2ZBmzDighK,Tooslo,394551,712,20
+2026-12-03,ghost,3RdPsxA98stLNIsTZlfywe,captain dreams,279586,60,0
+2026-12-03,ghost,10P2mhlgatKCJ8ddf15AO1,midnight swim,338818,93,111
+2026-12-03,ghost,4v7X4rc6JkRwGOH6yvlANt,sweatsuit,208656,14,0
+2026-12-03,ghost,6GEIDtnyP7xMniyDMGGDGk,Vague Memoir,208814,9,0
+2026-12-03,ghost,77peTL3rXZCTebbHNcM3e2,Faded Amber,197456,137,4
+2026-12-03,ghost,3We2SFbH59mXg6D42TPhWJ,Lama House,166625,10744,705
+2026-12-03,ghost,47AYObaLEm9QiTcfz3u7M9,Alida Sørby,23289,931,20
+2026-12-03,ghost,5YNgVaI5vgMjBLel7QShBe,LUCHS,244464,20417,393
+2026-12-03,ghost,34hmgPKKRJX6fvkosRxDO7,August Wilhelmsson,91354,31718,619
+2026-12-03,ghost,6Jkxik23CyCBIj3rKlflPn,Hushed,66685,10292,
+2026-12-03,ghost,5dDn2NkprqEkypmRzyAtPt,Martin Gauffin,36525,7278,91
+2026-12-03,ghost,74m92HtAJpU0X1B8h54RIr,Luwaks,51011,8543,453
+2026-12-03,ghost,0cXv4l0iCzhQrRljsAQyQW,Twelwe,24023,2758,86
+2026-12-03,ghost,0mQskyOm143f9LT371ux2U,Morgondimma,1046631,2149,65
+2026-12-03,ghost,7vf8OYI2mqT5j58B6dK8my,KEI NATURE,184183,1427,12
+2026-12-03,ghost,4xrxBC3PuUnnlziFfHdvYJ,Foora,608812,330,1
+2026-12-03,ghost,75pnTZQozf5CtkbWxmUtCf,Joyce Trio,630759,850,14
+2026-12-03,ghost,0wZ9TiIXE76xXjZUUbVmN7,Calil,1720858,5012,280
+2026-12-03,ghost,4hTrnME7WOKqbnIfRiu01m,Wilfred Fredig,352650,272,1
+2026-12-03,ghost,624bnI8CyQTzYDFICtmHTN,Alan Ellis,51766,7114,64
+2026-12-03,ghost,1eQxk3uFftcKvRvxc6KvbR,August Sands,554990,1214,3
+2026-12-03,ghost,2TqnggQ9LjdAR1GBHhUcZ1,Alvaro Siesta,413888,164,6
+2026-12-03,ghost,6iOvRGmfeqxfjqNRDboCsp,Kuyenao,174396,64,0
+2026-12-03,ghost,79hIyTprTNhtNGjYBW42s1,Tristan Axvall,1207060,1466,6
+2026-12-03,ghost,6Q43Skxi3s0lux1BZuTZnv,Karl-Erik Trio,1112950,1902,21
+2026-12-03,ghost,0mqyygSn1RlqnfLsUqOjCh,Kit Sutton,215518,834,10
+2026-12-03,ghost,3hrpVisxCnVzRPdXg4K6EL,Haruna Fields,380071,415,5
+2026-12-03,ghost,74hvVWKEz8DlYrkKrE97TV,TELEKROME,117912,583,3
+2026-12-03,ghost,35P36DZtjEMEP2KOO9759M,Shaman,712199,6497,71920
+2026-12-03,ghost,4EEGhKKHmkHT31LAlDnXfb,Yonder Dale,78363,6841,164
+2026-12-03,ghost,3h6h9sKnuag3EateK306Ew,Martin Landh,44976,8158,197
+2026-12-03,ghost,0bcsH2FSusCuTAZ8aAgbJV,They Dream By Day,34120,10843,349
+2026-12-03,ghost,2INFUFmTfDlGW021heaq4k,Jón Andrisson,1311410,195,0
+2026-12-03,ghost,3APfshfvEFD5G5vkZGvObg,William Edessa,1167819,2489,23
+2026-12-03,ghost,6fGGglYJY8D22eJtcjgg8S,The City of Birches,314969,1904,18
+2026-12-03,ghost,5FIDlggUrA2hkb9B1MGdK0,Eric Rowland,447463,2258,43
+2026-12-03,ghost,4Na5KNSDTg543P1FMbaAMk,Mandevilla,430111,2141,43
+2026-12-03,ghost,0i7Yh2vJ2r5pMEMUjgntGL,Ballroom Jazz Collective,446018,1342,14
+2026-12-03,ghost,0d2oMUkzD4I5It0MFXNVpb,Shayla Sereno,305051,273,4
+2026-12-03,ghost,2p9DbVZjPWxDe9o716M43d,Rex Miller,317932,317,0
+2026-12-03,ghost,50RQSrhyCEESbROELBFA3r,Hayden Phoenix,118028,144,0
+2026-12-03,ghost,3jvUqMMZqE3OeiBy7lsaG3,Neo Si,938349,889,6
+2026-12-03,ghost,5eFO9GqXr6CFXygAtUlxGa,Spacetiming,2257301,583,1
+2026-12-03,ghost,2bqAlaRiT91dCQ7KMGnP8i,Gavin Luke,445113,49250,1621
+2026-12-03,ghost,5kCSdIBChGo0GjOEuyjb40,Cristoforo Giordano,113659,647,5
+2026-12-03,ghost,14VSkhVnQy04O8rEQdsyCC,Zane Cassidy,394261,981,23
+2026-12-03,ghost,3SDNlIofTaP7JPLmq0KnYW,Lumen Sonitus,724538,565,12
+2026-12-03,ghost,1hYkH9ClWy5ZfmmTTntt2K,Fabio Secci,69280,203,3
+2026-12-03,ghost,4pYUORZCLABNwtzn9kezVd,Peyote Level,663478,317,4
+2026-12-03,ghost,5aL7sOIxn0GV0JoFGdONT6,Silver Maple,123825,13130,
+2026-12-03,ghost,3D56Nhiz0aTRqx4z0qs9jb,John Andre,38776,315,44
+2026-12-03,ghost,2cOdd5qCI4APHYIfwOXges,YON,304423,610,141
+2026-12-03,ghost,0axEcnxjPL29xOVtOW2RSN,Pete McMurray,215212,1010,2
+2026-12-03,ghost,56X80M5Y0Icft2QDuES047,Woodries,137454,22,0
+2026-12-03,ghost,4mZVOEyscSE2MEbntY11c3,Indra,1457876,2770,11108
+2026-12-03,ghost,1s2VXzYMLAHNVLNohNAmQy,Space Access,120407,1238,267
+2026-12-03,ghost,56QSJQc6Jik15NGJDHk4UH,Emberwaves,434131,1066,5
+2026-12-03,ghost,02tTUqtZibCAHjNa0VR1v5,Thyyphoon,421849,412,8
+2026-12-03,ghost,6FAxdDhWeswbCrRh4Peerp,Serenity Within,102320,1075,7
+2026-12-03,ghost,4BgMskNNvTm3R0amoQs2eD,Yume,96744,202,364
+2026-12-03,ghost,5G70OWQLpkb6IXJU1ut7E1,Wanderer's Trove,74060,3187,109
+2026-12-03,ghost,0jffXLYJMz2VeBonnuICk3,American Legion,24715,1766,29
+2026-12-03,ghost,1Ab0nibox49aGAaiQ7EnjR,Martin Klem,65195,3144,102
+2026-12-03,ghost,1MAWnTflOv030XKHfNxUl4,Sunfish Grove,23423,1157,69
+2026-12-03,ghost,1NhLgbEEqvx0lMETdA9uWz,Herman Lundblad,69816,127,1
+2026-12-03,ghost,5FMPCZsQPH2NtCGxYXAF2K,Tim Firth,283332,651,30
+2026-12-03,ghost,5EQs9AqQh02dx0JLrmVwWV,Fabin,84976,114,7270
+2026-12-03,ghost,0j3jW3YwTwnn46zLTuWNhq,Red Ripples,408295,86,4
+2026-12-03,ghost,2ADOcw9Ra8kN4CVAMhOqgw,Hatchlings Calm,534504,270,7
+2026-12-03,ghost,3zPEKgYbraip77EsVefCbd,Erastox,180770,588,3
+2026-12-03,ghost,5Oj3bW1BamBPQQveuX6o1i,Heddwch,104131,955,21
+2026-12-03,ghost,0kAuGd32wX67fzHjIJtSWn,Heal Divisions,155138,683,10
+2026-12-03,ghost,2Fx9aKfhce3ziCJlAgM58w,Fjordyn,593056,411,7
+2026-12-03,ghost,4ecpTLtCqe62hwHasUcfUY,High North Trio,701778,1155,16
+2026-12-03,ghost,57UeAcyqrdUXJlNLqXFtIF,Willowdale,566851,832,18
+2026-12-03,ghost,0WnF3BShlFwy0QbTza5jda,Noel Duvall Trio,346793,64,0
+2026-12-03,ghost,1Vor0rs0uaRKRuimiXWd92,Tiril Brandt,416604,496,13
+2026-12-03,ghost,0k4UL5tOqUHXxJpxM4Wyae,Baker St.,820003,1377,18
+2026-12-03,ghost,0PQJ8CW64ZpCQTXIWvpkUN,Isac Solo Trio,1008421,1205,13
+2026-12-03,ghost,72pfIIbH2JQbShGyx4c7ri,Astoria Three,242207,1802,34
+2026-12-03,ghost,1hyKcLTz5pzxyla8DxNTcs,Carl Bagge Trio,516015,2826,26
+2026-12-03,ghost,7297VsEKnQhcbuXvB3GJ68,Eddie Harper,420757,1830,25
+2026-12-03,ghost,10yIBprceJrz7GP0BkENlg,Baxter Williams,505152,543,19
+2026-12-03,ghost,5puwAFDyA8ztu2yucgdWKY,The Central Park North,533190,1394,41
+2026-12-03,ghost,2MGL4XU2LCJC47c7VvSwuE,Jobii,262050,19748,751
+2026-12-03,ghost,107WzwlsOTR6Nxnw2kPHd3,Matt Large,126016,9408,1019
+2026-12-03,ghost,5mWkhlLhHU9FKT8vU8lBIR,Dusty Decks,122526,8264,288
+2026-12-03,ghost,4D8x1OO5HeS7yQaSoSbAc6,"Sarah, the Illstrumentalist",76635,27102,794
+2026-12-03,ghost,4rhZUbGllLmyrhbB9g2ZbX,Timothy Infinite,250424,8900,396
+2026-12-03,ghost,2H7d3jFAzn7cP11A1c37en,Frook,66638,4554,142
+2026-12-03,ghost,5NaaHKhCjBsIbSRh96NuzA,baegel,231972,6250,193
+2026-12-03,ghost,1osICWXY83SgstzleOrG3m,William Canti,26518,1,0
+2026-12-03,ghost,6E6ZVCiRYmdbc6Y1Ujgxnm,Isaac Valero,27285,219,0
+2026-12-03,ghost,2T0jucohOQ58uTtQR66BhK,Lumo,432144,558,79
+2026-12-03,ghost,7zVXfjqG8yM5gVp8WLab5s,Epiphonema,712002,786,9
+2026-12-03,ghost,4R7xSJpwf9IsrGzUYNpyz0,WOS Project,178566,381,0
+2026-12-03,ghost,4qtNIq9FnFG0UYLN8eMIp3,S. Key,78621,450,1
+2026-12-03,ghost,0wv2UcMaagFUFqzqbBW7za,DreamDrops,657124,460,19
+2026-12-03,ghost,3MNXmvXsz12M9aeI4w6qqE,Four Winds,542094,891,45
+2026-12-03,ghost,2hxzpIVNlctBSHKs4aUZkP,Aurise,109811,612,3
+2026-12-03,ghost,6zyjNEfUOGjqpWNy4ZXt5Z,Hydrometry,771502,1089,2
+2026-12-03,ghost,0S54IVxCmJNc6FN8wLIC5v,Apollo Vision,462161,242,3
+2026-12-03,ghost,7qZK8mnemfBOD9VVjRxB1Z,Way Beyond,2121888,1353,81
+2026-12-03,ghost,5Z1hoAJ3HE5peZejeQP2as,Dronia,483216,237,4
+2026-12-03,ghost,7qvvsAZAERVhX0qJ1kq6In,Angelo Garnier,150615,298,5
+2026-12-03,ghost,0Srt4bBej7bpUZRcgHNl3V,Moments Of Divinity,351396,1169,19
+2026-12-03,ghost,5HNWBc46bpwk0Aa5klthkQ,Bon Vie,121809,2968,118
+2026-12-03,ghost,1JWRuM0jwY2GwjWbCoMKCv,Visual Flow,304392,327,11
+2026-12-03,ghost,3RMsxLGaCe4mvHEzJER31q,Universal Balance,259843,1378,63
+2026-12-03,ghost,1gvxDQsvlrjtrW7FotD6GA,Lorin Peyo,18050,14,0
+2026-12-03,ghost,0tx1OsY5NW97YUXLoxroYf,Soren Cudero,8919,14,0
+2026-12-03,ghost,7po4TJ1QMZKbyDo7iJZ84B,Emile Frost,45696,3,0
+2026-12-03,ghost,1gD9cydWC0yCBMG8Bn6tau,Valter Soll,438348,905,8
+2026-12-03,ghost,1MIy4clJ09eOtu2W7wcC7T,André Dívou,407924,607,10
+2026-12-03,ghost,06bxyT4bXPZaKsInaJ75UL,Carluccio,612096,2266,12
+2026-12-03,ghost,2ksX8LpXsieaLFvEJK5aY8,Northvale,21958,29,39
+2026-12-03,ghost,7bMCx1XzOM2Bb6XTk2sHKf,Aerian,199114,3300,95
+2026-12-03,ghost,2mCQyDE74XqEsxiYgZnpnL,Tiam Aref,65983,81,0
+2026-12-03,ghost,22v0hyVYFwW9gLflr83IF8,Mind Explorer,133820,1112,28
+2026-12-03,ghost,3H2cJb9BM31dAoETDvzosL,Amfora,70917,286,33
+2026-12-03,ghost,2pY8g248PiBjPTclQxaL0S,Cénter,225593,316,195
+2026-12-03,ghost,1p11ASxd4v3ZAMkYgMtxOK,Free Arrows,84028,236,12
+2026-12-03,ghost,5eGdL4dsdzRs93HIWxtn5I,Niebla Valley,64946,136,18
+2026-12-03,ghost,4AxST7mawxtkURrDeHSe7z,Chrastigel,23622,393,9
+2026-12-03,ghost,100QpEbfbYFTY7RKL4zko0,Taeda Trees,59228,328,7
+2026-12-03,ghost,1gfLjawL26XCWfHI8lyi5B,St/llar,43378,292,3
+2026-12-03,ghost,6nDHxcxzE1HEYG9PYmuVQW,Faux Moon,798274,322,1
+2026-12-03,ghost,7ufKbXQTJ2WVnEbsbTo5iJ,Monduen,696704,922,3
+2026-12-03,ghost,4Dc1j8HIqC0y6uSG8Gnk1T,BlunD,721273,600,44
+2026-12-03,ghost,3yO4gt9FGhJNeaeLbxIVTQ,Stellar Voyager,1078700,339,4
+2026-12-03,ghost,59ieTikhHdyJM2qTN7HmYD,Aiyden,146301,341,4
+2026-12-03,ghost,1ue5TobfrOLU2bnR0slyHY,Albert Lockwood,59103,193,4
+2026-12-03,ghost,4S6bYPPOxQPs9hSnUBbGBN,Martin Landström,613482,7594,219
+2026-12-03,ghost,4CaTfk4pRkpA8A9gXamYg2,Wendy Marcini,226244,6011,122
+2026-12-03,ghost,4uWu7kqFidRgiqrLM5x1Vu,Vendla,941534,6903,122
+2026-12-03,ghost,0QDLHVdGZpRfw01CpFIoUZ,William Claeson,141738,1110,28
+2026-12-03,ghost,6wf5DKFK08Qx5d11LNhesK,Helmut Schenker,135739,2397,90
+2026-12-03,ghost,6CLuGSdrVoVKbBkuwjNXOw,Anna Landström,195171,2842,61
+2026-12-03,ghost,0BqBNOQfrBTClJMq6n03Mf,Ron Bladworth,602438,745,4
+2026-12-03,ghost,4vPiZNfnHqzN52FOn38BEv,Trevor Kowalski,522194,21982,871
+2026-12-03,ghost,1Gt39QnTBTndeyiJ5SO04q,Amaranth Cove,209453,12561,431
+2026-12-03,ghost,1yLIaxyVkZnLMXhfRSYEjV,Johannes Bornlöf,789577,67146,2228
+2026-12-03,ghost,14elbOcXjl043MKBKQuGPS,David Celeste,254277,10876,274
+2026-12-03,ghost,2thIq9dFmnfUClzXEjDIMr,Ebb & Flod,93227,10052,348
+2026-12-03,ghost,2P6DMnuFgtU6UWuxTcF5nU,Ave Air,50335,3951,145
+2026-12-03,ghost,0xe3AMjZeR6z3g4O6Vppjq,Ooyy,318490,84810,4528
+2026-12-03,ghost,2OwJF2WEhmKtWxPqeJEcM0,Mhern,6433,736,92
+2026-12-03,ghost,6E5CtHXk5zbfF6bmi6oVAE,Qeeo,20656,3097,193
+2026-12-03,ghost,5pyw44qmgQLHns7uf9WuzM,nothanks,43432,1244,73
+2026-12-03,ghost,3UKaTOMvInYrOVb2SXiO9v,Nebulae,7813,1251,102
+2026-12-03,ghost,4wNM69xY7xVOi8WK46t4tT,Magnofield,20154,1284,74
+2026-12-03,ghost,3AihmaPi9Wr3O7z578f6mH,Dye O,123257,9763,366
+2026-12-03,ghost,1Ns2CQv733eYFITrIHvW6Z,Chill Cole,126221,6530,177
+2026-12-03,ghost,1oobYLromCfJh2nx8pfZiI,Mar Vei,88884,6014,162
+2026-12-03,ghost,0Ps5DnlC0rpFlmpmZrYVoq,Civet Cat,20835,1563,39
+2026-12-03,ghost,3y4uq4TWyejft9xWsofxTp,Gregory David,53805,4567,162
+2026-12-03,ghost,2Al01GKqZ47q0irdqBXMQr,Nick Osman Trio,296566,1216,39
+2026-12-03,ghost,3vnHJt1VixhKHJ0b8IhwIy,Andy Luma Trio,736697,823,8
+2026-12-03,ghost,7Bv1SZbrpTYQixKfQgCzsI,Maiwan,80816,6693,168
+2026-12-03,ghost,0VCoyPtLDeOvxwvHeCX7Jx,Harvio,33300,2414,100
+2026-12-03,ghost,2GW7BMmmFwI0cDvop6sOWg,Cora Zea,35611,4583,516
+2026-12-03,ghost,52aNlSHCVEwAQnlcSrvaFa,Mid Knight,5040,421,33
+2026-12-03,ghost,4kPhoYOR3WPjkyBiKshxRV,Biddy Sullivan,18357,1225,28
+2026-12-03,ghost,12Lj4bvVL57SoslmmpalNU,Forest Gold,650676,1558,25
+2026-12-03,ghost,21LZfw4Vbw2vL75y6aJF8j,The Flax,116563,1056,21
+2026-12-03,ghost,5ogO48IG4KEeiAwFTJ8nCf,Oakwood Station,491985,9072,
+2026-12-03,ghost,257NeKIWsdypZxr0j4xnOs,Ennio Máno,355526,8624,152
+2026-12-03,ghost,4ZYbpwVc8LNfM1FL4t6BHI,Nocturnal Spirits,225922,5768,
+2026-12-03,ghost,5o7GNcXboXqTegTrAYHERs,Almost Here,257202,3807,112
+2026-12-03,ghost,2RmEoDzAVo3AKLolGZ1Uss,Spirits Of Our Dreams,39557,4693,
+2026-12-03,ghost,1Pee2ETMZW5ZH3mVgdrf4A,Akio,245290,1070,105
+2026-12-03,ghost,6DZHD4qSGUFPJVZZARcJDY,Saginaw Society,249504,985,29
+2026-12-03,ghost,0lEDIqg3LH3JQ9YoFMJAIn,LaSalle Street Trio,504746,1958,35
+2026-12-03,ghost,0M2jyp8P5yTxQcdPyCdDkM,Lo Mimieux,147332,9544,264
+2026-12-03,ghost,2tb72keD7ZfOudHYldg84Z,Escape Velocity,81195,317,112
+2026-12-03,ghost,5nyQvoStR6vrrev0Ns7TWq,Eoforwine,68147,419,5
+2026-12-03,ghost,0lr3HvPDYgtn6MehyHf4Hh,Alexander Valentine,6815,312,12
+2026-12-03,ghost,5Ew1humnVO2uALMyV8OB1h,River Foxcroft,61909,3747,121
+2026-12-03,ghost,4yDeKWRVpzrrzuqxX5bxgV,Sierra Loves the Moon,68384,18,0
+2026-12-03,ghost,1U6qKU6BSASFb54OOKP3bq,Beyond Observable,521320,2114,12
+2026-12-03,ghost,6qAas9yPupFktSVPPYebnU,Kristian Hart Trio,360833,827,22
+2026-12-03,ghost,2YCz7aHoRoAZ435UDLOKOs,Justnormal,25478,6717,225
+2026-12-03,ghost,6d1bmKQyB8OJWCOJJPCkVT,SINY,38087,7038,233
+2026-12-03,ghost,4fzhFLI71Hrc3ONAwaiK4a,Julian North,18378,16,0
+2026-12-03,ghost,3W5apiMDqy6v6ai4tP3SkX,Ani,773819,1685,351
+2026-12-03,ghost,26X0Ocj0KS2Ie6dZHz7A9L,Njarka,54417,37,0
+2026-12-03,ghost,3XGVKlRSkuGWbqonldnI65,Bladverk Band,189067,6620,228
+2026-12-03,ghost,6CK2nmnsqef5YFU7ckNTqH,Aiyo,226986,10947,430
+2026-12-03,ghost,5kiu9L1QtCQJCIwQrqzsDG,oomiee,47242,10718,383
+2026-12-03,ghost,7g0KymGegEPhis87m1lWWm,Squiid,47218,6124,245
+2026-12-03,ghost,18Ti7RNlLFKqb9WRv9m9K0,Lovren,2717,697,39
+2026-12-03,ghost,3aVBcpmnQdDOo6atNVvk3L,Uygar Duzgun,5591,1044,43
+2026-12-03,ghost,31WBcBz5f7Od21JVn20Ajn,Giants' Nest,113538,10600,534
+2026-12-03,ghost,3MK71khOrqZwGpyfYzwKXR,Jones Meadow,394047,14907,565
+2026-12-03,ghost,0UW01dCiAd1W6RkX7yWSbb,Jon E. Amber,32530,3528,80
+2026-12-03,ghost,56GQPPkhPG3G9LgFEo7Ae6,Vincent & A Secret,12029,2829,48
+2026-12-03,ghost,1ra1CeoAhMOYZunkNRDvwp,Emily Rubye,13358,4931,90
+2026-12-03,ghost,3DZCw9pq9uA8YvordxZa4i,Ortio,672323,193,0
+2026-12-03,ghost,3xoLUBE5kWiGDw1Dgp8Fcf,LVTA,175421,1323,7
+2026-12-03,ghost,31DhMA96nPz7vdNPVTWi1q,Ross Ware,163012,334,7
+2026-12-03,ghost,3LUa5res2UmvZ04kvlPMc7,Arden Forest,66685,6011,244
+2026-12-03,ghost,4iNaAt0nGzKP7TkyoCLmz1,Aaron Aitken,96913,143,0
+2026-12-03,ghost,6NKUqC8TcyhtHenPgTRTvt,Stillgarden,465635,166,2
+2026-12-03,ghost,2zJSxmKDRDe0BlZsdUPzxP,Zanderia,18577,8,0
+2026-12-03,ghost,1dFdXfh5wj3Z4bExZeLIDf,Alón Celestia,274158,199,1
+2026-12-03,ghost,34DhWHV7MhcJ3AyWpf5upI,Love Palmer,121884,123,0
+2026-12-03,ghost,5t2BU9eY0SVexUnLcOZGXH,Noi Ses,851755,234,3
+2026-12-03,ghost,5LHH9TZxgk0aHI38pfmqGy,Melvin Barker,91618,148,3
+2026-12-03,ghost,6aup7uM4yUHX9NLba0sxmt,Daniel Kaede,57330,10120,697
+2026-12-03,ghost,5KJdosgv4mDOieI9FWMhYa,Johan Glössner,31386,1622,52
+2026-12-03,ghost,0aXCGnwQfhl4sCKFyRaZM7,Gabriel Lewis,125024,5192,187
+2026-12-03,ghost,5WiqOd22Q3insT1PEC9aL5,Da Sein,17224,1446,49
+2026-12-03,ghost,3V5JVQJ1CbcJAM1bCPuud7,Lindsey Abraham,59678,854,28
+2026-12-03,ghost,1KBpWE9XJDISBwQ0PKkf0g,Staffan Carlén,202011,11432,337
+2026-12-03,ghost,0rdRMUSbxULvNOcWG7UJhi,Emil Weber,47865,5,0
+2026-12-03,ghost,3YmfABSTczjkjF8EblWWa8,Lula Dreamer,185773,672,11
+2026-12-03,ghost,27uIFFlt4Wxf4DLVJQXtcV,Caspian Nerida,342525,596,5
+2026-12-03,ghost,0mhQiATaCY2exxGueTVOpH,Arto Ferrara,509038,575,16
+2026-12-03,ghost,3cyV8AxHAoyulOGudi2PGG,Le Bleu Ensemble,775936,791,9
+2026-12-03,ghost,69rJuPwfPst9467Mm44hHs,Benji Strings,200881,141,4
+2026-12-03,ghost,4RSSJPcnIgV5jXjK59hy9S,Gjermund Skar,390810,340,6
+2026-12-03,ghost,42xc9e1Cs3WxkcZ517zNMD,Voluntary Dreamers,436587,223,5
+2026-12-03,ghost,7Db24rMZl5sv7EQL5CP988,Eternal Time Trio,1072040,854,7
+2026-12-03,ghost,6GtEW3IyxraJqKi2h86JqC,CMC 3,342015,4283,5
+2026-12-03,ghost,0vF49H73xGuKS1vRSNN3av,Anthony Hide Trio,677658,425,3
+2026-12-03,ghost,77X9A9UiAgiPubyPr7bWym,Smartface,44886,5777,227
+2026-12-03,ghost,1QybrBtERg1gUpJxwRelUC,Yomoti,34923,13455,287
+2026-12-03,ghost,4yfQDVxDZuhHtIKFROMjSQ,Mizlo,72771,867,20
+2026-12-03,ghost,1bMx6u2wXC3Ox3Cld6zyGQ,Halcyon Wings,56682,206,4
+2026-12-03,ghost,6s2UjNnE8eTAmvTR6oV7dN,RainGirl,684563,966,0
+2026-12-03,ghost,5FYjMehrDmyDkbZqpYP1j8,Caelestis Nati,737209,418,0
+2026-12-03,ghost,0xE2E5AhNCCeAfZj0uVKW9,Everlasting Theta,447149,539,10
+2026-12-03,ghost,6E4AAQrnf9tTnO5V4okE2W,Kazuhiro Hotaru,103744,1211,22
+2026-12-03,ghost,72ScelHE6WamhCvVXl9lp2,Leon White,453526,1495,50
+2026-12-03,ghost,4FimVNSfsYDIj9JdNq1gXe,Muh Re,27820,216,3
+2026-12-03,ghost,3vX7jDlJLIsbGSLSVRHunP,Mathilda Skonare Karlsson,48973,849,15
+2026-12-03,ghost,2lbyzOWzrHi2r8yMUnuglT,Divine Isle,679688,940,5
+2026-12-03,ghost,5XSMONg34qtPY5qFntQfag,Sheila Dawn,282627,141,1
+2026-12-03,ghost,663shNr1wUnWbD1TQ5v8Sx,Collected Dreams,594241,816,14
+2026-12-03,ghost,4WxaQLOx5d0XXzj20fTd4X,Aurelin,270634,219,5
+2026-12-03,ghost,6ezFSYpcIHmJfQ0ZrGQmyh,Hara Noda,198770,12540,332
+2026-12-03,ghost,75Qjml4Q7xX9oYUxLlfkAY,Allard Sidonia,262757,243,1
+2026-12-03,ghost,6c9mrV72IOeJ5imCUK281g,Franz Gordon,1280003,49782,850
+2026-12-03,ghost,43BCjiV6q327zly4HaH8QL,Infinity Ripple,225609,4196,106
+2026-12-03,ghost,447ceX8wMVdX94yevKZFDe,Howard Harper-Barnes,433155,17826,736
+2026-12-03,ghost,5cTbiMgshgMqKk35tOMrmg,Francis Wells,169528,9768,200
+2026-12-03,ghost,5oKBGEzl76HnP3fS2cU366,Hanna Ekström,144812,1175,35
+2026-12-03,ghost,5vbgY6zVUKz1haJv618QvC,Ballpoint,104769,20481,1059
+2026-12-03,ghost,2EcDq3FdxXH6xQZUBLiUe9,Rospigg,8664,543,22
+2026-12-03,ghost,0zXWHLifFi6H35RjNqZMQk,Airae,29469,1082,43
+2026-12-03,ghost,3TPafGSm5wzKEmAe2R38Aq,Alfie-Jay Winters,12626,1145,42
+2026-12-03,ghost,5nn0v7ZNnO4cY7TEAjjfSx,Edgar Hopp,141255,12198,572
+2026-12-03,ghost,5tb6pZdgWLr5oHOlSgtiqk,Felix Johansson Carne,11833,3060,107
+2026-12-03,ghost,7hn07YGWIDqLjXljHGI6t9,Barbatula,5143,1449,56
+2026-12-03,ghost,3fPUbKTg9j2k4xPGs4dbz2,Siarate,2520,520,27
+2026-12-03,ghost,5vo3SAsS0EuZTW7QkGy0Xs,Nihoni,56315,3140,91
+2026-12-03,ai,297mB3xOXz7lxYcIY6Ur5E,Henry Flower,980202,2982,21
+2026-12-03,ai,2CPIZDGSe0zORQADHqFIAY,Dozy Duzzn,478161,595,12
+2026-12-03,ai,3vzJueN7TkCtYpz1myVmDU,Dontcry,1199748,30715,1777
+2026-12-03,ai,7HMWwvzyFYCIl2KkwGFQR6,Steelix NEW,1114734,7037,27
+2026-12-03,ai,0tuO2DDZTKEQ6t6RT47WKH,JERRY'S SOUND ROOM,650175,315220,2357
+2026-12-03,ai,1MAPg6VDGvEiXLas1QmF8L,Coco Azul,228775,726,12
+2026-12-03,ai,20Y9X4BO7Xv2vhPNTftDht,Midnight Groove Ensemble,214166,366,5
+2026-12-03,ai,3pld6E5WCuXMwJ3ggdhYDL,Lilo Sky,208007,3582,48
+2026-12-03,ai,3J4ShygknDU2z3rV5uX3SG,İsmail Kaçan,203005,2410,32
+2026-12-03,ai,1MOgdiIHntCD2rALhco7zo,Rhett Blood,185522,2678,9
+2026-12-03,ai,0ZHM1itNJyOZWENkb40aHd,Olivia Luna,165645,933,28
+2026-12-03,ai,6oUMNHGrSiCvHQn1DdH70u,Housenatic,149346,15872,414
+2026-12-03,ai,0WRdR5OBXWtkOHZrOsf5Zq,МАЯК X,135431,6102,35
+2026-12-03,ai,3j3914S5I8qNF7oAuat1KS,Nova Solé,97882,42017,130
+2026-12-03,ai,1NeXhlq6kXzroDv3bvwZ8J,Vailedmoon music,90261,25966,144
+2026-12-03,ai,7C0nWAPqKEnjoaeZt55SnY,Crescent City Collective,87385,241,0
+2026-12-03,ai,3kPLfJqiTu6KZUlJOBBkXf,Barış & Damlalar,69341,588,14
+2026-12-03,ai,4n5hTHNjQqt6Qn4itGJVaH,Disco Fala,66152,6100,14
+2026-12-03,ai,4fRxXIL0VVKweGmmaPPLIH,CJ Antz,62461,219,16
+2026-12-03,ai,7tNnlYhxJeZv04CKkJhLLV,DjTexx,54258,2586,38
+2026-12-03,ai,7yRdtlCqseHctBZLoRiQbm,Lab do Groove,54161,6018,135
+2026-12-03,ai,2ZBwVxwxKAuft5pHp2p1GH,Indira,46169,1231,1487
+2026-12-03,ai,5hpQ8Zn2TvQbf5c5TI6Msb,Marlon Bennet,44105,6886,5
+2026-12-03,ai,2aoMCW2VySEft8UediKi3Q,Jazz Nouveau Project,42501,313,3
+2026-12-03,ai,1ntIh12RSrTKUyIXDDKqh6,Dreist&Frech,41364,7469,130
+2026-12-03,ai,3Txx4F7d9gzJOfelCcndIZ,Ezekiel Rise,37969,882,9
+2026-12-03,ai,28J2NLFuDmTpkAZM8ExH2Z,Kid Icarus,36966,7117,109
+2026-12-03,ai,6RXLAUd8srIKrF6Ep2VgMm,Slwcnz music,29110,629,2
+2026-12-03,ai,5GrIyG4pa9G5UcP9cYp0Vl,GLOWTIDE,29205,939,4
+2026-12-03,ai,2aOA5eiiw3Et3JlRt27T0G,Living Dxxd,25911,5431,45
+2026-12-03,ai,2SSVhKCweV4C7ZImHtmNBM,Naiya Solé,25784,15229,89
+2026-12-03,ai,0oD2FQkf9jXhv81j3TxZG4,Ambitiøs,25702,5538,14
+2026-12-03,ai,0IsffihTqu6j6NHcpMbkhB,Lapudas,25591,4485,29
+2026-12-03,ai,7pir7W98JXhv4I7zYLUaSr,Aria Byte,24684,8128,80
+2026-12-03,ai,1e4DnGa0OGM8ossDovAcr5,LO PUEDO TODO TODITO,24537,4106,1
+2026-12-03,ai,7czThvgOrHtfEHwbw88Vbt,1960 SoulClub,24379,2042,40
+2026-12-03,ai,2pq09iwmfVQDOok22Cubdk,Western Plains Radio,19697,5095,28
+2026-12-03,ai,5gima7bKIpVKUEZa8MsJmv,Vaelissed,19476,4271,76
+2026-12-03,ai,4CWfLkPlBt7sx04o3Em1qJ,Adelia Rucci IV,18877,998,164
+2026-12-03,ai,1dpfJJ7kUFNtxRSOUJvXZw,Artem Bojko,16682,1739,8
+2026-12-03,ai,3MmqE0HQ44YwN3p40JUPnF,萧屿,16142,1308,0
+2026-12-03,ai,39LxgrSn62v904tVEc0pD4,Thyla,16201,2460,257
+2026-12-03,ai,0JROCTt8nQa3AD2P0vlX5r,Larek James,15407,2390,10
+2026-12-03,ai,5XT6ilHUxcFMcJixieW8HN,Adrian Sky,13757,3189,26
+2026-12-03,ai,4LySvkKfCnM5YkAX1F5zpf,The Silver Sound,13678,5059,37
+2026-12-03,ai,36FRaHKzS6hTCyvJQkdlj5,Risen Sons,13498,9540,46
+2026-12-03,ai,1Er0IBib2tAGgVmNL1Gsvd,Sekret,12941,853,643
+2026-12-03,ai,6tYCbRtpuchAzsD1pQFzCW,Ola Gospel,11821,4652,4
+2026-12-03,ai,5MyWq3EOcjhXvPhixO9h3a,Independentmusicart,12008,19447,84
+2026-12-03,ai,6mCfdOPuYcMn5amYJ107HH,A Song and a Pint,10805,3608,43
+2026-12-03,ai,3lEGBkNp6scKHXFvTt9yWi,Cimmeris,10781,4518,44
+2026-12-03,ai,7a46np2BYbFVqMi3EqicKs,Praise Panda,10186,3794,12
+2026-12-03,ai,0dAhjZyuighqTYTo9RYaK3,Angelical Voices,9916,822,11
+2026-12-03,ai,5Vm9qohZIFSMqSktitEhhW,Kas06,7510,2442,6
+2026-12-03,ai,0WI4eqlA4Fb0b4WCtEwDg9,Jaws of the lion,9577,1642,14
+2026-12-03,ai,2BO3d3fj17uFCVHYwn97w4,RIPRHYMES,8819,1956,12
+2026-12-03,ai,3v84ZN58majMkV1adnQJkn,Duane Scuttlebutt & The Fog-Town Five,8630,4317,5
+2026-12-03,ai,3IsFqrE3Ju0UKZ9xTTqHbJ,Beats By Alice,8249,188,3
+2026-12-03,ai,368WfT2s7BtyBatpmoLUSY,Melody of Wings,7401,1744,10
+2026-12-03,ai,2JYzymC2T0AG4RaPAiZ5Ea,Hirdens Ed,7389,3088,10
+2026-12-03,ai,1ZQcHgnFZybewb8NncivQI,Eli Rudd,7351,2743,25
+2026-12-03,ai,24dhr6CmLP4XvRM9VQlucL,Dayana Zviarovich,7173,1048,8
+2026-12-03,ai,1I3whUpIkMLTIDkEaETcHe,abscond,7072,2134,15
+2026-12-03,ai,2yzM1TuqN6Cf2MwpLgfZTi,Rafael Monteiro,7083,165,16
+2026-12-03,ai,6G1DuBWZgQr5KZQaMf6pTK,Yohan Allen,6931,746,5
+2026-12-03,ai,1TykEctW4oMQNrn9mpXH2s,Samoawave94,6858,953,
+2026-12-03,ai,2ne3yYZIkMXR87IyjToAG6,Echo80s,6793,2100,25
+2026-12-03,ai,2HnzHLy6N3v8egi2chpYmN,De Santtis,6796,6662,
+2026-12-03,ai,0450gNkdnNXSfrOpOSJ2Zu,LUFS,6561,355,5
+2026-12-03,ai,6bmHwapdVkl8LMts4cKBms,Velvet Rebellion,6156,4538,45
+2026-12-03,ai,0nXYxiS5VC7eoz5YR986oS,A Shrine to Failure,5552,4281,
+2026-12-03,ai,588g5sLmXxcJr9enpJLHgB,Patra Trapp The Writer,5542,2304,11
+2026-12-03,ai,2kzYxRlizKl4XKk2piAsWA,@melissageurts,5193,1708,9
+2026-12-03,ai,3hBNTafzQv14lZaoCOa5nI,NAYA ZYÁ,5072,2581,13
+2026-12-03,ai,4yGnyrNBVwKanOaT2eSPaa,Cengiz karakaya,5032,113,3
+2026-12-03,ai,6Y0zaYeELi4vbutta3NlWt,Damion Seraglio Bond,4268,12887,
+2026-12-03,ai,6VD2EFuZAvLCIRx8N3sKaE,Eugenio Ferrara,4276,724,13
+2026-12-03,ai,04KukyCGwGzV7OphBeN5qa,J Bumi,4145,1530,13
+2026-12-03,ai,2ctHzjppLqhUsw3PP86Uyz,Savage rizz society,4142,825,1
+2026-12-03,ai,6hXyRBVjBZ6PaBwsa1k82E,Nebula Breeze,4236,6360,130
+2026-12-03,ai,4AjX2Mn3l5k6GJvuaIW85D,Jason J.Rivers,4114,294,5
+2026-12-03,ai,7GLs2Jp9WuJlGbj5KYYrhr,Zary Dream Creations™,4007,343,0
+2026-12-03,ai,6IN2FdUb7jpxSlOyx7D9Wk,Olivia Grey,3862,239,97
+2026-12-03,ai,13IRJjrp0nvuXEDCUcaGbG,La dolce vintage,3746,615,11
+2026-12-03,ai,0R8vFaxIObSIGv7WtormTS,Flashfall,3521,469,4
+2026-12-03,ai,5MlG9IL96nYF58A8jsYu9D,Puppet Spider,3496,1691,18
+2026-12-03,ai,7EYTEaBpeF9dgwhD0ANYvp,The AI Country Station,3315,1336,12
+2026-12-03,ai,41frQ8CUx23xEOABFQ3hDA,cory larson,3171,489,25
+2026-12-03,ai,27oneELA1cTFA8ZMN6poyZ,NXTNGen,3062,717,7
+2026-12-03,ai,6U7bHX2WqXIbUEYjv6ckcQ,Greg Paul,2838,608,17
+2026-12-03,ai,5S6A3m3ZGiYmcJnolX2pXA,Aish Wave,2787,1446,12
+2026-12-03,ai,6fuL2MO1psFbnuKWygJAKj,Ryan Rox,2821,125,3
+2026-12-03,ai,44zsVhmhrC1CcckYWtedO0,Eufonia,2597,1456,138
+2026-12-03,ai,7ruHjYqhIwhuE61M8AweG8,The Softest Tones,2455,496,11
+2026-12-03,ai,0wTyyWm2jmPMxs0j52gXtR,Anadolu Rock Official,2205,848,11
+2026-12-03,ai,0NxNwtVjq68neXy7m8VHdy,Golden Riot,2144,1143,2
+2026-12-03,ai,5dWfeq28VVYWhpQuhQT70S,Liras Crimson,2064,1354,180
+2026-12-03,ai,6cTh9I5sOkOV5bgNzwXf5t,Infinite Lake,1993,464,2
+2026-12-03,ai,4KFa6709WO2U0SagLdraVx,Nord Raze,1937,1070,14
+2026-12-03,ai,1FJlepTxHmPA5QVEwoFplL,Echospace,2013,7585,209
+2026-12-03,ai,7cx8gMCbvCYunBZZ0eNcrz,Snegurochka,4539,1296,16
+2026-12-03,ai,1XVfmvlcTOqMOVpPhctQHL,Ekce,196,8159,1
+2026-12-03,ai,7w9OGRhyFOZni7MW16l4pr,Belly Button Bars,182,44,3
+2026-12-03,ai,4fLN4MdVopdfWB5nZ9p3at,Melania Maye,12189,4467,20
+2026-12-03,ai,5KAxrzFaved4KGI3zfL3ll,谭雪婷,86,47,0
+2026-12-03,ai,1aU5w9KlQq7uvFVkG9Y3wv,Soft Hours,30103,610,2
+2026-12-03,ai,3SEsfCZ3isXyS92cAhtqv8,Liva Yalın,165,425,2
+2026-12-03,ai,7Kt4HVxkayONpDiEEWsSAQ,Bcaizm,953,663,59
+2026-12-03,ai,5Krp89E68ySKYJ9DO30WBu,Candent Chromatic,7274,1082,4
+2026-12-03,ai,0DIKmBf1UyBSAYDksdqxdF,李零念,32,2,0
+2026-12-03,ai,1hqm3Vvodik4CRaI5dzxAt,Tiekieboks,458,66,0
+2026-12-03,ai,111rSwmC3mwjTqilheAdNa,潞小雪,334,14,0
+2026-12-03,ai,3P5AzJhSzd9C9JRRYQfKqu,COPS VS WHORES,0,604,
+2026-12-03,ai,67RGX4XCv0MgDgfY09ol1F,WeerligStraalMusiek,14570,6401,23
+2026-12-03,ai,3KwQkkCOlGyHMwQsRnvSca,Haxxor,248,273,11
+2026-12-03,ai,2FtyNB9YRPTkCrDrsoyoOs,Paradajsss,30,6,0
+2026-12-03,ai,2g2EBbdFBzlKbERLfWsceH,CristiASOT,43,33,0
+2026-12-03,ai,3HBaYMAIyt9lKRFTxqTQy6,Michał Spociński_TX,38450,2013,3
+2026-12-03,ai,54QJEyinWyUHt4oyeYhnGZ,Der Laufende Meter,13,25,0
+2026-12-03,ai,0B1JG5KcyeTKCMS3b4Civo,indralp,0,42,
+2026-12-03,ai,1zV38ouhyBDW46QqgAj0Wf,WarthogSCL,8,30,0
+2026-12-03,ai,5gBDxxfGHE1xyiGfkNtigM,Rifki Aris Munandar,10541,1187,10
+2026-12-03,ai,00eiatADte2BCVMgJCWeaR,Deane,226974,16294,249
+2026-12-03,ai,7wVzsZadbLlD0tjE6wnDJ0,Monsoon,39174,1977,530
+2026-12-03,ai,4WB6iZq9YmGd6s9j429Cla,Angela Hornby,603,117,1
+2026-12-03,ai,6zaEr0xguuNBmouna9rwTO,Jazzy Croissant,24098,7046,74
+2026-12-03,ai,4xvUNdcBSioNQ12M4ZjG9F,Torchier,5,20,0
+2026-12-03,ai,5NnkfNnEiHdhoSnOetQM1R,RABS,35695,204,
+2026-12-03,ai,6UH7wIM9rMiMGCxMAdFBgd,TheLexaC,101,86,3
+2026-12-03,ai,7bmbVRrixfAq8spcV8x7n2,EL 3Y2 RD,0,69,0
+2026-12-03,ai,0FrPnZCAhkvvcvrV6DmfSB,John M,50,22,398
+2026-12-03,ai,3fn5GH54hriMWLUVmsgGcC,Treaty of Tripoli,61,57,0
+2026-12-03,ai,6KWvMtiJhjKhs3w5kfSZWb,THE KINETIX,19,21,0
+2026-12-03,ai,73p9gqUqpd2MqGsLzdnP30,AGN STUDIO,4,1479,
+2026-12-03,ai,2eY3g73T4DteHCjFwOyw8w,MMEG,6897,2129,4
+2026-12-03,ai,6mVkcVizpVfnsAHqzURu9d,Retro City Pop,11618,6728,23
+2026-12-03,ai,0dfJrdWSoRnUBJA3w526vL,F.Girl,451,962,7
+2026-12-03,ai,6JPGElyLPFIGXgABWxsYty,Kairo Kan,0,0,0
+2026-12-03,ai,0763GiBVVwExiqZlRsrFDW,Giusy Brittanni,1562,176,0
+2026-12-03,ai,1AUQRYILGR45UXTFeEYBaD,RAVKRASH,1,1,0
+2026-12-03,ai,5UC5h6j5XTZOcUANGZLWVT,ANDRW FLAMEZ,42699,6699,130
+2026-12-03,ai,3yZPKGFZLHNkOegfdHqmlw,Mythrendered,3,4,
+2026-12-03,ai,0el9xDbS78mdiw3x3PVx4F,penguenN,5341,1035,3
+2026-12-03,ai,7rswIqsvjdhdGLQF5Ao4w0,VIPER,1984,724,22281
+2026-12-03,ai,4D7uLzGfy4CUmdI7EPxYxD,Soul Palmer,389,1458,11
+2026-12-03,ai,4yNeZKihSjiqKL18wH4sOY,The Manifest Music Room,11518,5050,43
+2026-12-03,ai,0S6LButYkFARGUVt4Ra6kc,Zariah Grace,7843,2962,17
+2026-12-03,ai,7I5C6ylyIaz89ftDp5bPq1,Carl J Chan,15,0,0
+2026-12-03,ai,6vtuPj44Q7xhHfgg3Yv28O,GYM HARDSTYLEZ,14737,1749,82
+2026-12-03,ai,6UpniGMV9am8BguNG7CDo1,Art Official,0,63,43
+2026-12-03,ai,1WsLDgAZ1arQwQOfDjkVnd,Acheron,111029,1769,1630
+2026-12-03,ai,0Ldg1QC9AFyn7FzZnovOTk,陳淵,755,162,0
+2026-12-03,ai,2ASAfgNfbHs87Myz2hiRfT,Alec Schubert,16896,1595,12
+2026-12-03,ai,38PD1WOnEQobXGgXVw9BD3,STIKKABUTTA,7,16,0
+2026-12-03,ai,3Dkmhllp5Rzo1T26CWrCkO,Dan Harman,17003,4413,26
+2026-12-03,ai,7viRkr4AkgdfMrvo3BMNzJ,Huebers,131957,883,17
+2026-12-03,ai,6dj6ebz0NaMbzb200vqArw,YVSK,0,30,0
+2026-12-03,ai,4d8ojEqg8n52KpP8TA7hLv,Raffaele Tremante,242,99,0
+2026-12-03,ai,3Ge8cSirzyY3CR3ykwTQPg,She's All Music,187535,25254,422
+2026-12-03,ai,0h5XfPsz2f78tOYOgeKdkM,Наталія Гордієнко,5307,1189,0
+2026-12-03,ai,5sMkNkC8hUyfRcA1T1No3j,Velaric,12829,7044,22
+2026-12-03,ai,6XmfQH9Fw1rn7YC28IZ0Sf,False Comfort,0,3,
+2026-12-03,ai,6544iE6MK3hO8338s7Xo1K,Mr FX,6,7,4
+2026-12-03,ai,2oC6k8sW4QokJiFZrRgtYK,Sleep7Soul,0,258,860
+2026-12-03,ai,1ZWuJel6fpQ5VzVNoE22QY,Pressley Snipez,286,835,2
+2026-12-03,ai,4jILaSzxJSPQNgyyHqyrR4,Skyren,2989,524,2
+2026-12-03,ai,22uqvvHkLY6HMKUGRzBzuD,MelodyManiaViral,2390,541,23
+2026-12-03,ai,5yb9onqxNpM2TPeoO1wAiQ,Heavenly Hyms,1275,431,1
+2026-12-03,ai,25T5jtwndETJhoSUc3gmpx,HONDO,24,61,82
+2026-12-03,ai,5sf7S2UfuVqHaQph3cMJXI,Light22,270,41,1
+2026-12-03,ai,0GL5hC5YOGQ7LrMP0He8EO,DJ TrapStar,45,263,10
+2026-12-03,ai,0d5MpnZbQrQMXvmzV4nDfE,All Glory Worshipcore,21401,10643,26
+2026-12-03,ai,298Cq9CCeZOLLSOd6lH5F3,Spaceship Encounter,20392,3814,49
+2026-12-03,ai,6Z1M19J111EJfHGyRcobHw,Kennetoshi,8,6,0
+2026-12-03,ai,6k2h7cAuvLNIIERuHfJTdB,Otto,31422,16633,50177
+2026-12-03,ai,0TK8ypVt5imlKODySz7x6J,DARK R&B CONFESSIONS,21883,5941,27
+2026-12-03,ai,0EZLSvF6NFY8FqOc24muWQ,Dax Steel,80,112,0
+2026-12-03,ai,0JBUbLn6R9jygRWEobFc06,FreqAttack,0,49,
+2026-12-03,ai,6r849c86YUEwrS82ANQpxt,Souldrifter,4,4,2
+2026-12-03,ai,6gLleDsNwfehG7vWuK2zQe,Re:um,833384,66276,568
+2026-12-03,ai,0LStwz5X9rmEdyh4BLroZN,Tamara Kenarycka,2301,341,2
+2026-12-03,ai,2wRbEujffctQ7n11wt6H6F,Bots with guitars,22,16,1
+2026-12-03,ai,0wt1VfHSibbfsSmvrglnaD,Valentine Martini,1491,313,1
+2026-12-03,ai,0CBI5gvgyoVW2MPnNWCaT4,ZEVON,15,20,0
+2026-12-03,ai,06JvlSAlz0z0FARgMPrCkc,URBAN OWL,25,1990,2
+2026-12-03,ai,1rE5lFciclbNo2P4WGvKAp,Ministry of Dark,34274,14550,200
+2026-12-03,ai,5GaV3ocCKNWXONiN9L08vH,Jazz Street,13960,2042,0
+2026-12-03,ai,1Kimpazi6uqIeTNxlh9GDL,Cherry aka BreakNtune,201,296,100
+2026-12-03,ai,1yzfDkMApGaynqBX25cDj9,Deep Music,5262,2010,87
+2026-12-03,ai,4bCbftDJrSP1I9IjKUWwND,TORMENT RECORDS,510,7,0
+2026-12-03,ai,7oTeJQNHvVT2XymRxOTBAJ,Dj.TossAI,2655,448,4
+2026-12-03,ai,3JAgNDcYdFpoYkm35IFDO1,Goddess Moon Rising,3463,1271,15
+2026-12-03,ai,7MDIK1InnxGbHrZhc8xOtP,Redneck4play,457,234,0
+2026-12-03,ai,2TyusiCeuCiPUac6SZht5q,Destiny Now,85,61,0
+2026-12-03,ai,206A3uhvBm8r2w6FLRkoTz,Monk149,21,22,1
+2026-12-03,ai,6gC69aFyNmNsR0dVm6iIuB,Crimson Dead,3,21,0
+2026-12-03,ai,3HWpF1r9JbhkrB3W1O86Oy,Shad XXI,16,986,
+2026-12-03,ai,33ZxXUUx0ELPQnxRBErdGq,Oceanic Drive System,0,74,0
+2026-12-03,ai,0DCYsY8vOnYmImGcxf0CJG,zinaflow,13132,2148,21
+2026-12-03,ai,7s0mVE5qBhwDpG9SGiftsq,Khushi Parab,1428,311,3
+2026-12-03,ai,4kLzkF4X0mceJ270LL3Rqd,Xalinho,842,136,5
+2026-12-03,ai,5eBGOFIJXTRG3ICz1U3SRk,Michael G,89203,1868,10400
+2026-12-03,ai,6QdaxlW9vNiFefiWJXRKXH,陈世桦,167,8,0
+2026-12-03,ai,0Su7tpLTwdGEAVYIkS2mtd,THOMAS RHYTHM SMYTHS,490,27,0
+2026-12-03,ai,0FKpldTeX11h89BnWlGyiB,DJ_Thosa,2019,119,5
+2026-12-03,ai,2AukGAFVUgLEYafvDJVDyb,Dogtopuss,25580,7048,56
+2026-12-03,ai,7gYYtRqTZe8s4K1fmnNqdL,SLEEXX,1,1,0
+2026-12-03,ai,0xXsqcfoOkjyAo6YOGvTzz,hexbender*,4492,1448,9
+2026-12-03,ai,4ezyGbmrEqe60uLEcnt4Xc,Prada King,4751,195,1
+2026-12-03,ai,17MV79QjQeY1LL95nnRlcq,EX MAQUINA,8721,24,3
+2026-12-03,ai,3FhrihEyNnYtuoNTaYA1xG,ZionRay,293627,53101,579
+2026-12-03,ai,2fSsaJhnjFIoBgktzZbArJ,Memra Void,1,1,0
+2026-12-03,ai,6kMwRXBnycKPLv0oqrGePL,Nicky The Good,1437,767,
+2026-12-03,ai,1hPRKGrKjKBQpw8xO0TXqJ,Cinematic Atmosphere,27780,1683,13
+2026-12-03,ai,41wXwqnRHpf9y5MyfaS42Z,Tommy Waveform,512,138,0
+2026-12-03,ai,1Xbev796v9kcx75Ge4Rk80,Sonara,120759,11517,58
+2026-12-03,ai,5lFw6IF7ylFaOhwex07uCS,EdoMan,74932,7698,41
+2026-12-03,ai,2g9YrYe0cG2UBvcvGbX0hT,Crimson Trace,965,340,2
+2026-12-03,ai,2YwWVv8VNQ5HrWGoC1Xa4S,KIZUKI,704,162,28
+2026-12-03,ai,0zYUzGRtw6tKYyBXaiDCLj,Glassweight,18640,2694,11
+2026-12-03,ai,3xWjcaVgL7CxVbt0hacnJm,Cheyenne jackson,8561,1094,12670
+2026-12-03,ai,1vFxvA4nIkbKSfNrIyeGdz,ST3LLA,6437,723,5
+2026-12-03,ai,3avFgbVxbjACUAkompmJkf,The Teemtones,29,41,0
+2026-12-03,ai,1ZVCAy4hZv6iNPk69M8WfY,A mend I ng,1593,401,3
+2026-12-03,ai,2lylNePmQ8GNLXRimKjju1,Pacific Vice,78,24,0
+2026-12-03,ai,6ybOkSNqkfQ8pkD3o7OFWC,Dj. TulskY,192787,15353,
+2026-12-03,ai,2yFYC7Md2IqIhNSetScYjH,Dusten Walters,112,73,0
+2026-12-03,ai,2ddgNA6J3ATCZrfT1qUXw0,HAOS,74,34,57
+2026-12-03,ai,7wMXpUeUHXGEBCHqI4o8Ht,TATO,1,0,22
+2026-12-03,ai,51qwqmxMiV6pJsqtjj6cl3,51qwqmxMiV6pJsqtjj6cl3,0,166,
+2026-12-03,ai,08uDZ5xq2Lnr9cTPUaLpKS,Basi Gonzalez Music,36457,3691,23
+2026-12-03,ai,6Ms7x7SNXviRB44zLZr3Vp,PXRSA,9,10,0
+2026-12-03,ai,74OkAT0lDZ0Hw0hp70md6q,Dirty Charlie,2362,493,8
+2026-12-03,ai,4vdE2araWhbTPsSnwuKqmo,FERGUSON JUAN DSA,0,18,
+2026-12-03,ai,3KlrMptiAMB3dEMNxp69yL,athmo,0,0,21
+2026-12-03,ai,29GuyTDTPnxeRQhEdbmGLn,HEXXENMIND,82469,17428,96
+2026-12-03,ai,3CqSfNZnpEFUCcYgEXABsV,DoSha,121648,9645,42
+2026-12-03,ai,60fUlG66hF4chZbXRKjd25,Frohe Botschaft Worship,2263,629,12
+2026-12-03,ai,5XJQ9lytcn535vzWIs93kb,The Whiskey Mustangs,6297,1679,7
+2026-12-03,ai,2erFrAamkmB7DTmelZNrJr,Eddie Dalton,361389,137598,1673
+2026-12-03,ai,7kfxZlDAVSfobhEa3UBR6x,Beautiful Machine,69,32,1
+2026-12-03,ai,6jvQXnFITWFnD6ow8oPTMa,the sykle,60,19,
+2026-12-03,ai,1e9Kyv50tj2EXpQznM679K,Miralody,3435,734,5
+2026-12-03,ai,7HLXShhn6SQduCVoJLeMUH,Beat Flickers,6751,5480,44
+2026-12-03,ai,7ePdD8gZIFqI4NaYxpOhY6,Inna Truu,31598,4997,
+2026-12-03,ai,7vy9vM2OYXMy84dCuYtd7d,DEVODED,90,172,3
+2026-12-03,ai,7nqXoP8shjybxqDSzcx3lj,РУСЛАН,12568,1474,0
+2026-12-03,ai,5is9HoJkUz6JUezOuvOgVQ,Effeltricher Fosanochtsverein,8,6,7
+2026-12-03,ai,0RDQPIztTEel1T0n8ksDxd,Shining Light Music,2917,2777,33
+2026-12-03,ai,2Q9uRP9ZYxqsnsCTvI9Q3Q,Hanst,23,5581,1
+2026-12-03,ai,7rL1R6dy3S2y8kbacMOCS2,P.J. Quinn,523,41,0
+2026-12-03,ai,29JpbW4GeCcedTO25MZqZf,Rekulki,33,122,2
+2026-12-03,ai,6HxnOwTRSTUCaSYPlsQlhl,VLMNT,19683,653,1
+2026-12-03,ai,0E9tOdknn9v6uFKQvK9YRx,Nicky Nightmare,17397,1955,14
+2026-12-03,ai,1FOb2ztsneNb8Ka0f817t1,Rea Gopane,110046,37152,155
+2026-12-03,ai,7b7hWy8ITrscmKdRb8WjMv,DYEPA',2590,5517,11
+2026-12-03,ai,55QoipFnVQfUvMbYumTXrd,EVERFADE,986,585,12
+2026-12-03,ai,2eeJGBPZqvRpcmGuarRWFM,Rustlane,17736,10314,79
+2026-12-03,ai,0yWx5NjK07kgtukmjQuCNh,Austerity XTP,349,549,0
+2026-12-03,ai,2we9pXp2gO60KWil8uVGBg,Ashbound Souls,2364,739,16
+2026-12-03,ai,2zb09YGq8mAoVYVrEBzLoI,Corey Sanchez,986,461,3
+2026-12-03,ai,4yueHovDxVJTdYDKlRnuin,COKAINÉ,9489,722,47
+2026-12-03,ai,0ZrYcou4dDg9KH7sOnvJS3,DOPED SOUL,43509,2109,2
+2026-12-03,ai,3RvhknkxUOKN2DS0NN3FQI,Willi Manilli,23,25,
+2026-12-03,ai,4c1PmZskywtLZKCRUuvn9X,AuraMas,62411,1115,9
+2026-12-03,ai,4KcLdMaw3ai9gReju7aAaZ,Pastor Brad,4262,4319,86
+2026-12-03,ai,0WmpOUHtX9CFlrbJAIrgLL,WieVAILDY,7,7,0
+2026-12-03,ai,5tVJbLKZfjGlTPfikNgRES,Baccaron,1857,748,13
+2026-12-03,ai,2Js2JU4HPHcmvf45QkCkqH,StyleShift AI,66174,14190,165
+2026-12-03,ai,6WD5qjpplYR24LbNf4UHUo,Jakala,157,20,14
+2026-12-03,ai,6Qh45YYljqKFN9yWJG2P2F,Ol Man Yarn,525,229,2
+2026-12-03,ai,2ZILsABkhWcUC7N9XmMItU,Zaya Zuri,28,16,0
+2026-12-03,ai,0kplepaW6IIGluUjO9nkPY,REN music factory,1543,1019,1
+2026-12-03,ai,0B8KzrhAEsF5DdDgu7kRrX,almost never,574,791,
+2026-12-03,ai,4HdyRtbZD7nG8n9ylAA9v2,The Anatolian Rebirth,9099,734,4
+2026-12-03,ai,4KvdzrzAv4feGFhFMulhuX,Selah Stone,29276,7440,74
+2026-12-03,ai,20PyEKhILLngnqdZFQg5Ak,Retro Soundscapes,333,54,1
+2026-12-03,ai,1GlWzEuSxQe13cfCZRDYEw,IAXMUSIC,3047,28470,255
+2026-12-03,ai,1fH7SgqdVzVM2qlfg9gpJw,Parker Taylor,29789,6160,66
+2026-12-03,ai,5cYHLaxhDRbII9N2ewZ0oM,TW Rus,23,12,0
+2026-12-03,ai,7gODS6aSN4ShsGofuJ4xQz,Neon Sunrise Assembly,1,46,
+2026-12-03,ai,7Kh4MRIuQiwBBVc96kYvf5,South Pier,178548,5425,8
+2026-12-03,ai,4Rd5rB0voYucnwVNTMoUtY,Queen B83,69,87,1
+2026-12-03,ai,4LIXNyAgRt0HNWJuBcjmA5,Velour Static,0,4,0
+2026-12-03,ai,0N16MVt8vXzNVIMFtCS72P,A7M,583,941,
+2026-12-03,ai,5p6KDMIGpAFWrU5DGrgD71,DJ NEON KHAN,431,732,
+2026-12-03,ai,1cV6b6n2X3fwENJlOFofls,Uyan Artık Music,38027,3577,32
+2026-12-03,ai,7dbbRooacoDdtVgPjcMycp,Hungo Byng,0,20,0
+2026-12-03,ai,2aPuZ1CG6s1Fc3LG5juz1m,大帝王腾,13,485,0
+2026-12-03,ai,08MTfJH67o0C482fDsRnTA,Musikatorni,629,2391,5
+2026-12-03,ai,5VflRo19f905ay8NyqppKF,CVITA,4447,530,7
+2026-12-03,ai,2Yx1AO7kAp9uBXPwufSvDy,FRQNCY SOUL,479,32,0
+2026-12-03,ai,6lCiw8tfTl0SRinBUpOPnt,Wudo Beatz,67421,11358,510
+2026-12-03,ai,69LcMmHt4ft7EkldkD74gm,Paisley,0,0,115
+2026-12-03,ai,0d8g3Vo15beKmm9WdkNa7J,Kuebass,73359,7187,217
+2026-12-03,ai,56nxyaKQHt4n0imMac570M,Blackbeard World Dead Reckoning Band,7555,3606,27
+2026-12-03,ai,6oiuEiDNoS5TaKLh3tc5kM,Techo T.R. Shortgroove,574,30,0
+2026-12-03,ai,0NZMWqj6w3u4pENvplHbKH,Robby Lovely,20,29,0
+2026-12-03,ai,2GZqGQmScGP7HrRTiMHRrP,Görkem Leventoğlu,13,17,1
+2026-12-03,ai,2RdODPA01H5GcH4Vaupneg,Jazz Flow,2384,9910,13
+2026-12-03,ai,4ExFQIKrM73jP9cUe7wTod,Laxmi,48756,726,32
+2026-12-03,ai,6v0eXYExDoI0WXQlLaXFD2,michael del amargue,0,169,
+2026-12-03,ai,24KPTp3GeH6pRZhKIeu6zh,Winkar,24206,694,7
+2026-12-03,ai,03njSvsxKX4YBksrq96zGf,Big Free Dreamer,31,9,0
+2026-12-03,ai,1VK2HK991H40Siyv6je3jn,ロンリーガール,7251,702,0
+2026-12-03,ai,26UyaLZ68MxnqDAy52gMsb,Gospel Afro para Jesús,108693,68368,276
+2026-12-03,ai,2mdilpepqz8eDvE0NVU4L6,DarkMatter96,0,93,
+2026-12-03,ai,6Vr6uFDH6CkFcfOzWlfm1j,李秋然,166,21,0
+2026-12-03,ai,5rZZPvK0j63mkkXkZVcxDR,Soiya,871,107,1
+2026-12-03,ai,7Amal8om3JWsOerexZflg4,Alvaya Ray,24296,2891,22
+2026-12-03,ai,5xE6WnpJSsu738CgvWdnDu,Grope Yank,2854,82,0
+2026-12-03,ai,77VwBKhQgJuf5JpxL1t9yj,Paradox Force,6,14,0
+2026-12-03,ai,70lgnsTM1DGCsICEPdkPbL,Fortune Rain,0,38,
+2026-12-03,ai,3cPLnglR6C4LgMthmHnhwi,ChillByte,0,81,0
+2026-12-03,ai,4VWAN18NWOckvDie2ClL66,Tongues of Fire,357,1,67
+2026-12-03,ai,1f9D6AaMmNuq75PYGgzGci,STONELIFTERS,5,34,0
+2026-12-03,ai,3m4Xt4hHEIlKGB9VYdol6K,AIArt Startup,260,42192,1324
+2026-12-03,ai,5X4IR4W8j3htmJSsDhCRFU,Sözden Kalbe,18821,2258,7
+2026-12-03,ai,1LVaMsSfDRhK4zGe22cLoY,lofi bunny,208,1396,3
+2026-12-03,ai,42S2CtPrfuYTdaSDmRPDTT,Dansbandsklubben,1423,1379,2
+2026-12-03,ai,31oZfdwcbtEDFZa7U24vqU,Violett Sunburst,1,3,2
+2026-12-03,ai,36WZQ2Iukj5fVI2FLEt1l5,Cayden Cruz,90204,29231,208
+2026-12-03,ai,0EQ3bUH3E7dgnzvmdPG8hH,AMGI1,78,88,
+2026-12-03,ai,7I8LiOaMjFk7cooksEr60L,MaxRipper93,9,14,1
+2026-12-03,ai,5k1kwr7yvF9WpYfuJ5k0he,Unhinged,10,11,7
+2026-12-03,ai,0XaShgj4XgdneEkOyv0bCC,Closure,39403,11069,604
+2026-12-03,ai,3yaU7Xrr4GqAPuHcPqMKKW,Life Lyrics,5096,2870,4
+2026-12-03,ai,5C8foCdrKoBvR54vMdAysu,Flowbama,422,153,0
+2026-12-03,ai,6J0TQPPtkuAtiIZU43g3wh,Billy Brokeback,912,395,5
+2026-12-03,ai,6DcFOxFiFTb0zbiCrMDajq,Mirage Symphony,900,150,1
+2026-12-03,ai,6wkcDg1ZWTbCGW5cUPdZ4A,Soul`s Cry,22818,6848,58
+2026-12-03,ai,3OxIG50YKvXCjq00Fd610j,La Crotti,15120,3517,27
+2026-12-03,ai,5PClUHexyIrMHKS5OSMxkK,Bloody Murphy,1435,165,6
+2026-12-03,ai,2EopzCHNcXM6cLFOPJAgNP,JANESAYS,59,28,3
+2026-12-03,ai,7d8C3NsPuFGpWv1vWcpp6c,Church of the Ignorati,3,5,0
+2026-12-03,ai,5NI0Rs5LbLJnIUzwyKMRZO,Rune Skald,308,181,1
+2026-12-03,ai,5GdIYb2PAAUTfKs2uW52nn,Artemis Krux,2,1,0
+2026-12-03,ai,1Pp3llJ3KggmwSG6kwGQPS,はるか (Haruka),0,52,33
+2026-12-03,ai,5rChNZRJnV2MciNb9U6HyH,DJ Tralalero Tralala,437963,154692,2267
+2026-12-03,ai,08HDHbFoWm5ZR3ycaAZmIC,Music for Reading Club,8807,191,1
+2026-12-03,ai,2eGKuEz4hqQleyXe24i6LS,Alice Rose Lyn,40140,15844,183
+2026-12-03,ai,2ZTZy5gInIqs66SEEy0ptE,Fart Orchestra,185,27,0
+2026-12-03,ai,0XYq2CUdqZmscO11ZNxpIv,funkin around,0,22,
+2026-12-03,ai,0Vsr0lDjevcKwhkDbdxxbH,Butterbro,188,4517,145
+2026-12-03,ai,2I6HJP7GqJGEVdRfaI08D5,Val Muklenov,33301,7604,98
+2026-12-03,ai,1wBOhNxQql5GSZ98skXbup,AZERDK,230047,3933,82
+2026-12-03,ai,2nYAixiYuI1ImbFPwHf4a3,ImperialGuardSounds,2051,1062,

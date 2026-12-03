@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ghostwrapped</title>
-  <meta name="description" content="How much of your streaming year was AI-generated, or ghost artists? Runs in your browser.">
+  <meta name="description" content="How much of your streaming year was AI-generated, or stock music from ghost artists? Runs in your browser.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
   <link rel="stylesheet" href="/src/style.css">
 </head>
@@ -15,7 +15,7 @@
       <p class="kicker">Ghostwrapped</p>
       <h1>Who's really on your playlists?</h1>
       <p class="lede">Check a playlist, your top songs, or any song or artist for <b class="ai-c">AI-generated music</b>
-        and <b class="pfc-c">ghost artists</b>: stock tracks released under invented names.</p>
+        and <b class="pfc-c">ghost &amp; stock music</b>: cheap mood music from production companies, often under invented artist names.</p>
       <div class="how">
         <div><b>A playlist, Liked Songs or Top Songs</b>
           <p class="muted small">Open it in the Spotify desktop app, click any song, then <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd><kbd>A</kbd>, <kbd>⌘</kbd><kbd>C</kbd> on a Mac).</p></div>
@@ -39,7 +39,7 @@
       <button id="paste-go" class="primary" disabled>Check</button>
       <p class="also small">Want an AI check of your <b>entire Spotify library</b> without waiting? Deezer's free
         <a href="https://www.deezer.com/explore/en-us/ai-music-detector/" target="_blank" rel="noopener">AI Music Detector ↗</a>
-        signs in to Spotify through its partner TuneMyMusic and gives one overall AI percentage. It doesn't cover ghost artists; that's what this site is for.</p>
+        signs in to Spotify through its partner TuneMyMusic and gives one overall AI percentage. It doesn't cover ghost or stock music; that's what this site is for.</p>
       <p class="next small">Want your whole year? <a href="#year-section">Request your Spotify data →</a>
         <span class="muted">·</span> <a href="#explore-section">Explore the numbers</a>
         <span class="muted">·</span> <a href="#story-section">Why this exists</a></p>
@@ -85,15 +85,15 @@
       <p class="kicker">Explore</p>
       <h2>Ghosts and machines, by the numbers</h2>
       <p class="muted">Who's on Spotify's mood playlists, how many people listen to them, and how fast AI music is growing.
-        Ghost artists and AI music grow on very different scales, so each has its own charts.</p>
+        Stock music and AI music grow on very different scales, so each has its own charts.</p>
       <p class="explore-updated muted small">Loading the weekly numbers…</p>
       <div class="tabs" role="tablist" aria-label="Explore">
-        <button type="button" role="tab" data-panel="ghost" aria-selected="true" aria-controls="explore-ghost" class="c-ghosts">Ghost artists</button>
+        <button type="button" role="tab" data-panel="ghost" aria-selected="true" aria-controls="explore-ghost" class="c-ghosts">Stock &amp; ghost artists</button>
         <button type="button" role="tab" data-panel="ai" aria-selected="false" aria-controls="explore-ai" class="c-ai">AI music</button>
       </div>
       <div id="explore-ghost" role="tabpanel"></div>
       <div id="explore-ai" role="tabpanel" hidden></div>
-      <p class="muted small">Ghost artists are flagged by the same sourced evidence as the rest of the site (curated aliases and the labels on their releases); AI artists by community-maintained lists. Being flagged is not proof, and lists can be wrong. Monthly listeners come from Spotify's public artist pages; fans and release dates from Deezer.</p>
+      <p class="muted small">"Ghost artist" means a name reported as a pseudonym; "stock music" means a release by a company reported to supply it, which doesn't by itself mean the name is invented. Both are flagged by the same sourced evidence as the rest of the site (curated aliases and the labels on their releases); AI artists by community-maintained lists. Being flagged is not proof, and lists can be wrong. Monthly listeners come from Spotify's public artist pages; fans and release dates from Deezer.</p>
     </div></section>
 
     <section class="neutral story" id="story-section"><div class="card">
