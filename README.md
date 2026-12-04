@@ -68,8 +68,15 @@ to master, and weekly to pick up new AI-list entries).
 
 `server/cloudflare` wraps `server/core/enrich.ts` (unit-tested in `web/src/enrich-core.test.ts`).
 Finished lookups are cached per track in D1 (one read query + one batched write per request). The free
-plan allows ~50 outbound calls per request, so each request spends at most `CALL_BUDGET` calls and
-returns unfinished keys as `deferred`; the web app re-sends them.
+plan allows ~50 outbound calls and 10 ms CPU per request, so each request spends at most `CALL_BUDGET`
+calls (30) and returns unfinished keys as `deferred`; the web app re-sends them. Keys whose upstream kept
+failing are deferred too, never cached as "not found", and the app retries 5xx answers with backoff.
+
+Free-plan D1 allows 100k rows written and 5M rows read a day (reset 00:00 UTC). The `cache` table is
+`WITHOUT ROWID` with no secondary index, so a cached lookup costs one written row; past the limit the
+Worker runs uncached for 10 minutes at a time instead of failing. Bulk research jobs (`explore survey`,
+especially with fan counts forced) can still use up a day's writes on their own: run them at the default
+parallelism and spread big runs over several days.
 
 ```sh
 cd server/cloudflare && npm install

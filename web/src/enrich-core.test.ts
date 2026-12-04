@@ -105,6 +105,23 @@ describe("enrich core", () => {
     expect(res.tracks).toEqual({});
   });
 
+  test("a failing upstream defers the item and caches nothing; a real 404 is cached as a miss", async () => {
+    const failing = (async (url: string) =>
+      url.includes("/album/") ? new Response("busy", { status: 502 }) : mockFetch(DZ).f(url)) as unknown as typeof fetch;
+    const cache = memCache();
+    const hard = new Upstream(1000, 1000, failing, noSleep, true);
+    const res = await new Enricher(cache, hard, null, failing).enrichMany([{ key: "k", artist: "Maya Åström", title: "Delight", track_id: null }], 1);
+    expect(res.deferred).toEqual(["k"]);
+    expect(res.tracks).toEqual({});
+    expect([...cache.m.keys()].some((k) => k.startsWith("dz_album|"))).toBe(false);
+
+    const { f } = mockFetch(Object.fromEntries(Object.entries(DZ).filter(([k]) => k !== "/album/3"))); // unrouted -> 404
+    const cache2 = memCache();
+    await new Enricher(cache2, new Upstream(1000, 1000, f, noSleep, true), null, f)
+      .enrichOne({ key: "k", artist: "Maya Åström", title: "Delight", track_id: null });
+    expect(cache2.m.get("dz_album|3")).toEqual({});
+  });
+
   test("long Retry-After locks Spotify out instead of hanging", async () => {
     let spotifyCalls = 0;
     const f = (async (url: string) => {

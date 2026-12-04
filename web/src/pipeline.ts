@@ -24,9 +24,17 @@ export const MAX_LOOKUPS = 4000;
 
 /**
  * POST batches to the enrichment API. Keys the server `deferred` (it ran out of its per-request
- * lookup budget) are queued again, up to MAX_TRIES. Never throws for network errors.
+ * lookup budget, or an upstream was failing) are queued again, up to MAX_TRIES. Server errors and
+ * network failures are retried with backoff, up to MAX_FAILURES in total. Never throws for them.
  */
 export const MAX_TRIES = 4;
+export const MAX_FAILURES = 4;
+
+class Retryable extends Error {}
+
+/** Backoff between retries after server errors (overridable in tests). */
+export let retryDelayMs = (n: number) => 1000 * 2 ** n;
+export function setRetryDelay(f: (n: number) => number) { retryDelayMs = f; }
 
 export async function enrichRemote(
   url: string, items: EnrichItem[], onProgress: (done: number) => void,
@@ -40,6 +48,7 @@ export async function enrichRemote(
   const queue = [...items];
   let error: string | null = null;
   let inFlight = 0;
+  let failures = 0;
   const worker = async () => {
     // keep going while work is queued, or other workers may still requeue deferred keys
     while (!error && (queue.length || inFlight)) {
@@ -52,6 +61,7 @@ export async function enrichRemote(
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ items: batch }),
         });
+        if (r.status >= 500 || r.status === 429) throw new Retryable(`enrichment service returned ${r.status}`);
         if (!r.ok) throw new Error(`enrichment service returned ${r.status}`);
         const j = await r.json();
         for (const [k, v] of Object.entries(j.tracks ?? {})) { infos.set(k, normalizeInfo(v as TrackInfo)); done++; }
@@ -62,7 +72,13 @@ export async function enrichRemote(
           if (n < MAX_TRIES && byKey.has(k)) queue.push(byKey.get(k)!);
         }
       } catch (e) {
-        error = e instanceof Error ? e.message : String(e); // service down: carry on with name-only matching
+        const msg = e instanceof Error ? e.message : String(e);
+        if ((e instanceof Retryable || e instanceof TypeError) && ++failures < MAX_FAILURES) { // 5xx / network blip
+          await new Promise((r) => setTimeout(r, retryDelayMs(failures)));
+          queue.unshift(...batch);
+        } else {
+          error = msg; // service down: carry on with name-only matching
+        }
       } finally {
         inFlight--;
       }

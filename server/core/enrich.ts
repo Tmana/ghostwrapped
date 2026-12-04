@@ -28,6 +28,11 @@ const ALLOWED = new Set(["key", "artist", "title", "track_id", "artist_id", "fan
 const TRACK_ID_RE = /^[A-Za-z0-9]{22}$/;
 
 /** Thrown when a request has spent its outbound-call budget (Workers free plan: ~50 per request). */
+/** An upstream kept failing (errors, throttling): retry later, and never cache it as "not found". */
+export class UpstreamFailed extends Error {
+  name = "UpstreamFailed";
+}
+
 export class BudgetExceeded extends Error {
   name = "BudgetExceeded";
 }
@@ -80,8 +85,15 @@ export class Upstream {
   private stamps: number[] = [];
   /** Set when the upstream answers 429 with a long Retry-After (a quota window): skip calls until then. */
   blockedUntil = 0;
+  /** failHard: throw UpstreamFailed instead of returning null once retries run out (Deezer, embeds);
+   *  null is kept for genuine "not found" answers so only those get cached. */
   constructor(private n: number, private perMs: number, private fetchFn: typeof fetch = globalFetch,
-              private sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))) {}
+              private sleep = (ms: number) => new Promise((r) => setTimeout(r, ms)), private failHard = false) {}
+
+  private fail(): null {
+    if (this.failHard) throw new UpstreamFailed();
+    return null;
+  }
 
   private async slot() {
     for (;;) {
@@ -96,7 +108,7 @@ export class Upstream {
 
   private async request<T>(url: string, headers: Record<string, string> | undefined, tries: number,
                            parse: (r: Response) => Promise<T | null | typeof RETRY>): Promise<T | null> {
-    if (this.blocked) return null;
+    if (this.blocked) return this.fail();
     for (let a = 0; a < tries; a++) {
       await this.slot();
       let r: Response;
@@ -109,18 +121,18 @@ export class Upstream {
         const wait = Number(r.headers.get("Retry-After")) || 2 ** a;
         console.warn(`upstream ${new URL(url).host}: 429, retry-after ${wait}s`);
         // A long Retry-After means a quota window, not a blip: give up rather than hang the request.
-        if (wait > MAX_RETRY_AFTER_S) { this.blockedUntil = Date.now() + wait * 1000; return null; }
+        if (wait > MAX_RETRY_AFTER_S) { this.blockedUntil = Date.now() + wait * 1000; return this.fail(); }
         await this.sleep(wait * 1000 + 250);
         continue;
       }
       if (r.status >= 500) { await this.sleep(500 * 2 ** a); continue; }
-      if (r.status !== 404 && !r.ok) console.warn(`upstream ${new URL(url).host}: HTTP ${r.status}`);
-      if (r.status === 404 || !r.ok) return null;
+      if (r.status === 404) return null; // a real "not found": cacheable
+      if (!r.ok) { console.warn(`upstream ${new URL(url).host}: HTTP ${r.status}`); return this.fail(); }
       const v = await parse(r);
       if (v === RETRY) { await this.sleep(1000 * 2 ** a); continue; }
       return v;
     }
-    return null;
+    return this.fail();
   }
 
   json(url: string, headers?: Record<string, string>, tries = 4): Promise<any | null> {
@@ -380,7 +392,8 @@ export class Enricher {
     info.artist_labels = labels;
   }
 
-  /** Enrich items; ones that ran out of budget come back in `deferred` (not cached) for a retry. */
+  /** Enrich items; ones that ran out of budget or hit a failing upstream come back in `deferred`
+   *  (not cached) for a retry. */
   async enrichMany(items: Item[], concurrency = 6): Promise<{ tracks: Record<string, TrackInfo>; deferred: string[] }> {
     const tracks: Record<string, TrackInfo> = {};
     const deferred: string[] = [];
@@ -390,7 +403,7 @@ export class Enricher {
         const it = items[i++];
         try { tracks[it.key] = await this.enrichOne(it); }
         catch (e) {
-          if (e instanceof BudgetExceeded) deferred.push(it.key);
+          if (e instanceof BudgetExceeded || e instanceof UpstreamFailed) deferred.push(it.key);
           else tracks[it.key] = { ...emptyInfo(it.key, it.title, it.artist), sources: [`error:${(e as Error).name}`] };
         }
       }

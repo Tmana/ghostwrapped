@@ -620,7 +620,7 @@ def survey(enrich_url: str, full_top: int | None = None, max_profiles: int = 12_
         if p.get("check_v") == CHECK_V:
             continue
         items = [{"key": f"spotify:{t}", "track_id": t, "fans": True} for t in p["track_ids"]]
-        infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, parallel=4, log=lambda *_: None).items()}
+        infos = {k: TrackInfo.from_json(v) for k, v in enrich_remote(session, enrich_url, items, log=lambda *_: None).items()}
         c, labels, cands = Counter(), Counter(), []
         for it in items:
             info = infos.get(it["key"])

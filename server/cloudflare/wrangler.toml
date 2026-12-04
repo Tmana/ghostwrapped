@@ -4,7 +4,7 @@ compatibility_date = "2025-06-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://tmana.github.io"
-CALL_BUDGET = "45"       # free plan: 50 outbound calls per request; raise on the paid plan
+CALL_BUDGET = "30"       # free plan: 50 outbound calls and 10 ms CPU per request; raise on the paid plan
 CACHE_TTL_DAYS = "30"
 
 [[d1_databases]]
