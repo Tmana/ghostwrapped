@@ -97,12 +97,28 @@
    "url": "https://musicbrainz.org/artist/195bd660-4883-4011-9620-8c9581d8e588"
   },
   {
+   "mbid": "582a6c7b-0cfe-41f9-aa08-93c4726718b4",
+   "name": "Sum Wave",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 36,
+   "years": [
+    2016,
+    2017,
+    2021,
+    2022
+   ],
+   "spotify_id": "0bfdnPaHczaQt6tYe8J4Ci",
+   "url": "https://musicbrainz.org/artist/582a6c7b-0cfe-41f9-aa08-93c4726718b4"
+  },
+  {
    "mbid": "5dac6e3b-181e-4ca2-b9c6-b0f438304285",
    "name": "Bonnie Grace",
    "labels": [
     "Epidemic Sound"
    ],
-   "releases": 37,
+   "releases": 35,
    "years": [
     2013,
     2014,
@@ -119,22 +135,6 @@
    ],
    "spotify_id": "3z6E6ZPwJ7l0mp3HHcOfd2",
    "url": "https://musicbrainz.org/artist/5dac6e3b-181e-4ca2-b9c6-b0f438304285"
-  },
-  {
-   "mbid": "582a6c7b-0cfe-41f9-aa08-93c4726718b4",
-   "name": "Sum Wave",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 36,
-   "years": [
-    2016,
-    2017,
-    2021,
-    2022
-   ],
-   "spotify_id": "0bfdnPaHczaQt6tYe8J4Ci",
-   "url": "https://musicbrainz.org/artist/582a6c7b-0cfe-41f9-aa08-93c4726718b4"
   },
   {
    "mbid": "bb190a4a-563c-4568-976b-5a58df88f1c0",
@@ -848,6 +848,23 @@
    "url": "https://musicbrainz.org/artist/853e4ee6-7752-476c-9e63-27f1b5fe35e4"
   },
   {
+   "mbid": "7a721aaf-978c-44e8-8efc-a4ad2df22f2d",
+   "name": "AGST",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 9,
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "spotify_id": "0P5MXX9jXK95yuTDArYkDI",
+   "url": "https://musicbrainz.org/artist/7a721aaf-978c-44e8-8efc-a4ad2df22f2d"
+  },
+  {
    "mbid": "e4142967-f093-47a5-b804-3fafa2a5878f",
    "name": "Arden Forest",
    "labels": [
@@ -946,23 +963,6 @@
    ],
    "spotify_id": null,
    "url": "https://musicbrainz.org/artist/ffec2152-7ba3-46e8-894d-6c47604a5f68"
-  },
-  {
-   "mbid": "7a721aaf-978c-44e8-8efc-a4ad2df22f2d",
-   "name": "AGST",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 8,
-   "years": [
-    2017,
-    2018,
-    2019,
-    2020,
-    2021
-   ],
-   "spotify_id": "0P5MXX9jXK95yuTDArYkDI",
-   "url": "https://musicbrainz.org/artist/7a721aaf-978c-44e8-8efc-a4ad2df22f2d"
   },
   {
    "mbid": "1c44275d-fe3a-4c9b-9937-35d7cd81dfd2",
@@ -1075,6 +1075,23 @@
    ],
    "spotify_id": "7J1tcAPNIKvqNi0LfbJac4",
    "url": "https://musicbrainz.org/artist/e5beba7b-64b1-4316-9406-a6a286dd37b8"
+  },
+  {
+   "mbid": "0131dd1c-254a-4906-b2db-1dcb8311316e",
+   "name": "Hampus Naeselius",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 8,
+   "years": [
+    2019,
+    2021,
+    2022,
+    2025,
+    2026
+   ],
+   "spotify_id": "1M3REpihyqFCmBRC9sMzp5",
+   "url": "https://musicbrainz.org/artist/0131dd1c-254a-4906-b2db-1dcb8311316e"
   },
   {
    "mbid": "96505340-8b8f-43fd-938b-c2bd190056a5",
@@ -1219,22 +1236,6 @@
    ],
    "spotify_id": "09mAGI8RIblTO46vN2FQaq",
    "url": "https://musicbrainz.org/artist/4f3d16a2-615d-4915-8c43-fcc56e0d092b"
-  },
-  {
-   "mbid": "0131dd1c-254a-4906-b2db-1dcb8311316e",
-   "name": "Hampus Naeselius",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 7,
-   "years": [
-    2019,
-    2021,
-    2022,
-    2025
-   ],
-   "spotify_id": "1M3REpihyqFCmBRC9sMzp5",
-   "url": "https://musicbrainz.org/artist/0131dd1c-254a-4906-b2db-1dcb8311316e"
   },
   {
    "mbid": "fc63a042-2209-4651-bf17-b727f2b4d8e7",
@@ -1447,6 +1448,21 @@
    ],
    "spotify_id": "6L1Baujfn33sG3PXou8n1q",
    "url": "https://musicbrainz.org/artist/6ad91d1f-4490-45eb-bc34-eaddd435f0e8"
+  },
+  {
+   "mbid": "828c2b98-cce1-4d32-b6b6-c6e44ccbc4a4",
+   "name": "Jakob Ahlbom",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 6,
+   "years": [
+    2019,
+    2021,
+    2026
+   ],
+   "spotify_id": "2VZTNKYLnhbnV3FwGJlp3K",
+   "url": "https://musicbrainz.org/artist/828c2b98-cce1-4d32-b6b6-c6e44ccbc4a4"
   },
   {
    "mbid": "101972aa-5fe8-4a34-bf9e-3509323a526a",
@@ -1761,6 +1777,21 @@
    "url": "https://musicbrainz.org/artist/f3efe446-cbe0-4867-8a61-c3bf4d249c43"
   },
   {
+   "mbid": "8a78b5b2-7bf6-4a2b-bd5d-2ccf3e73761b",
+   "name": "Giants' Nest",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 5,
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "spotify_id": "31WBcBz5f7Od21JVn20Ajn",
+   "url": "https://musicbrainz.org/artist/8a78b5b2-7bf6-4a2b-bd5d-2ccf3e73761b"
+  },
+  {
    "mbid": "0593125d-63a6-4209-8149-616f797df7b3",
    "name": "Ran The Man",
    "labels": [
@@ -1790,21 +1821,6 @@
    ],
    "spotify_id": "6jQ21P9GEZfQf4aOMoTYDj",
    "url": "https://musicbrainz.org/artist/0ca29c7f-5c8f-4221-9fd7-071376fb6756"
-  },
-  {
-   "mbid": "828c2b98-cce1-4d32-b6b6-c6e44ccbc4a4",
-   "name": "Jakob Ahlbom",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 5,
-   "years": [
-    2019,
-    2021,
-    2026
-   ],
-   "spotify_id": "2VZTNKYLnhbnV3FwGJlp3K",
-   "url": "https://musicbrainz.org/artist/828c2b98-cce1-4d32-b6b6-c6e44ccbc4a4"
   },
   {
    "mbid": "9aee2f28-d252-4f56-a213-3931fcd48a2d",
@@ -2065,20 +2081,6 @@
    ],
    "spotify_id": "7birWEa67r8nIby8rV64EJ",
    "url": "https://musicbrainz.org/artist/702ad5bb-6d69-4ef5-912e-ea8b95736d6e"
-  },
-  {
-   "mbid": "8a78b5b2-7bf6-4a2b-bd5d-2ccf3e73761b",
-   "name": "Giants' Nest",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 4,
-   "years": [
-    2019,
-    2021
-   ],
-   "spotify_id": "31WBcBz5f7Od21JVn20Ajn",
-   "url": "https://musicbrainz.org/artist/8a78b5b2-7bf6-4a2b-bd5d-2ccf3e73761b"
   },
   {
    "mbid": "7a52200e-9eaf-41aa-8552-5573373698b6",
@@ -2474,21 +2476,6 @@
    "url": "https://musicbrainz.org/artist/c08293d2-c3ee-4722-9f91-bec8a4e7d642"
   },
   {
-   "mbid": "cf7ed5a2-a7c8-4947-955e-6e874b0788eb",
-   "name": "Heyson",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 3,
-   "years": [
-    2020,
-    2021,
-    2022
-   ],
-   "spotify_id": "7ooKNV7aBXuyijq6bYvvQR",
-   "url": "https://musicbrainz.org/artist/cf7ed5a2-a7c8-4947-955e-6e874b0788eb"
-  },
-  {
    "mbid": "41fbc49d-c76e-4c6c-bb46-6c420948d81a",
    "name": "T-Shirts & Sweats",
    "labels": [
@@ -2545,6 +2532,21 @@
    ],
    "spotify_id": "03N63H9bvlxWJUunz5Vc32",
    "url": "https://musicbrainz.org/artist/c6c9f8d6-adc2-495e-8d14-ea8ccb55521b"
+  },
+  {
+   "mbid": "cf7ed5a2-a7c8-4947-955e-6e874b0788eb",
+   "name": "Heyson",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 3,
+   "years": [
+    2020,
+    2021,
+    2022
+   ],
+   "spotify_id": "7ooKNV7aBXuyijq6bYvvQR",
+   "url": "https://musicbrainz.org/artist/cf7ed5a2-a7c8-4947-955e-6e874b0788eb"
   },
   {
    "mbid": "b6b8f742-93a4-45f0-9548-742d45c69539",
@@ -4926,6 +4928,19 @@
    "url": "https://musicbrainz.org/artist/ff9c9f2b-8bfc-4433-a217-95bc4b6edf28"
   },
   {
+   "mbid": "19908e2c-4207-432c-a186-9e4cfa60f136",
+   "name": "Nashional",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 1,
+   "years": [
+    2015
+   ],
+   "spotify_id": null,
+   "url": "https://musicbrainz.org/artist/19908e2c-4207-432c-a186-9e4cfa60f136"
+  },
+  {
    "mbid": "de1e1846-d2b9-41fa-a3b2-15d38f04c1b4",
    "name": "Lagua Vesa",
    "labels": [
@@ -5238,19 +5253,6 @@
    "url": "https://musicbrainz.org/artist/e06247cf-f1fe-441a-9567-339c4c533705"
   },
   {
-   "mbid": "8540e26a-c789-4333-a67e-3d06433be006",
-   "name": "Yi Nantiro",
-   "labels": [
-    "Epidemic Sound"
-   ],
-   "releases": 1,
-   "years": [
-    2018
-   ],
-   "spotify_id": null,
-   "url": "https://musicbrainz.org/artist/8540e26a-c789-4333-a67e-3d06433be006"
-  },
-  {
    "mbid": "5de8f2f7-2656-4a02-bbbd-7a0c44be918a",
    "name": "Dust Follows",
    "labels": [
@@ -5444,6 +5446,19 @@
    ],
    "spotify_id": "0AythHu8oDXnRGp8qviBPj",
    "url": "https://musicbrainz.org/artist/ade0e63a-4a09-4378-abad-468f329fbd7d"
+  },
+  {
+   "mbid": "8540e26a-c789-4333-a67e-3d06433be006",
+   "name": "Yi Nantiro",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 1,
+   "years": [
+    2018
+   ],
+   "spotify_id": null,
+   "url": "https://musicbrainz.org/artist/8540e26a-c789-4333-a67e-3d06433be006"
   },
   {
    "mbid": "5ed7ae38-897a-49e1-8440-f00560e32845",
@@ -6289,6 +6304,19 @@
    ],
    "spotify_id": null,
    "url": "https://musicbrainz.org/artist/5411d017-93f3-4de7-a6d3-238f5061a850"
+  },
+  {
+   "mbid": "c4e7c7cc-06a8-4cb5-94c5-141627d633da",
+   "name": "Niklas Gabrielsson",
+   "labels": [
+    "Epidemic Sound"
+   ],
+   "releases": 1,
+   "years": [
+    2021
+   ],
+   "spotify_id": null,
+   "url": "https://musicbrainz.org/artist/c4e7c7cc-06a8-4cb5-94c5-141627d633da"
   },
   {
    "mbid": "094175df-266a-4df5-aef1-ceb043f5d610",
